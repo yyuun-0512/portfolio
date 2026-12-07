@@ -33,6 +33,41 @@
 .is-shown .project-next .line { transition-delay: .36s; }
 
 .stage.is-leaving .project { opacity: 0; transition: opacity .45s var(--fade-out); }
+
+/* ── 첫 화면 아래 상세 이미지 (Figma "PROJECT · 01 MOA 상세") ──
+   detail이 있는 프로젝트만 스크롤. 1920 기준 좌표를 그대로 쓰고 첫 화면과 같은 비율로 축소/확대 */
+body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto; min-height: 100%; }
+.has-more .viewport { width: 100%; }
+/* 로고 고정 층: 화면에 붙어 있는 1920×1080 무대 (로고만 클릭 가능) */
+.brand-layer { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.brand-layer .brand { pointer-events: auto; }
+
+.project-more { position: relative; overflow: hidden; }
+.project-more[hidden] { display: none; }
+.project-more-inner {
+  position: absolute; left: 50%; top: 0; width: 1920px;
+  padding: 120px 0 200px 960px;                       /* 첫 화면 아래 120 · 본문 x960 */
+  transform: translateX(-50%) scale(var(--scale)); transform-origin: 50% 0;
+  font-size: 16px; line-height: 21px; font-weight: 400;
+}
+.project-content { display: flex; flex-direction: column; gap: 160px; width: 920px; }   /* 묶음 사이 160 */
+.project-group { display: flex; flex-direction: column; gap: 40px; }                     /* 묶음 안 40 */
+.project-shot { display: block; width: 920px; height: 532px; object-fit: cover; background: #d9d9d9; }
+
+/* 다음 프로젝트: 라벨 · 카드 377×532 · 메타 줄 */
+.project-upnext { gap: 0; }
+.project-card { display: block; width: 377px; height: 532px; overflow: hidden; background: #d9d9d9; }
+.project-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.87, 0, .13, 1); }
+.project-card:hover img { transform: scale(1.04); }
+.project-card:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+.project-upnext .project-meta a:hover, .project-upnext .project-meta a:focus-visible { text-decoration: underline; text-underline-offset: 3px; outline: none; }
+
+/* 화면에 들어오면 아래에서 떠오름 */
+.project-shot, .project-card { opacity: 0; transform: translateY(60px); transition: opacity .9s var(--ease-out), transform 1.2s cubic-bezier(.22, .66, .29, 1); }
+.project-shot.is-in, .project-card.is-in { opacity: 1; transform: none; }
+
+.project-more.is-leaving { opacity: 0; transition: opacity .45s var(--fade-out); }
+
 @media (prefers-reduced-motion: reduce) {
-  .project .line, .project-visual { transition: none !important; }
+  .project .line, .project-visual, .project-shot, .project-card, .project-card img { transition: none !important; }
 }
