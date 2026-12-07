@@ -49,8 +49,8 @@
     const row = el('li', 'work-row');
     row.style.setProperty('--i', i);
     const a = el('a', 'row-link');
-    a.href = 'project.html?id=' + w.no;
-    a.dataset.cursor = 'detail-dark';
+    if (w.detail) { a.href = 'project.html?id=' + w.no; a.dataset.cursor = 'detail-dark'; }
+    else { a.dataset.cursor = 'soon-dark'; a.classList.add('is-soon'); a.setAttribute('aria-disabled', 'true'); a.setAttribute('aria-label', w.no + ' ' + w.title + ' — Coming soon'); }
     a.append(el('span', 'no', w.no), el('span', 'year', w.year), el('span', 'cat', w.cat), el('span', 'title', w.title));
     row.append(a);
     listEl.append(row);
@@ -68,9 +68,8 @@
   const cards = WORKS.map((w, i) => {
     // 카드 전체가 프로젝트 링크 (호버하면 커서가 Detail 원으로 바뀜)
     const card = el('a', 'work-card');
-    card.href = 'project.html?id=' + w.no;
-    card.dataset.cursor = 'detail';
-    card.setAttribute('aria-label', w.no + ' ' + w.title + ' — 자세히 보기');
+    if (w.detail) { card.href = 'project.html?id=' + w.no; card.dataset.cursor = 'detail'; card.setAttribute('aria-label', w.no + ' ' + w.title + ' — 자세히 보기'); }
+    else { card.dataset.cursor = 'soon'; card.classList.add('is-soon'); card.setAttribute('aria-disabled', 'true'); card.setAttribute('aria-label', w.no + ' ' + w.title + ' — Coming soon'); }
     const label = el('div', 'label');
     label.append(el('span', 'no', w.no), masked('title', w.title));
 
@@ -197,6 +196,7 @@
   cardsEl.addEventListener('click', e => {
     const card = e.target.closest('.work-card');
     if (!card) return;
+    if (!card.getAttribute('href')) { e.preventDefault(); return; }   // 준비 중
     if (e.metaKey || e.ctrlKey || e.shiftKey) { if (dragged) e.preventDefault(); return; }   // 새 탭 열기는 그대로
     e.preventDefault();
     if (dragged || stage.classList.contains('is-leaving')) return;
@@ -349,7 +349,7 @@
   // 줄을 누르면 목록이 사라지며 프로젝트로
   listEl.addEventListener('click', e => {
     const a = e.target.closest('.row-link');
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!a || !a.getAttribute('href') || e.metaKey || e.ctrlKey || e.shiftKey) return;   // 준비 중은 그대로
     e.preventDefault();
     if (reduce.matches) { location.href = a.href; return; }
     stage.classList.add('is-leaving');
