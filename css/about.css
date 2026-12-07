@@ -48,15 +48,6 @@ body:not(.is-ready) .about-board { visibility: hidden; }
 .about-name .m:first-child { font-weight: 500; }
 .about .about-field { margin-top: 40px; }
 
-/* 스크롤 삼각형: 로고와 같은 x40 줄, 화면 왼쪽 위 구석에 고정
-   위 꼭짓점에서 시작 → 1/3 지점 오른쪽 아래 → 2/3 지점 왼쪽 아래 → 끝까지 내리면 닫힘 (js가 진행도 적용) */
-.about-tri { position: absolute; left: 40px; top: 40px; width: 44px; height: 38px; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .6s ease .4s; }
-.is-shown .about-tri { opacity: 1; }
-.about-tri-line { fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.about-tri-dot { fill: currentColor; transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0); transition: transform .45s var(--ease-out); }
-.about-tri-dot.is-on { transform: none; }
-.about-tri.is-done .about-tri-dot { transform: scale(1.4); }
-
 /* ── 02 작업 방식 · 레퍼런스처럼 위아래 넓은 간격 ── */
 .about-sec + .about-sec { margin-top: 320px; }
 .about-approach { width: 440px; }
@@ -102,5 +93,5 @@ body:not(.is-ready) .about-board { visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ln, .about-label span, .about-label::before, .about-tri-dot, .about-rows .about-row { transition: none !important; }
+  .ln, .about-label span, .about-label::before, .about-rows .about-row { transition: none !important; }
 }
