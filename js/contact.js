@@ -21,16 +21,6 @@
   window.outline?.();   // 글자 → 외곽선 (js/outline.js)
   fit();
 
-  // ── 이메일 복사 ──
-  document.querySelectorAll('.contact-copy').forEach(btn => btn.addEventListener('click', async () => {
-    const text = btn.dataset.copy;
-    if (!text) return;
-    try { await navigator.clipboard.writeText(text); } catch { return; }
-    btn.classList.add('is-done');
-    clearTimeout(btn._t);
-    btn._t = setTimeout(() => btn.classList.remove('is-done'), 1600);
-  }));
-
   // ── 들어오면 줄이 아래에서 올라옴 (한 화면이라 차례로 바로) ──
   const ready = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();
   ready.then(() => {
