@@ -53,23 +53,23 @@
       content.append(g);
     });
 
-    // 다음 프로젝트: 라벨 · 카드(377×532) · 메타 줄
+    // 다음 프로젝트: 라벨 · 메타 줄 (썸네일 카드 없음) — 제목을 누르면 다음 프로젝트로
     const up = el('div', 'project-group project-upnext');
     const label = el('header', 'project-label');
-    label.append(el('span', 'no', next.no), el('h2', 'title', next.title));
-    const card = el('a', 'project-card');
-    card.href = 'project.html?id=' + next.no;
-    card.dataset.cursor = 'detail';
-    card.setAttribute('aria-label', `다음 프로젝트: ${next.no} ${next.title}`);
-    const nextCover = next.img || next.cover;
-    if (nextCover) card.append(photo(nextCover));
+    const h2 = el('h2', 'title');
+    const nextTitle = el('a', 'project-upnext-link', next.title);
+    nextTitle.href = 'project.html?id=' + next.no;
+    nextTitle.dataset.cursor = 'detail-dark';
+    nextTitle.setAttribute('aria-label', `다음 프로젝트: ${next.no} ${next.title}`);
+    h2.append(nextTitle);
+    label.append(el('span', 'no', next.no), h2);
     const meta = el('footer', 'project-meta');
     const back = el('a', 'project-back', 'ALL WORK'); back.href = 'work.html#all';
     const nn = el('a', 'project-next', `NEXT  ${after.no}`); nn.href = 'project.html?id=' + after.no;
     nn.dataset.cursor = 'detail-dark';
     nn.setAttribute('aria-label', `다음 프로젝트: ${after.no} ${after.title}`);
     meta.append(el('span', 'no', next.year), el('span', 'title', next.cat), back, nn);
-    up.append(label, card, meta);
+    up.append(label, meta);
     content.append(up);
   }
 
@@ -80,6 +80,8 @@
     layer.append(brandStage);
     document.body.append(layer);
     brandStage.append($('brand'));
+    // 스크롤한 만큼 그려지는 왼쪽 위 삼각형 (js/scroll-tri.js)
+    brandStage.insertAdjacentHTML('beforeend', '<svg class="scroll-tri" id="scroll-tri" viewBox="0 0 44 38" aria-hidden="true"><polygon class="scroll-tri-line" points="22,1.5 42.5,36.5 1.5,36.5" pathLength="1" /><rect class="scroll-tri-dot" x="20.5" y="0" width="3" height="3" /><rect class="scroll-tri-dot" x="41" y="35" width="3" height="3" /><rect class="scroll-tri-dot" x="0" y="35" width="3" height="3" /></svg>');
   }
 
   // 1920 × 1080 기준 축소/확대. 아래 내용은 transform이라 높이를 직접 맞춰 줌
@@ -96,7 +98,7 @@
 
   // 이미지가 화면에 들어오면 아래에서 떠오름
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const shots = document.querySelectorAll('.project-shot, .project-card');
+  const shots = document.querySelectorAll('.project-shot');
   if (reduce.matches || !('IntersectionObserver' in window)) shots.forEach(s => s.classList.add('is-in'));
   else {
     const io = new IntersectionObserver(entries => entries.forEach(e => {
@@ -108,7 +110,7 @@
   // 페이지를 떠날 때 살짝 흐려지며 이동
   const stage = $('stage');
   const leave = on => { [stage, brandStage, more].forEach(n => n.classList.toggle('is-leaving', on)); };
-  document.querySelectorAll('.project-meta a, .project-card').forEach(a => a.addEventListener('click', e => {
+  document.querySelectorAll('.project-meta a, .project-upnext-link').forEach(a => a.addEventListener('click', e => {
     if (reduce.matches || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
     leave(true);
