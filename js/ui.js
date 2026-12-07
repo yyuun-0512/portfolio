@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  /* ───────── 로고 호버 → HOME · WORK · ABOUT ───────── */
+  /* ───────── 로고 호버 → ABOUT · WORK · CONTACT ───────── */
   const brand = document.getElementById('brand');
   const logo = document.getElementById('logo');
   let closeTimer = null;
