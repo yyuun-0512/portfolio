@@ -82,7 +82,11 @@
 .work-row .year { left: 97px; }
 .work-row .cat { left: 310px; }
 .work-row .title { left: 588px; }
-.stage[data-view="list"] .work-list { visibility: visible; transition: visibility 0s; }
+.stage[data-view="list"] .work-list { visibility: visible; transition: visibility 0s, transform var(--move) var(--gather); }
+
+/* 홈의 WORK로 들어올 때: 로고와 목록이 양옆 바깥에서 동시에 안쪽으로 모여 제자리에 멈춤 (js/work.js) */
+.stage.is-converge .brand { transform: translateX(-155px); transition: none; }
+.stage.is-converge .work-list { transform: translateX(155px); transition: none; }
 .stage[data-view="list"] .work-row {
   opacity: 1;
   transform: none;
@@ -233,4 +237,5 @@ a.work-card:focus-visible .thumb { outline: 1px solid currentColor; outline-offs
 .work-preview .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .work-preview .pic-cat { position: absolute; right: 14px; top: 12px; font-size: 12px; color: rgba(17, 17, 17, .35); }
 .stage:not([data-view="list"]) .work-preview { visibility: hidden; }
+.work-preview { display: none; }   /* 썸네일 끔 — Detail 커서만 (js/work.js LIST_PREVIEW) */
 .stage.is-leaving .work-list, .stage.is-leaving .work-preview { opacity: 0; transition: opacity .45s var(--fade-out); }
