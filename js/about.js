@@ -4,21 +4,6 @@
   const $ = s => document.getElementById(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // ── 작업 목록 (works-data.js) ──
-  const list = $('about-works');
-  (window.WORKS || []).forEach(w => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = 'project.html?id=' + w.no;
-    a.setAttribute('aria-label', `${w.no} ${w.title} · ${w.cat}`);
-    [['no', w.no], ['title', w.title], ['cat', w.cat]].forEach(([c, t]) => {
-      const m = document.createElement('span'); m.className = 'm ' + c;
-      const ln = document.createElement('span'); ln.className = 'ln'; ln.textContent = t;
-      m.append(ln); a.append(m);
-    });
-    li.append(a); list.append(li);
-  });
-
   // 블록 안의 줄이 차례로 올라오도록 순서 번호
   document.querySelectorAll('.reveal').forEach(b => b.querySelectorAll('.ln').forEach((ln, i) => ln.style.setProperty('--d', Math.min(i, 20))));
 
