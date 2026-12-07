@@ -3,6 +3,7 @@
    cover: 프로젝트 페이지 첫 화면 사진(920×532) · detail: 첫 화면 아래 이미지 묶음 [[파일, 설명], ...]
    (Figma "PROJECT 상세" 파일의 moa 섹션 순서: cover → m1–m3 → m4–m7) */
 const MOA = 'assets/work/moa/';
+const VERSO = 'assets/work/verso/';   // Figma "PROJECT 상세" verso 섹션: v_cover → v1–v4 → v5–v10 (v6만 높이 574)
 window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
     cover: MOA + 'cover.jpg',
@@ -15,7 +16,12 @@ window.WORKS = [
   { no: '04', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA' },
   { no: '05', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing' },
   { no: '06', year: '2026', cat: 'BRANDING', title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
-  { no: '07', year: '2026', cat: 'BRANDING', title: 'SAY IT WITHOUT WORDS, FL.OS' },
+  { no: '07', year: '2026', cat: 'BRANDING', title: 'SAY IT WITHOUT WORDS, VERSO',
+    cover: VERSO + 'cover.jpg',
+    detail: [
+      [[VERSO + 'v1.jpg', 'VERSO 브랜드 소개 — 꽃이 지닌 말 없는 언어'], [VERSO + 'v2.jpg', '브랜드 핵심 가치 — MEANING · CURATION · EXPRESSION'], [VERSO + 'v3.jpg', '디자인 확장 — Duality · Unspoken · Expression'], [VERSO + 'v4.jpg', 'SAY IT WITHOUT WORDS 로고']],
+      [[VERSO + 'v5.jpg', 'VERSO 심볼과 로고타입 그리드'], [VERSO + 'v6.jpg', '심볼 패턴', 574], [VERSO + 'v7.jpg', '컬러 시스템 #A79BC8 · #EEE3A5 · #F8F7F4'], [VERSO + 'v8.jpg', '명함과 포장지 목업'], [VERSO + 'v9.jpg', '쇼핑백 패키지'], [VERSO + 'v10.jpg', '쇼핑백 거리 목업']]
+    ] },
   { no: '08', year: '2026', cat: 'WEB',      title: '서체꼴 이야기, 자간 행간 사이사이' },
   { no: '09', year: '2026', cat: 'GRAPHIC',  title: 'HAND DRIP COFFEE 아이콘 디자인' },
   { no: '10', year: '2026', cat: 'GRAPHIC',  title: '서울 역사 박물관 엽서 디자인' }
