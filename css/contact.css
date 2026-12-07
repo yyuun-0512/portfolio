@@ -20,3 +20,6 @@
 
 /* 바닥 줄은 화면 아래에 */
 .contact .contact-foot { margin-top: auto; }
+
+/* 제목 두 줄 모두 Regular (Figma CONTACT 시안) — ABOUT 이름 첫 줄만 Medium인 규칙을 여기서는 끔 */
+.contact .about-name .m:first-child { font-weight: 400; }
