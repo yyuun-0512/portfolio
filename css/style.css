@@ -109,6 +109,9 @@ body:not(.is-ready) .stage { visibility: hidden; }
 .brand.is-open .nav a:nth-child(3) { transition-delay: 120ms; }
 .nav a:hover, .nav a:focus-visible { text-decoration: underline; text-underline-offset: 2px; outline: none; }
 
+/* 홈: 메뉴를 호버 없이 항상 표시 (data-nav="always") */
+.brand[data-nav="always"] .nav a { opacity: 1; visibility: visible; transform: none; transition: none; }
+
 /* 호버가 없는 기기(터치)는 메뉴를 항상 표시 */
 @media (hover: none) {
   .nav a { opacity: 1; visibility: visible; transform: none; }
