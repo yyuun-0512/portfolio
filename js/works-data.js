@@ -1,7 +1,15 @@
 /* 작업 목록 (Figma LIST 468:1915 순서) — WORK 페이지와 프로젝트 페이지가 함께 사용
-   사진이 생기면 img: 'assets/work/01.jpg' 처럼 경로를 추가하세요 */
+   사진이 생기면 img: 'assets/work/01.jpg' 처럼 경로를 추가하세요 (WORK 카드 사진)
+   cover: 프로젝트 페이지 첫 화면 사진(920×532) · detail: 첫 화면 아래 이미지 묶음 [[파일, 설명], ...]
+   (Figma "PROJECT 상세" 파일의 moa 섹션 순서: cover → m1–m3 → m4–m7) */
+const MOA = 'assets/work/moa/';
 window.WORKS = [
-  { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA' },
+  { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
+    cover: MOA + 'cover.jpg',
+    detail: [
+      [[MOA + 'm1.jpg', '데스크 리서치 — 2030 세대의 저축 경험 변화'], [MOA + 'm2.jpg', 'MOA 앱 아이콘'], [MOA + 'm3.jpg', 'MOA 로고와 컬러 시스템']],
+      [[MOA + 'm4.jpg', '마음에 드는 적금은 스크랩'], [MOA + 'm5.jpg', '응원금을 통한 관계 기반 동기 부여'], [MOA + 'm6.jpg', '소셜 랭킹 · 소셜 적금 화면'], [MOA + 'm7.jpg', 'MOA 앱 화면 목업']]
+    ] },
   { no: '02', year: '2026', cat: 'UI/UX',    title: '매일을 나답게 더 좋은 취향의 발견, 뷰티 컬리' },
   { no: '03', year: '2026', cat: 'UI/UX',    title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
   { no: '04', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA' },
