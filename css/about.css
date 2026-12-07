@@ -48,34 +48,14 @@ body:not(.is-ready) .about-board { visibility: hidden; }
 .about-name .m:first-child { font-weight: 500; }
 .about .about-field { margin-top: 40px; }
 
-/* ── 스크롤 바 (기본 스크롤 바 대신) ──
-   오른쪽 x1880 줄(오른쪽 여백 40)에 1px 선 · 위아래 끝에 4px 네모 · 현재 위치는 작은 삼각형
-   읽은 만큼 선이 진해지고, 삼각형이나 선을 끌거나 누르면 그 위치로 이동 */
-html:has(body.about-page) { scrollbar-width: none; }
-html:has(body.about-page)::-webkit-scrollbar { display: none; }
-.about-bar {
-  --p: 0;
-  position: fixed; z-index: 4;
-  right: calc(40px * var(--scale) - 12px); top: calc(40px * var(--scale)); bottom: calc(40px * var(--scale));
-  width: 24px; touch-action: none; opacity: 0; transition: opacity .6s ease .4s;
-}
-.is-shown .about-bar { opacity: 1; }
-.about-bar > * { position: absolute; left: 50%; pointer-events: none; }
-.about-bar-track, .about-bar-fill { top: 0; bottom: 0; width: 1px; margin-left: -.5px; background: currentColor; }
-.about-bar-track { opacity: .15; }
-.about-bar-fill { transform-origin: 50% 0; transform: scaleY(var(--p)); }
-.about-bar-end { top: -2px; width: 4px; height: 4px; margin-left: -2px; background: currentColor; }
-.about-bar-end--bottom { top: auto; bottom: -2px; opacity: .2; transition: opacity .4s ease; }
-.about-bar.is-done .about-bar-end--bottom { opacity: 1; }
-.about-bar-thumb {
-  top: calc(var(--p) * 100%); width: 14px; height: 12px; overflow: visible;
-  transform: translate(-50%, -50%); transition: transform .3s var(--ease-out);
-  fill: var(--background); stroke: currentColor; stroke-width: 1px;
-}
-.about-bar-thumb polygon { vector-effect: non-scaling-stroke; }
-.about-bar:hover .about-bar-thumb, .about-bar.is-drag .about-bar-thumb { transform: translate(-50%, -50%) scale(1.35); }
-.about-bar.is-drag .about-bar-thumb, .about-bar.is-done .about-bar-thumb { fill: currentColor; }
-@media (hover: none) { .about-bar { display: none; } html:has(body.about-page) { scrollbar-width: auto; } }
+/* 스크롤 삼각형: 로고와 같은 x40 줄, 화면 왼쪽 위 구석에 고정
+   위 꼭짓점에서 시작 → 1/3 지점 오른쪽 아래 → 2/3 지점 왼쪽 아래 → 끝까지 내리면 닫힘 (js가 진행도 적용) */
+.about-tri { position: absolute; left: 40px; top: 40px; width: 44px; height: 38px; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .6s ease .4s; }
+.is-shown .about-tri { opacity: 1; }
+.about-tri-line { fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.about-tri-dot { fill: currentColor; transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0); transition: transform .45s var(--ease-out); }
+.about-tri-dot.is-on { transform: none; }
+.about-tri.is-done .about-tri-dot { transform: scale(1.4); }
 
 /* ── 02 작업 방식 · 레퍼런스처럼 위아래 넓은 간격 ── */
 .about-sec + .about-sec { margin-top: 320px; }
@@ -122,5 +102,5 @@ html:has(body.about-page)::-webkit-scrollbar { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ln, .about-label span, .about-label::before, .about-rows .about-row { transition: none !important; }
+  .ln, .about-label span, .about-label::before, .about-tri-dot, .about-rows .about-row { transition: none !important; }
 }
