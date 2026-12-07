@@ -5,6 +5,7 @@
   const brand = document.getElementById('brand');
   const logo = document.getElementById('logo');
   let closeTimer = null;
+  const always = brand.dataset.nav === 'always';   // 홈: 메뉴가 늘 보이므로 열고 닫기 없음
 
   function setOpen(open) {
     clearTimeout(closeTimer);
@@ -12,6 +13,7 @@
     logo.setAttribute('aria-expanded', String(open));
   }
   // 로고에 올리면 열림 → 로고·메뉴 영역에 있는 동안 유지 → 벗어나면 잠시 뒤 닫힘
+  if (!always) {
   logo.addEventListener('pointerenter', () => setOpen(true));
   brand.addEventListener('pointerenter', () => clearTimeout(closeTimer));
   brand.addEventListener('pointerleave', () => {
@@ -25,6 +27,7 @@
     // 터치에서는 탭으로 열고 닫기
     if (!matchMedia('(hover: hover)').matches) { e.preventDefault(); setOpen(!brand.classList.contains('is-open')); }
   });
+  }
 
   /* ───────── 커스텀 마우스 포인터 ───────── */
   const cursor = document.getElementById('cursor');
