@@ -56,10 +56,11 @@
 
   // 포인터 아래 요소에 따라 모양 결정: 프로젝트(data-cursor="detail") → Detail 원 · 링크 → 삼각형 · 톤 → 작은 점
   function shapeFor(t) {
-    const d = t?.closest('[data-cursor^="detail"]');
+    const d = t?.closest('[data-cursor^="detail"], [data-cursor^="soon"]');
     const detail = !!d;
     toggle('is-detail', detail);
-    toggle('is-detail-dark', d?.dataset.cursor === 'detail-dark');   // 밝은 바탕(목록·글자 링크)에서는 검은 원
+    toggle('is-soon', !!d?.dataset.cursor.startsWith('soon'));   // 준비 중인 프로젝트: 화살표 없이 Coming soon
+    toggle('is-detail-dark', !!d?.dataset.cursor.endsWith('-dark'));   // 밝은 바탕(목록·글자 링크)에서는 검은 원
     toggle('is-link', !detail && !!t?.closest('a, button'));
     toggle('is-tone', !!t?.closest('.tone'));
   }
