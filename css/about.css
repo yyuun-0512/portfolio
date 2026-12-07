@@ -65,20 +65,6 @@ body:not(.is-ready) .about-board { visibility: hidden; }
 .about-rows.is-in .about-row:nth-child(2) { transition-delay: .12s; }
 .about-rows.is-in .about-row:nth-child(3) { transition-delay: .24s; }
 
-/* ── 04 작업 목록 (레퍼런스의 클라이언트 목록처럼 촘촘한 줄) ── */
-.about-works { list-style: none; width: 920px; }
-.about-works a {
-  position: relative; display: grid; grid-template-columns: 54px 1fr 120px; align-items: start;
-  color: inherit; text-decoration: none; font-size: 12px; line-height: 15.6px; padding: 2px 0;
-}
-.about-works a::before {
-  content: ""; position: absolute; left: -12px; top: 6px; width: 4px; height: 4px; background: currentColor;
-  transform: scale(0); transition: transform .3s var(--ease-out);
-}
-.about-works a:hover::before, .about-works a:focus-visible::before { transform: none; }
-.about-works a:focus-visible { outline: none; }
-.about-works .cat { text-align: right; letter-spacing: .04em; }
-
 /* ── 바닥 ── */
 .about-foot { position: relative; width: 920px; height: 16px; margin-top: 240px; font-size: 12px; line-height: 15.6px; letter-spacing: .04em; }
 .about-foot > * { position: absolute; top: 0; }
