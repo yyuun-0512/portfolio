@@ -46,22 +46,7 @@
     blocks.forEach(b => io.observe(b));
   }
 
-  // ── 스크롤한 만큼 왼쪽 위 삼각형이 그려짐 ──
-  const tri = $('about-tri');
-  const triLine = tri.querySelector('.about-tri-line');
-  const dots = tri.querySelectorAll('.about-tri-dot');
-  let ticking = false;
-  function drawTri() {
-    ticking = false;
-    const max = root.scrollHeight - innerHeight;
-    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
-    triLine.style.strokeDashoffset = 1 - p;
-    dots.forEach((d, i) => d.classList.toggle('is-on', p >= i / 3 - 0.001));
-    tri.classList.toggle('is-done', p >= 0.995);
-  }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drawTri); } }, { passive: true });
-  addEventListener('resize', drawTri);
-  drawTri();
+  // 왼쪽 위 삼각형은 js/scroll-tri.js
 
   // ── 맨 위로 ──
   document.querySelector('.about-top').addEventListener('click', e => {
