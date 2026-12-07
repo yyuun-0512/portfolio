@@ -20,7 +20,7 @@
   const photo = (src, alt) => { const img = el('img'); img.src = src; img.alt = alt || ''; return img; };
 
   // ── 첫 화면 ──
-  document.title = `${w.title} — Yoonjeong Cho`;
+  document.title = `${w.title} — yunjeongcho`;
   $('project-no').textContent = w.no;
   $('project-title').textContent = w.title;
   $('project-year').textContent = w.year;
