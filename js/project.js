@@ -42,10 +42,11 @@
     const content = $('project-content');
     w.detail.forEach(group => {
       const g = el('div', 'project-group');
-      group.forEach(([src, alt]) => {
+      group.forEach(([src, alt, h]) => {   // h: 높이가 532가 아닌 이미지만 (예: 574)
         const img = photo(src, alt);
         img.className = 'project-shot';
-        img.width = 920; img.height = 532;
+        img.width = 920; img.height = h || 532;
+        if (h) img.style.height = h + "px";
         img.loading = 'lazy'; img.decoding = 'async';
         g.append(img);
       });
