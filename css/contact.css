@@ -1,0 +1,35 @@
+/* ── CONTACT ──
+   ABOUT의 글자·라벨·줄 긋기 규칙을 그대로 쓰고(about.css), 한 화면(1920 × 1080) 안에 들어가게만 맞춤 */
+.contact-page .about-board { min-height: 1080px; display: flex; flex-direction: column; }
+
+/* 소개 → 연락처 줄 간격 (ABOUT의 320보다 좁게) */
+.contact .about-sec + .about-sec { margin-top: 160px; }
+
+/* 연락처 줄: 이름 · 값 · 동작 */
+.contact-rows .contact-row { grid-template-columns: 200px 1fr 120px; position: relative; letter-spacing: .04em; }
+.contact-row dt { font-weight: 500; }
+.contact-act { text-align: right; }
+.contact-act a, .contact-copy {
+  color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit;
+  background: none; border: 0; padding: 0; cursor: pointer;
+}
+.contact-act a:hover, .contact-act a:focus-visible, .contact-copy:hover, .contact-copy:focus-visible { text-decoration: underline; text-underline-offset: 3px; outline: none; }
+
+/* 줄에 올리면 왼쪽에 4px 네모 (ABOUT 작업 목록과 같은 표시) */
+.contact-row::after {
+  content: ""; position: absolute; left: -12px; top: 18px; width: 4px; height: 4px; background: currentColor;
+  transform: scale(0); transition: transform .3s var(--ease-out);
+}
+.contact-row:not(.is-empty):hover::after, .contact-row:focus-within::after { transform: none; }
+
+/* 복사 → COPIED 잠깐 */
+.contact-copy .when-done { display: none; }
+.contact-copy.is-done .when-idle { display: none; }
+.contact-copy.is-done .when-done { display: inline; }
+
+/* 아직 값이 없는 줄: 값은 흐리게, 동작은 숨김 */
+.contact-row.is-empty .contact-value { opacity: .35; }
+.contact-row.is-empty .contact-act { visibility: hidden; }
+
+/* 바닥 줄은 화면 아래에 */
+.contact .contact-foot { margin-top: auto; }
