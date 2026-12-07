@@ -23,6 +23,13 @@
           <a href="about.html" aria-current="page">ABOUT</a>
         </nav>
       </div>
+      <!-- 스크롤한 만큼 그려지는 작은 삼각형 (왼쪽 위 구석, 끝까지 내리면 완성) -->
+      <svg class="about-tri" id="about-tri" viewBox="0 0 44 38" aria-hidden="true">
+        <polygon class="about-tri-line" points="22,1.5 42.5,36.5 1.5,36.5" pathLength="1" />
+        <rect class="about-tri-dot" x="20.5" y="0" width="3" height="3" />
+        <rect class="about-tri-dot" x="41" y="35" width="3" height="3" />
+        <rect class="about-tri-dot" x="0" y="35" width="3" height="3" />
+      </svg>
     </div>
   </div>
 
@@ -132,15 +139,6 @@
       </footer>
     </div>
   </main>
-
-  <!-- 스크롤 바: 점(위·아래 끝) · 선(읽은 만큼 진해짐) · 삼각형(현재 위치, 끌어서 이동) -->
-  <div class="about-bar" id="about-bar" aria-hidden="true">
-    <span class="about-bar-track"></span>
-    <span class="about-bar-fill"></span>
-    <span class="about-bar-end"></span>
-    <span class="about-bar-end about-bar-end--bottom"></span>
-    <svg class="about-bar-thumb" viewBox="0 0 14 12"><polygon points="7,0.5 13.5,11.5 0.5,11.5" /></svg>
-  </div>
 
   <div class="about-grain" aria-hidden="true"></div>
 
