@@ -238,3 +238,12 @@ body:not(.is-ready) .stage { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   :root { --tone-speed: 1ms; }
 }
+
+/* 스크롤 삼각형 (ABOUT · 프로젝트 상세): 로고와 같은 x40 줄, 화면 왼쪽 위 구석에 고정 — js/scroll-tri.js가 진행도 적용 */
+.scroll-tri { position: absolute; left: 40px; top: 40px; width: 44px; height: 38px; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .6s ease .4s; }
+body.is-ready .scroll-tri { opacity: 1; }
+.scroll-tri-line { fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.scroll-tri-dot { fill: currentColor; transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0); transition: transform .45s var(--ease-out); }
+.scroll-tri-dot.is-on { transform: none; }
+.scroll-tri.is-done .scroll-tri-dot { transform: scale(1.4); }
+@media (prefers-reduced-motion: reduce) { .scroll-tri, .scroll-tri-dot { transition: none !important; } }
