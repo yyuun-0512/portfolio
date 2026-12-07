@@ -208,6 +208,11 @@ body:not(.is-ready) .stage { visibility: hidden; }
   .cursor.is-detail-dark .cursor-arrow { stroke: var(--background); }
   .cursor.is-detail-dark .cursor-label { color: var(--foreground); text-shadow: none; }
   .cursor.is-detail.is-down { width: 70px; height: 70px; margin: -35px 0 0 -35px; }
+  /* 준비 중인 프로젝트 (data-cursor="soon"): 화살표 없이 Coming soon */
+  .cl-soon { display: none; }
+  .cursor.is-soon .cl-detail { display: none; }
+  .cursor.is-soon .cl-soon { display: inline; }
+  .cursor.is-soon .cursor-arrow { opacity: 0 !important; }
 }
 
 /* 검정 SVG를 어두운 톤에서 흰색으로 */
