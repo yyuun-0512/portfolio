@@ -46,35 +46,22 @@
     blocks.forEach(b => io.observe(b));
   }
 
-  // ── 스크롤 바: 진행도 표시 + 끌기/누르기로 이동 ──
-  const bar = $('about-bar');
-  const maxScroll = () => Math.max(0, root.scrollHeight - innerHeight);
+  // ── 스크롤한 만큼 왼쪽 위 삼각형이 그려짐 ──
+  const tri = $('about-tri');
+  const triLine = tri.querySelector('.about-tri-line');
+  const dots = tri.querySelectorAll('.about-tri-dot');
   let ticking = false;
-  function paint() {
+  function drawTri() {
     ticking = false;
-    const max = maxScroll();
+    const max = root.scrollHeight - innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
-    bar.style.setProperty('--p', p);
-    bar.classList.toggle('is-done', p >= 0.995);
+    triLine.style.strokeDashoffset = 1 - p;
+    dots.forEach((d, i) => d.classList.toggle('is-on', p >= i / 3 - 0.001));
+    tri.classList.toggle('is-done', p >= 0.995);
   }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
-  addEventListener('resize', paint);
-  paint();
-  const seek = e => {
-    const r = bar.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-    scrollTo({ top: p * maxScroll(), behavior: 'instant' });
-  };
-  bar.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    bar.setPointerCapture(e.pointerId);
-    bar.classList.add('is-drag');
-    seek(e);
-  });
-  bar.addEventListener('pointermove', e => { if (bar.classList.contains('is-drag')) seek(e); });
-  const end = () => bar.classList.remove('is-drag');
-  bar.addEventListener('pointerup', end);
-  bar.addEventListener('pointercancel', end);
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drawTri); } }, { passive: true });
+  addEventListener('resize', drawTri);
+  drawTri();
 
   // ── 맨 위로 ──
   document.querySelector('.about-top').addEventListener('click', e => {
