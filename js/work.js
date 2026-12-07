@@ -336,7 +336,9 @@
       }
     }
   }
-  if (finePointer.matches) {
+  // 지금은 썸네일 없이 Detail 커서만 (다시 켜려면 LIST_PREVIEW = true)
+  const LIST_PREVIEW = false;
+  if (LIST_PREVIEW && finePointer.matches) {
     rows.forEach(row => {
       row.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || view !== 'list') return; pvTarget(e.clientY); pvShow(row); });
       row.addEventListener('pointermove', e => { if (pvActive === row) pvTarget(e.clientY); });
@@ -357,10 +359,18 @@
   /* ───────── 시작: 서체 로딩 → WORK1을 잠깐 보여준 뒤 안쪽으로 모임 ───────── */
   const ready = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();
   ready.then(() => {
-    document.body.classList.add('is-ready');
     const first = stateFromHash();
+    // 다른 페이지의 WORK(?enter=1#list): 로고(왼쪽)와 목록(오른쪽)이 동시에 서로 안쪽으로 모이며 LIST 자리에 멈춤
+    const fromHome = new URLSearchParams(location.search).has('enter');
+    if (fromHome) history.replaceState(null, '', location.pathname + location.hash);   // 새로고침하면 바로 LIST
+    const converge = fromHome && first.view === 'list' && !reduceMotion.matches;
+    if (converge) stage.classList.add('is-converge');   // 첫 화면부터 바깥쪽(로고 -155 · 목록 +155)에서 시작
+    document.body.classList.add('is-ready');
     if (first.view === 'menu') {
       requestAnimationFrame(() => setTimeout(() => apply(first), 700));   // WORK1을 0.7초 보여준 뒤 모임
+    } else if (converge) {
+      apply(first);
+      requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('is-converge')));
     } else {
       apply(first);
     }
