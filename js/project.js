@@ -20,7 +20,8 @@
     if (text != null) n.textContent = text;
     return n;
   };
-  const photo = (src, alt) => { const img = el('img'); img.src = src; img.alt = alt || ''; return img; };
+  const av = window.av || (s => s);   // 이미지·영상 주소에 내용 버전(?v=…)을 붙여 교체된 파일이 바로 보이게 (js/asset-v.js)
+  const photo = (src, alt) => { const img = el('img'); img.src = av(src); img.alt = alt || ''; return img; };
 
   // ── 첫 화면 ──
   document.title = `${w.title} — yunjeongcho`;
@@ -53,7 +54,7 @@
           const v = el('video', 'fx-vid');
           ['muted', 'loop', 'playsinline', 'autoplay'].forEach(a => v.setAttribute(a, ''));
           v.muted = true; v.autoplay = true; v.preload = 'auto';
-          v.poster = base + 'ui.jpg'; v.src = base + 'ui.mp4';
+          v.poster = av(base + 'ui.jpg'); v.src = av(base + 'ui.mp4');
           const [x, y, w, hh, r] = box;
           Object.assign(v.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%', borderRadius: r + 'px' });
           return v;
@@ -149,8 +150,8 @@
           // Safari 자동 재생: src보다 먼저 muted · playsinline 속성을 달아야 함
           ['muted', 'loop', 'autoplay', 'playsinline'].forEach(a => v.setAttribute(a, ''));
           v.muted = true; v.preload = 'auto';
-          v.poster = src.replace(/\.mp4$/, '.jpg');
-          v.src = src;
+          v.poster = av(src.replace(/\.mp4$/, '.jpg'));
+          v.src = av(src);
           const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
           v.addEventListener('loadeddata', play);
           play(); v.addEventListener('pause', () => { if (!document.hidden) play(); });   // 스크롤과 상관없이 계속 재생
