@@ -12,7 +12,7 @@ window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
     cover: MOA + 'cover.jpg',
     detail: [
-      [[MOA + 'm1.jpg', '데스크 리서치 — 2030 세대의 저축 경험 변화'], [MOA + 'm2.jpg', 'MOA 앱 아이콘'], [MOA + 'm3.jpg', 'MOA 로고와 컬러 시스템']],
+      [[MOA + 'm1.jpg', '데스크 리서치 — 2030 세대의 저축 경험 변화'], [MOA + 'm2.jpg', 'MOA 앱 아이콘'], [MOA + 'm3.jpg', 'MOA 로고와 컬러 시스템', 0, { draw: true }]],
       [[MOA + 'm4.jpg', '마음에 드는 적금은 스크랩'], [MOA + 'm5.jpg', '응원금을 통한 관계 기반 동기 부여'], [MOA + 'm6.jpg', '소셜 랭킹 · 소셜 적금 화면'], [MOA + 'm7.jpg', 'MOA 앱 화면 목업']]
     ] },
   { no: '02', year: '2026', cat: 'UI/UX',    title: '매일을 나답게 더 좋은 취향의 발견, 뷰티 컬리',
@@ -59,7 +59,7 @@ window.WORKS = [
       [[TRACING + 'e1.jpg', 'PROJECT APPROACH — 출근 준비 시간과 피부 관리'],
         [TRACING + 'e2.jpg', '출근 준비 시간에 맞춘 화장 단계'],
         [TRACING + 'e3.jpg', '페르소나 — 한지우, 34세'],
-        [TRACING + 'e4.jpg', 'Trac:ing 로고'],
+        [TRACING + 'e4.jpg', 'Trac:ing 로고', 0, { draw: true }],
         [TRACING + 'e5.jpg', 'DESIGN MOTIF — 겹쳐지는 순간, 피부의 변화'],
         [TRACING + 'e6.jpg', 'COLOR SYSTEM — 맑고 선명한 블루'],
         [TRACING + 'e7.jpg', 'EVERY DAY EFFORTLESSLY YOU']],
