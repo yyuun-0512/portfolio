@@ -100,3 +100,6 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-fx .fx-toggle { position: absolute; overflow: hidden; }   /* 두 상태 화면 모션 칸 (works-data toggle) */
 .project-fx .fx-toggle > img { position: absolute; display: block; }
 .project-video img.vid-img, .project-fx img.fx-vid { object-fit: cover; }   /* 자동 재생이 막힌 Safari에서 영상 대신 끼우는 mp4 이미지 */
+.project-fx .fx-swatch { position: absolute; overflow: hidden; }   /* 컬러 칩 모션 (works-data swatch) */
+.project-fx .fx-swatch > i { position: absolute; left: 0; width: 100%; display: block; will-change: transform; }
+.project-fx img.fx-swtext { position: absolute; display: block; }
