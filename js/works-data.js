@@ -60,7 +60,7 @@ window.WORKS = [
         [TRACING + 'e3.jpg', '페르소나 — 한지우, 34세'],
         [TRACING + 'e4.jpg', 'Trac:ing 로고'],
         [TRACING + 'e5.jpg', 'DESIGN MOTIF — 겹쳐지는 순간, 피부의 변화'],
-        [TRACING + 'e6.jpg', 'SERVICE FLOW — 맑고 선명한 블루'],
+        [TRACING + 'e6.jpg', 'COLOR SYSTEM — 맑고 선명한 블루'],
         [TRACING + 'e7.jpg', 'EVERY DAY EFFORTLESSLY YOU']],
       [[TRACING + 'e8.jpg', '아침 루틴 — 미러 화면', 0, { fx: ['bg', 'dial', 'title', 'ui', 'side'], video: [70, 241, 465, 263.5, 7] }],
         [TRACING + 'e9.jpg', '관심 지표 — 수분 · 유분', 0, { fx: ['bg', 'ui', 'side'] }],
