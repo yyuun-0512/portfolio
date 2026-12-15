@@ -96,37 +96,35 @@
           const dr = photo(src.replace(/([^/]+)\.jpg$/, 'fx/$1-draw.svg'), ''); dr.decoding = 'async';
           img.append(bg, dr);
         } else if (opt?.swatch) {
-          // 컬러 칩 모션 (예: 03 e9 Color): 줄무늬 톤이 잠시 보인 뒤, 위에서부터 대표색이 넓고 부드러운 그라데이션 경계로
-          // 사르르 내려와 칩 전체를 채우고, 잠시 머문 뒤 다시 위에서부터 걷히듯 내려가며 줄무늬가 드러남. 끝없이 반복.
+          // 컬러 칩 모션 (예: 03 e9 Color): 줄무늬 칸은 그대로 두고, 칸마다 색이 대표색으로 부드럽게 바뀜 (위 칸부터 차례로).
+          // 모두 대표색이 되어 잠시 머문 뒤, 다시 위 칸부터 차례로 원래 톤으로 부드럽게 돌아옴. 끝없이 반복.
           // swatch.boxes = [{ box: [x, y, w, h], r: 모서리, rows: [[y, h, 색], …] (위→아래, 920×532 기준), solid: 대표색 }]
           // swatch.text = [x, y, w, h]: 칩 위 글자(fx/<이름>-text.png, 투명 배경)를 다시 얹는 자리
-          const STRIPES = 2.4, GROW = 3.4, SOLID = 1.4, SHRINK = 3.4, F = 38, T = STRIPES + GROW + SOLID + SHRINK;
-          const EASE = 'cubic-bezier(.37, 0, .63, 1)', pct = t => (t / T * 100).toFixed(3) + '%';
+          const STRIPES = 2.4, FADE = 1.8, STAGGER = .2, SOLID = 1.6, EASE = 'cubic-bezier(.37, 0, .63, 1)';
           img = el('div', 'project-fx fx-plain');
           img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
           const still = photo(src, ''); still.loading = 'lazy'; still.decoding = 'async'; still.className = 'fx-bg';
           img.append(still);
           const css = [];
-          if (!document.getElementById('fxsw-prop')) css.push('@property --swa { syntax: "<percentage>"; inherits: false; initial-value: 50%; } @property --swb { syntax: "<percentage>"; inherits: false; initial-value: 50%; }');
           opt.swatch.boxes.forEach(({ box: [x, y, w, hh], r, rows, solid }, bi) => {
             const chip = el('div', 'fx-swatch');
             Object.assign(chip.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%', borderRadius: (r / w * 100) + '% / ' + (r / hh * 100) + '%', background: solid });
+            const wave = FADE + (rows.length - 1) * STAGGER, T = STRIPES + wave + SOLID + wave, pct = t => (t / T * 100).toFixed(3) + '%';
             rows.forEach(([ry, rh, c], k) => {
               const row = el('i');
-              const bottom = k === rows.length - 1 ? hh : rows[k + 1][0] - y;   // 다음 줄까지 이어 칠해 틈이 없게
+              const bottom = k === rows.length - 1 ? hh : rows[k + 1][0] - y;   // 다음 칸까지 이어 칠해 틈이 없게
               Object.assign(row.style, { top: (ry - y) / hh * 100 + '%', height: (Math.max(bottom, ry - y + rh) - (ry - y)) / hh * 100 + '%', background: c });
+              if (c.toLowerCase() !== solid.toLowerCase()) {
+                const go = STRIPES + k * STAGGER, back = STRIPES + wave + SOLID + k * STAGGER;
+                const name = 'fxsw' + bi + '_' + k;
+                css.push(`@keyframes ${name} { 0%, ${pct(go)} { background-color: ${c}; animation-timing-function: ${EASE} } ${pct(go + FADE)}, ${pct(back)} { background-color: ${solid}; animation-timing-function: ${EASE} } ${pct(back + FADE)}, 100% { background-color: ${c} } }`);
+                row.style.animation = `${name} ${T}s linear infinite`;
+              }
               chip.append(row);
             });
-            const name = 'fxsw' + bi;   // 위 → 아래: 대표색의 아래 경계(--swb)가 내려와 채우고, 위 경계(--swa)가 뒤따라 내려가며 걷힘
-            css.push(`@keyframes ${name} { 0%, ${pct(STRIPES)} { --swa: ${-F}%; --swb: ${-F}%; animation-timing-function: ${EASE} } ${pct(STRIPES + GROW)}, ${pct(STRIPES + GROW + SOLID)} { --swa: ${-F}%; --swb: ${100 + F}%; animation-timing-function: ${EASE} } 100% { --swa: ${100 + F}%; --swb: ${100 + F}%; } }`);
-            const fill = el('b', 'fx-swfill');
-            fill.style.background = solid;
-            fill.style.setProperty('--f', F + '%');
-            fill.style.animation = `${name} ${T}s linear infinite`;
-            chip.append(fill);
             img.append(chip);
           });
-          const st = document.createElement('style'); st.id = 'fxsw-prop'; st.textContent = css.join('\n'); document.head.append(st);
+          const st = document.createElement('style'); st.textContent = css.join('\n'); document.head.append(st);
           if (opt.swatch.text) {
             const [x, y, w, hh] = opt.swatch.text;
             const t = photo(src.replace(/([^/]+)\.jpg$/, 'fx/$1-text.png'), ''); t.decoding = 'async'; t.className = 'fx-swtext';
