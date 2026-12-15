@@ -7,7 +7,7 @@ const VERSO = 'assets/work/verso/';   // Figma "PROJECT 상세" verso 섹션: v_
 const COFFEE = 'assets/work/coffee/';   // Figma "PROJECT 상세" hand drip coffee 섹션(72:148): h_TN → h1–h3 → h4–h6
 const KURLY = 'assets/work/kurly/';   // 같은 파일 kurly 섹션(93:7938): k1 → cover, 나머지 위→아래 k2–k13 (k12 폰 화면 영상: Desktop 화면 기록 10.34.46 → fx/k12-ui.mp4)
 const EMORA = 'assets/work/emora/';   // 같은 파일 emora 섹션(92:4224): em1 → cover, 나머지 위→아래 e2–e15 (e6 Features · e10 Watch face: 원본 사이트 emora2026.github.io 의 자동 전환을 녹화해 프레임에 맞춘 영상 / e8 로고 · e14 Archive: 원본 영상)
-const TYPE = 'assets/work/type/';   // 같은 파일 '서체꼴 이야기' 페이지 안상수체 섹션(186:2299): h1 → an2–an5 (an2 → cover), 타이포그래피 에세이
+const TYPE = 'assets/work/type/';   // 같은 파일 '서체꼴 이야기' 페이지 안상수체 섹션(186:2299): 섬네일(194:2429) → cover, h1 → an2–an5, 타이포그래피 에세이
 const TRACING = 'assets/work/tracing/';   // Figma "VERSO — Flower Carrier Dieline" 파일 tracing 섹션(82:13326): 첫 프레임 → cover, 나머지 위→아래 e1–e18
 window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
