@@ -199,7 +199,7 @@
   .hero-foot {
     display: flex; justify-content: space-between; align-items: center;
     position: absolute; left: var(--m-pad); right: var(--m-pad); bottom: var(--m-pad);
-    padding-top: 12px; border-top: 1px solid currentColor;
+    padding-top: 0;
     font-size: 12px; line-height: 15.6px; letter-spacing: .04em; white-space: nowrap;
   }
   .hero-foot-copy { font-weight: 400; }
