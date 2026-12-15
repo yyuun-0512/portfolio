@@ -1,0 +1,121 @@
+/* ── 모바일 (화면 폭 760px 이하) ──
+   데스크톱은 1920 × 1080 아트보드를 통째로 축소하지만, 휴대폰에서는 그러면 글자가 0.2배로 작아져 읽을 수 없음.
+   그래서 760px 이하에서는 축소 없이(--scale: 1) 같은 글자 크기(외곽선 데이터 그대로) 그대로 화면 폭에 맞춰 다시 배치함.
+   js 쪽 판단 기준도 같은 값: window.isMobile() (js/ui.js 위 첫 줄과 각 페이지 fit) */
+@media (max-width: 760px) {
+  :root { --m-pad: 20px; }
+
+  /* 무대: 축소 없이 화면 크기 그대로 */
+  .stage {
+    left: 0; top: 0;
+    width: 100vw; height: 100vh; height: 100svh;
+    transform: none;
+  }
+
+  /* 로고 + 메뉴: 왼쪽 위 (터치 기기는 메뉴가 늘 보임) */
+  .brand { left: var(--m-pad); top: var(--m-pad); }
+  .work-page .brand, .about-page .brand, .project-page .brand { left: var(--m-pad); top: var(--m-pad); }
+  .nav a { left: 128px; }
+
+  /* ── 홈 ── */
+  .credit { left: var(--m-pad); top: auto; bottom: var(--m-pad); }
+  .tone { left: auto; right: var(--m-pad); top: calc(var(--m-pad) + 3px); }
+
+  /* ── WORK ── */
+  .stage[data-view="menu"] .brand, .stage.is-converge .brand { transform: none; }
+  .stage.is-converge .work-list { transform: none; }
+  /* 분류 메뉴: 로고 아래 한 줄(넘치면 다음 줄), 목록 · 카드 화면에서도 계속 보임 */
+  .work-filters {
+    left: var(--m-pad); top: 112px; width: calc(100vw - 2 * var(--m-pad)); height: auto;
+    display: flex; flex-wrap: wrap; gap: 10px 22px;
+  }
+  .work-filter, .stage[data-view="menu"] .work-filter,
+  .stage[data-view="list"] .work-filter, .stage[data-view="all"] .work-filter {
+    position: relative; left: auto; top: auto;
+    opacity: 1; visibility: visible; transform: none; pointer-events: auto;
+    transition: opacity .3s ease;
+  }
+  .work-filter[aria-current="true"]::before { transform: scale(1.75); }
+  .work-filter:not([aria-current="true"]) { opacity: .45; }
+
+  /* LIST: 번호 · 제목 / 아래 줄에 연도 · 분류 (흐리게), 넘치면 목록 안에서 스크롤 */
+  .work-list {
+    left: 0; right: 0; top: 176px; bottom: 0;
+    padding: 0 var(--m-pad);
+    overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .work-row { left: var(--m-pad); top: calc(var(--i) * 66px); width: calc(100vw - 2 * var(--m-pad)); height: 42px; }
+  .work-row::after { content: ""; display: block; height: 66px; }   /* 마지막 줄 아래 여백 (스크롤 끝) */
+  .work-row .no { left: 0; }
+  .work-row .title { left: 40px; }
+  .work-row .year { left: 40px; top: 22px; opacity: .4; }
+  .work-row .cat { left: 92px; top: 22px; opacity: .4; }
+  .work-list:hover .work-row { opacity: 1; }
+
+  /* ALL: 카드 폭은 js가 화면에 맞춰 --cw · --pitch로 정함. 손가락으로 옆으로 밀어서 봄 */
+  .work-cards { left: var(--m-pad); top: 176px; width: calc(100vw - var(--m-pad)); height: calc(100svh - 176px); clip-path: none; }
+  .work-card { width: var(--cw); transform: translateX(calc(var(--slot) * var(--pitch) + 40px)); }
+  .stage[data-view="all"] .work-card.is-in { transform: translateX(calc(var(--slot) * var(--pitch))); }
+  .work-card .thumb-move { width: var(--cw); height: calc(var(--cw) * 532 / 377); }
+  /* 제목은 번호 아래 줄로 (카드 폭 안에), 연도 · 분류는 늘 보임 */
+  .work-card .label { height: 52px; }
+  .work-card .label .title { left: 4px; top: 24px; }
+  .has-hover .work-card:not(.is-hover) .label .title .line { transform: none; }
+  .work-card .caption .line { transform: none; }
+
+  /* ── ABOUT · CONTACT ── */
+  .brand-layer .brand-stage::before {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; height: 104px;
+    background: linear-gradient(var(--background) 72%, transparent);
+  }
+  .scroll-tri { left: auto; right: var(--m-pad); top: calc(var(--m-pad) + 12px); }
+  .about { min-height: 100svh; }
+  .about-board {
+    position: relative; left: auto; top: auto;
+    width: auto;
+    padding: 132px var(--m-pad) 64px;
+    transform: none;
+  }
+  .about .m { overflow-x: visible; overflow-y: clip; }   /* 긴 줄이 화면 폭보다 조금 넓어도 옆이 잘리지 않게 (위아래 마스크는 그대로) */
+  .about-sec + .about-sec { margin-top: 140px; }
+  .about-approach { width: auto; }
+  .about-step + .about-step { margin-top: 64px; }
+  .about-rows { width: auto; }
+  .about-row { grid-template-columns: 56px 1fr; row-gap: 4px; }
+  .about-row dd:last-child { grid-column: 2; }
+  .about-foot { width: auto; margin-top: 140px; }
+  .about-label { margin-bottom: 40px; }
+
+  .contact-page .about-board { min-height: 100svh; }
+  .contact .about-sec + .about-sec { margin-top: 96px; }
+  .contact-rows .contact-row { grid-template-columns: 96px 1fr; }
+  .contact .contact-foot { margin-top: auto; padding-top: 96px; }
+
+  /* ── 프로젝트 상세 ── */
+  .project-page .viewport { height: auto; min-height: 0; overflow: visible; }
+  .project-page .stage { position: relative; height: auto; }
+  .project { position: relative; left: auto; top: auto; width: auto; margin: 124px var(--m-pad) 0; padding-bottom: 8px; }
+  .project-visual { width: 100%; height: auto; aspect-ratio: 920 / 532; clip-path: inset(0 59% 0 0); }
+  .is-shown .project-visual { clip-path: inset(0 0 0 0); }
+  .project-back { right: 92px; }
+  body.project-page:not(.has-more) { overflow-y: auto; }
+
+  .project-more-inner {
+    position: relative; left: auto; top: auto;
+    width: auto;
+    padding: 72px var(--m-pad) 120px;
+    transform: none;
+  }
+  .project-content { width: auto; gap: 72px; }
+  .project-group { gap: 14px; }
+  .project-shot { width: 100% !important; height: auto !important; aspect-ratio: var(--ar, 920 / 532); }
+  .project-shot.is-in, .project-shot { transform: none; }
+  .project-shot { transition: opacity .9s var(--ease-out); }
+}
+
+/* 아주 좁은 휴대폰 (iPhone SE 등 380px 이하): 여백을 조금 줄여 긴 제목이 화면 안에 들어가게 */
+@media (max-width: 380px) {
+  :root { --m-pad: 16px; }
+  .work-row .title, .work-row .year { left: 34px; }
+  .work-row .cat { left: 86px; }
+}
