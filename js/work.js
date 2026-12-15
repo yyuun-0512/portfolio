@@ -9,7 +9,7 @@
     const mobile = mobileQ.matches;
     root.style.setProperty('--scale', mobile ? 1 : Math.min(innerWidth / 1920, innerHeight / 1080));
     if (mobile) {
-      const cw = Math.round(Math.max(200, Math.min(innerWidth - 70, (innerHeight - 176 - 52 - 37 - 24) * 377 / 532)));
+      const cw = Math.round(Math.max(200, Math.min(innerWidth - 70, (innerHeight - 150 - 52 - 37 - 24) * 377 / 532)));
       root.style.setProperty('--cw', cw + 'px');
       root.style.setProperty('--pitch', cw + 16 + 'px');
     }
