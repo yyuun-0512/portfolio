@@ -133,3 +133,16 @@
   body[data-tone] .stage { touch-action: none; }          /* 홈: 화면을 끌어도 움직이지 않음 (삼각형 밝기 조절은 그대로) */
   .work-list { overscroll-behavior: contain; }
 }
+
+/* 모바일 WORK: ALL(카드) 없이 목록만 — 분류를 누르면 해당 줄만 남고 위로 모임 (js/work.js filterRows) */
+@media (max-width: 760px) {
+  .work-filter[href="#all"] { display: none; }
+  .work-cards { display: none; }
+  .stage[data-view="list"] .work-row {
+    transition:
+      opacity 500ms var(--ease-out),
+      top 700ms cubic-bezier(.22, .66, .29, 1),
+      transform 700ms cubic-bezier(.22, .66, .29, 1);
+  }
+  .stage[data-view="list"] .work-row.is-out { opacity: 0; transform: translateY(8px); pointer-events: none; }
+}
