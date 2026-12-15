@@ -55,40 +55,53 @@
   }
   const lerp = (a, b, t) => a + (b - a) * t;
 
-  /* ───────── 모바일 배치 ─────────
-     흩어진 단계: 아트보드(1920×1080)의 위치를 세로 화면 안쪽으로 비율대로 옮김.
-     문장 단계(Stage 04~08: 두 줄 문장): 한 줄에 한 단어씩, 왼쪽 위에서 오른쪽 아래로 비스듬히 내려가는 계단 —
-     사이트의 삼각형 빗변처럼. 단계 사이에서는 두 배치를 이어서 섞어 움직임이 끊기지 않게 함 */
+  /* ───────── 모바일 배치 (웹과 같은 구성) ─────────
+     · 삼각형 선: 웹과 같은 모양 · 방향(위를 향한 삼각형) 그대로, 화면 폭에 맞춰 같은 비율로 줄여 가운데에 (잘리지 않음)
+     · 흩어진 단어 · 점: 웹의 위치를 세로 화면 안쪽 영역에 비율대로 펼침
+     · 문장 단계: 웹처럼 가로로 읽히는 문장 — 단어 앞 네모 점과 함께 왼쪽 정렬로 줄바꿈 (영문 → 한글)
+     단계 사이에서는 두 배치를 이어서 섞어 움직임이 끊기지 않게 함 */
   const SENTENCE = DATA.stages.map(st => st.en.every(([, y]) => Math.abs(y - 555) < 12 || Math.abs(y - 599) < 12) ? 1 : 0);
-  const ROWS = [555, 599], LH = 34, MAX_W = 150;
-  // 흩어진 배치: 가로 아트보드를 시계 방향으로 90° 돌려 세로 화면에 그대로(같은 비율) 앉힘 → 삼각형 선 모양이 찌그러지지 않음.
-  // 단어는 왼쪽 위 기준이라 오른쪽 끝 단어가 화면 밖으로 나가지 않게 가로만 단어 폭만큼 안쪽으로
-  const TOP = 104, BOTTOM = 56;
-  const K = () => Math.min(MW / 1080, (MH - TOP - BOTTOM) / 1920);
-  const rot = (x, y) => { const k = K(); return [(MW - 1080 * k) / 2 + (1080 - y) * k, TOP + (MH - TOP - BOTTOM - 1920 * k) / 2 + x * k]; };
-  const scatter = (x, y) => { const [rx, ry] = rot(x, y); const k = K(), left = (MW - 1080 * k) / 2; return [16 + (rx - left) / (1080 * k) * (MW - 32 - 110), ry]; };
-  function slot(i, y) {   // 문장의 i번째 단어 자리 (+ 줄 기준에서 살짝 움직이는 만큼은 그대로)
-    const dy = y - ROWS[i < 6 ? 0 : 1];
-    return [28 + i / 10 * (MW - 48 - MAX_W), MH / 2 - 5 * LH + i * LH - 10 + dy];
+  const KR_ON = DATA.stages.map(st => st.kr.reduce((n, w) => n + w[2], 0) / st.kr.length);   // 단계마다 한글이 보이는 정도 (0 영문 ~ 1 한글)
+  const ROWS = [555, 599], TOP = 112, BOTTOM = 70, X0 = 26, GAP = 26, LH = 38;
+  const KL = () => Math.min((MW - 24) / 1480, (MH - TOP - BOTTOM) / 700);      // 삼각형 선 비율 (밑변 1459px이 화면 폭 안에)
+  const line = (x, y) => [MW / 2 + (x - 922) * KL(), (TOP + MH - BOTTOM) / 2 + (y - 600) * KL()];
+  const scatter = (x, y) => [16 + x / 1920 * (MW - 32 - 104), TOP + 10 + (y - 170) / 790 * (MH - TOP - BOTTOM - 40)];
+  // 문장 자리: 실제 단어 폭으로 화면 폭 안에서 줄바꿈 (윗줄 6단어 · 아랫줄 5단어는 웹처럼 따로 시작)
+  let slots = { en: [], kr: [] };
+  function layoutSlots() {
+    const place = nodes => {
+      const out = [], lines = [];
+      let x = X0, row = 0, ln = 0;
+      nodes.forEach((n, i) => {
+        const w = n.getBoundingClientRect().width || 60;
+        if (i === 6 || (x > X0 && x + w > MW - 20)) { ln++; x = X0; }
+        out.push([x, ln]); x += w + GAP;
+      });
+      const h = (ln + 1) * LH, y0 = (TOP + MH - BOTTOM) / 2 - h / 2;
+      return out.map(([x, l]) => [x, y0 + l * LH]);
+    };
+    slots = { en: place(enNodes), kr: place(krNodes) };
   }
-  const rotPt = (x, y) => rot(x, y);
-  function mobilePos(x, y, i, w) {
-    const [sx, sy] = scatter(x, y);
-    if (w <= 0 || i == null) return [sx, sy];
-    const [tx, ty] = slot(i, y);
-    return [sx + (tx - sx) * w, sy + (ty - sy) * w];
+  function toward(p, q, w) { return [p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w]; }
+  function mobilePos(x, y, i, w, lang) {   // 흩어진 자리 → 문장 자리 (+ 줄 기준에서 살짝 움직이는 만큼은 그대로)
+    const sp = scatter(x, y);
+    if (w <= 0) return sp;
+    const dy = y - ROWS[i < 6 ? 0 : 1];
+    const sl = lang === 'en' || lang === 'kr' ? slots[lang][i] : toward(slots.en[i], slots.kr[i], lang);
+    return toward(sp, [sl[0], sl[1] + dy], w);
   }
 
   /* ───────── 한 프레임 그리기: stage a → b, 진행도 t ───────── */
   function render(a, b, t) {
     const mobile = mobileQ.matches;
     const sw = lerp(SENTENCE[stages.indexOf(a)] || 0, SENTENCE[stages.indexOf(b)] || 0, t);
-    const LS = mobile ? K() : 1;   // 모바일: 선 길이도 같은 비율
+    const LS = mobile ? KL() : 1;   // 모바일: 선 길이도 같은 비율
+    const kw = lerp(KR_ON[stages.indexOf(a)] || 0, KR_ON[stages.indexOf(b)] || 0, t);   // 문장 앞 점이 따라갈 말 (영문 ↔ 한글)
     lineNodes.forEach((el, i) => {
       const A = a.lines[i], B = b.lines[i];
       let cx = lerp(A[0], B[0], t), cy = lerp(A[1], B[1], t);
       let len = lerp(A[2], B[2], t), rot = lerp(A[3], B[3], t);
-      if (mobile) { [cx, cy] = rotPt(cx, cy); len *= LS; rot += 90; }
+      if (mobile) { [cx, cy] = line(cx, cy); len *= LS; }
       const th = lerp(A[4], B[4], t);
       el.style.width = len + 'px';
       el.style.height = th + 'px';
@@ -100,14 +113,14 @@
       const el = dotNodes[i];
       let x = lerp(A[0], B[0], t), y = lerp(A[1], B[1], t);
       // 앞 11개 점 = 문장 단어 앞의 네모 (단어 왼쪽 17px): 모바일에서도 단어를 따라감
-      if (mobile) { if (i < 11) { [x, y] = mobilePos(x + 17, y, i, sw); x -= 17; } else [x, y] = rotPt(x, y); }
+      if (mobile) { if (i < 11) { [x, y] = mobilePos(x + 17, y, i, sw, kw); x -= 17; } else [x, y] = scatter(x, y); }
       el.style.transform = `translate(${x}px, ${y}px)`;
       el.style.opacity = lerp(A[2], B[2], t);
     });
     const words = (nodes, key) => nodes.forEach((el, i) => {
       const A = a[key][i], B = b[key][i];
       let x = lerp(A[0], B[0], t), y = lerp(A[1], B[1], t);
-      if (mobile) [x, y] = mobilePos(x, y, i, sw);
+      if (mobile) [x, y] = mobilePos(x, y, i, sw, key);
       el.style.transform = `translate(${x}px, ${y}px)`;
       el.style.opacity = lerp(A[2], B[2], t);
     });
@@ -261,6 +274,7 @@
   /* ───────── 서체 로딩 후 시작 (대체 서체로 잠깐 보이는 것 방지) ───────── */
   render(stages[0], stages[0], 0);
   window.outline?.();   // 글자 → 외곽선 (js/outline.js)
+  layoutSlots(); addEventListener('resize', layoutSlots);
   const start = () => { body.classList.add('is-ready'); requestAnimationFrame(frame); };
   (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]) : Promise.resolve()).then(start);
 })();
