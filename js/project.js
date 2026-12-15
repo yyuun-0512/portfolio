@@ -87,12 +87,20 @@
             card.append(p);
           });
           img.append(still, card);
+        } else if (opt?.draw) {
+          // 아이콘이 그려지는 모션 (예: 08 h4 Grinder · Dripper · Kettle): 아이콘을 뺀 배경(fx/<이름>-bg.jpg) 위에
+          // 선이 차례로 그려지는 SVG(fx/<이름>-draw.svg, 안에 CSS 애니메이션 포함)를 겹침. 그려진 뒤 잠시 머물고 사라졌다 다시 그려짐 (반복)
+          img = el('div', 'project-fx fx-plain');
+          img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
+          const bg = photo(src.replace(/([^/]+)\.jpg$/, 'fx/$1-bg.jpg'), ''); bg.loading = 'lazy'; bg.decoding = 'async'; bg.className = 'fx-bg';
+          const dr = photo(src.replace(/([^/]+)\.jpg$/, 'fx/$1-draw.svg'), ''); dr.decoding = 'async';
+          img.append(bg, dr);
         } else if (opt?.swatch) {
-          // 컬러 칩 모션 (예: 03 e9 Color): 줄무늬 톤이 잠시 보인 뒤, 대표색 줄에서 대표색이 부드러운 그라데이션 경계로
-          // 위아래로 번지듯 퍼져(쓰아악) 칩 전체를 채우고, 잠시 머문 뒤 다시 대표색 줄로 스며들듯 모여 줄무늬가 드러남. 끝없이 반복.
+          // 컬러 칩 모션 (예: 03 e9 Color): 줄무늬 톤이 잠시 보인 뒤, 위에서부터 대표색이 넓고 부드러운 그라데이션 경계로
+          // 사르르 내려와 칩 전체를 채우고, 잠시 머문 뒤 다시 위에서부터 걷히듯 내려가며 줄무늬가 드러남. 끝없이 반복.
           // swatch.boxes = [{ box: [x, y, w, h], r: 모서리, rows: [[y, h, 색], …] (위→아래, 920×532 기준), solid: 대표색 }]
           // swatch.text = [x, y, w, h]: 칩 위 글자(fx/<이름>-text.png, 투명 배경)를 다시 얹는 자리
-          const STRIPES = 2.6, GROW = 2.8, SOLID = 1.6, SHRINK = 2.8, F = 30, T = STRIPES + GROW + SOLID + SHRINK;
+          const STRIPES = 2.4, GROW = 3.4, SOLID = 1.4, SHRINK = 3.4, F = 38, T = STRIPES + GROW + SOLID + SHRINK;
           const EASE = 'cubic-bezier(.37, 0, .63, 1)', pct = t => (t / T * 100).toFixed(3) + '%';
           img = el('div', 'project-fx fx-plain');
           img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
@@ -100,7 +108,6 @@
           img.append(still);
           const css = [];
           if (!document.getElementById('fxsw-prop')) css.push('@property --swa { syntax: "<percentage>"; inherits: false; initial-value: 50%; } @property --swb { syntax: "<percentage>"; inherits: false; initial-value: 50%; }');
-          css.push(`@keyframes fxsw-o { 0%, ${pct(STRIPES)} { opacity: 0; animation-timing-function: ease-out } ${pct(STRIPES + GROW * .45)}, ${pct(STRIPES + GROW + SOLID + SHRINK * .55)} { opacity: 1; animation-timing-function: ease-in } ${pct(T - .05)}, 100% { opacity: 0 } }`);
           opt.swatch.boxes.forEach(({ box: [x, y, w, hh], r, rows, solid }, bi) => {
             const chip = el('div', 'fx-swatch');
             Object.assign(chip.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%', borderRadius: (r / w * 100) + '% / ' + (r / hh * 100) + '%', background: solid });
@@ -110,14 +117,12 @@
               Object.assign(row.style, { top: (ry - y) / hh * 100 + '%', height: (Math.max(bottom, ry - y + rh) - (ry - y)) / hh * 100 + '%', background: c });
               chip.append(row);
             });
-            const pv = rows.find(rw => rw[2].toLowerCase() === solid.toLowerCase());
-            const mid = ((pv[0] + pv[1] / 2) - y) / hh * 100;
-            const name = 'fxsw' + bi + '_' + Math.round(mid * 10);
-            css.push(`@keyframes ${name} { 0%, ${pct(STRIPES)} { --swa: ${mid}%; --swb: ${mid}%; animation-timing-function: ${EASE} } ${pct(STRIPES + GROW)}, ${pct(STRIPES + GROW + SOLID)} { --swa: ${-F}%; --swb: ${100 + F}%; animation-timing-function: ${EASE} } 100% { --swa: ${mid}%; --swb: ${mid}%; } }`);
+            const name = 'fxsw' + bi;   // 위 → 아래: 대표색의 아래 경계(--swb)가 내려와 채우고, 위 경계(--swa)가 뒤따라 내려가며 걷힘
+            css.push(`@keyframes ${name} { 0%, ${pct(STRIPES)} { --swa: ${-F}%; --swb: ${-F}%; animation-timing-function: ${EASE} } ${pct(STRIPES + GROW)}, ${pct(STRIPES + GROW + SOLID)} { --swa: ${-F}%; --swb: ${100 + F}%; animation-timing-function: ${EASE} } 100% { --swa: ${100 + F}%; --swb: ${100 + F}%; } }`);
             const fill = el('b', 'fx-swfill');
             fill.style.background = solid;
             fill.style.setProperty('--f', F + '%');
-            fill.style.animation = `${name} ${T}s linear infinite, fxsw-o ${T}s linear infinite`;
+            fill.style.animation = `${name} ${T}s linear infinite`;
             chip.append(fill);
             img.append(chip);
           });
