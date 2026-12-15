@@ -33,8 +33,7 @@ window.WORKS = [
         [KURLY + 'k12.jpg', '뷰티 컬리 홈 화면', 0, { video: [362.35, 56.69, 192.32, 418.66, 24], over: [351.78, 49, 214.89, 434.1] }],
         [KURLY + 'k13.jpg', '뷰티 컬리 앱 화면 목업']]
     ] },
-  { no: '03', year: '2026', cat: 'UI/UX',    title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
-  { no: '04', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA',
+  { no: '03', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA',
     cover: EMORA + 'cover.jpg',
     detail: [
       [[EMORA + 'e2.jpg', 'Overview — 복잡한 마음을 알아차리고, 감정과 행동 사이에 틈을 만듭니다'],
@@ -52,7 +51,7 @@ window.WORKS = [
         [EMORA + 'e14.jpg', 'Archive — 감정 기록 화면', 0, { video: [328, 45, 203.3, 442, 10] }],
         [EMORA + 'e15.jpg', 'emora UI 컴포넌트']]
     ] },
-  { no: '05', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing',
+  { no: '04', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing',
     cover: TRACING + 'cover.jpg',
     detail: [
       [[TRACING + 'e1.jpg', 'PROJECT APPROACH — 출근 준비 시간과 피부 관리'],
@@ -74,19 +73,18 @@ window.WORKS = [
         [TRACING + 'e17.jpg', '미러와 모바일 연동', 0, { video: [589, 181, 201.5, 189, 12] }],
         [TRACING + 'e18.jpg', '부위별 피부 고민 단계', 0, { video: [537, 370, 305.5, 62, 15] }]]
     ] },
-  { no: '06', year: '2026', cat: 'BRANDING', title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
-  { no: '07', year: '2026', cat: 'BRANDING', title: 'SAY IT WITHOUT WORDS, VERSO',
+  { no: '05', year: '2026', cat: 'BRANDING', title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
+  { no: '06', year: '2026', cat: 'BRANDING', title: 'SAY IT WITHOUT WORDS, VERSO',
     cover: VERSO + 'cover.jpg',
     detail: [
       [[VERSO + 'v1.jpg', 'VERSO 브랜드 소개 — 꽃이 지닌 말 없는 언어'], [VERSO + 'v2.jpg', '브랜드 핵심 가치 — MEANING · CURATION · EXPRESSION'], [VERSO + 'v3.jpg', '디자인 확장 — Duality · Unspoken · Expression'], [VERSO + 'v4.jpg', 'SAY IT WITHOUT WORDS 로고']],
       [[VERSO + 'v5.jpg', 'VERSO 심볼과 로고타입 그리드'], [VERSO + 'v6.jpg', '심볼 패턴', 574], [VERSO + 'v7.jpg', '컬러 시스템 #A79BC8 · #EEE3A5 · #F8F7F4'], [VERSO + 'v8.jpg', '명함과 포장지 목업'], [VERSO + 'v9.jpg', '쇼핑백 패키지'], [VERSO + 'v10.jpg', '쇼핑백 거리 목업']]
     ] },
-  { no: '08', year: '2026', cat: 'WEB',      title: '서체꼴 이야기, 자간 행간 사이사이' },
-  { no: '09', year: '2026', cat: 'GRAPHIC',  title: 'HAND DRIP COFFEE 아이콘 디자인',
+  { no: '07', year: '2026', cat: 'WEB',      title: '서체꼴 이야기, 자간 행간 사이사이' },
+  { no: '08', year: '2026', cat: 'GRAPHIC',  title: 'HAND DRIP COFFEE 아이콘 디자인',
     cover: COFFEE + 'cover.jpg',
     detail: [
       [[COFFEE + 'h1.jpg', '핸드드립 커피가 한 방울씩 떨어지는 순간에서 받은 영감'], [COFFEE + 'h2.jpg', 'VISUAL TRANSLATION — 추출의 간격과 리듬을 선과 여백으로'], [COFFEE + 'h3.jpg', '아이콘 규칙 — Corner & line gap · Line interval']],
       [[COFFEE + 'h4.jpg', 'Grinder · Dripper · Kettle 아이콘'], [COFFEE + 'h5.jpg', '핸드드립 도구 아이콘 세트'], [COFFEE + 'h6.mp4', 'How to make drip coffee — 아이콘으로 보는 추출 순서']]
-    ] },
-  { no: '10', year: '2026', cat: 'GRAPHIC',  title: '서울 역사 박물관 엽서 디자인' }
+    ] }
 ];
