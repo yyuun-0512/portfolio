@@ -61,11 +61,17 @@
      사이트의 삼각형 빗변처럼. 단계 사이에서는 두 배치를 이어서 섞어 움직임이 끊기지 않게 함 */
   const SENTENCE = DATA.stages.map(st => st.en.every(([, y]) => Math.abs(y - 555) < 12 || Math.abs(y - 599) < 12) ? 1 : 0);
   const ROWS = [555, 599], LH = 34, MAX_W = 150;
-  const scatter = (x, y) => [20 + x / 1920 * (MW - 40 - 120), 128 + (y - 150) / 850 * (MH - 128 - 110)];
+  // 흩어진 배치: 가로 아트보드를 시계 방향으로 90° 돌려 세로 화면에 그대로(같은 비율) 앉힘 → 삼각형 선 모양이 찌그러지지 않음.
+  // 단어는 왼쪽 위 기준이라 오른쪽 끝 단어가 화면 밖으로 나가지 않게 가로만 단어 폭만큼 안쪽으로
+  const TOP = 104, BOTTOM = 56;
+  const K = () => Math.min(MW / 1080, (MH - TOP - BOTTOM) / 1920);
+  const rot = (x, y) => { const k = K(); return [(MW - 1080 * k) / 2 + (1080 - y) * k, TOP + (MH - TOP - BOTTOM - 1920 * k) / 2 + x * k]; };
+  const scatter = (x, y) => { const [rx, ry] = rot(x, y); const k = K(), left = (MW - 1080 * k) / 2; return [16 + (rx - left) / (1080 * k) * (MW - 32 - 110), ry]; };
   function slot(i, y) {   // 문장의 i번째 단어 자리 (+ 줄 기준에서 살짝 움직이는 만큼은 그대로)
     const dy = y - ROWS[i < 6 ? 0 : 1];
     return [28 + i / 10 * (MW - 48 - MAX_W), MH / 2 - 5 * LH + i * LH - 10 + dy];
   }
+  const rotPt = (x, y) => rot(x, y);
   function mobilePos(x, y, i, w) {
     const [sx, sy] = scatter(x, y);
     if (w <= 0 || i == null) return [sx, sy];
@@ -77,12 +83,12 @@
   function render(a, b, t) {
     const mobile = mobileQ.matches;
     const sw = lerp(SENTENCE[stages.indexOf(a)] || 0, SENTENCE[stages.indexOf(b)] || 0, t);
-    const LS = mobile ? (MW - 40) / 1920 * 1.7 : 1;   // 모바일: 삼각형 선 길이 비율
+    const LS = mobile ? K() : 1;   // 모바일: 선 길이도 같은 비율
     lineNodes.forEach((el, i) => {
       const A = a.lines[i], B = b.lines[i];
       let cx = lerp(A[0], B[0], t), cy = lerp(A[1], B[1], t);
-      let len = lerp(A[2], B[2], t); const rot = lerp(A[3], B[3], t);
-      if (mobile) { [cx, cy] = scatter(cx, cy); len *= LS; }
+      let len = lerp(A[2], B[2], t), rot = lerp(A[3], B[3], t);
+      if (mobile) { [cx, cy] = rotPt(cx, cy); len *= LS; rot += 90; }
       const th = lerp(A[4], B[4], t);
       el.style.width = len + 'px';
       el.style.height = th + 'px';
@@ -94,7 +100,7 @@
       const el = dotNodes[i];
       let x = lerp(A[0], B[0], t), y = lerp(A[1], B[1], t);
       // 앞 11개 점 = 문장 단어 앞의 네모 (단어 왼쪽 17px): 모바일에서도 단어를 따라감
-      if (mobile) { if (i < 11) { [x, y] = mobilePos(x + 17, y, i, sw); x -= 17; } else [x, y] = scatter(x, y); }
+      if (mobile) { if (i < 11) { [x, y] = mobilePos(x + 17, y, i, sw); x -= 17; } else [x, y] = rotPt(x, y); }
       el.style.transform = `translate(${x}px, ${y}px)`;
       el.style.opacity = lerp(A[2], B[2], t);
     });
