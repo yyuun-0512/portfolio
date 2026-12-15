@@ -5,6 +5,7 @@
 const MOA = 'assets/work/moa/';
 const VERSO = 'assets/work/verso/';   // Figma "PROJECT 상세" verso 섹션: v_cover → v1–v4 → v5–v10 (v6만 높이 574)
 const COFFEE = 'assets/work/coffee/';   // Figma "PROJECT 상세" hand drip coffee 섹션(72:148): h_TN → h1–h3 → h4–h6
+const EMORA = 'assets/work/emora/';   // 같은 파일 emora 섹션(92:4224): em1 → cover, 나머지 위→아래 e2–e15 (e8 Brand의 로고 영상은 원본 파일이 생기면 교체)
 const TRACING = 'assets/work/tracing/';   // Figma "VERSO — Flower Carrier Dieline" 파일 tracing 섹션(82:13326): 첫 프레임 → cover, 나머지 위→아래 e1–e18
 window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
@@ -15,7 +16,24 @@ window.WORKS = [
     ] },
   { no: '02', year: '2026', cat: 'UI/UX',    title: '매일을 나답게 더 좋은 취향의 발견, 뷰티 컬리' },
   { no: '03', year: '2026', cat: 'UI/UX',    title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
-  { no: '04', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA' },
+  { no: '04', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA',
+    cover: EMORA + 'cover.jpg',
+    detail: [
+      [[EMORA + 'e2.jpg', 'Overview — 복잡한 마음을 알아차리고, 감정과 행동 사이에 틈을 만듭니다'],
+        [EMORA + 'e3.jpg', 'Background — 여러 감정이 함께하는 우리의 일상'],
+        [EMORA + 'e4.jpg', '감정에 머무르지 않고 충동 행동으로 이어지는 순간'],
+        [EMORA + 'e5.jpg', 'Persona — 윤서아'],
+        [EMORA + 'e6.jpg', 'Features — 생체 신호의 변화를 감지하는 감지 단계'],
+        [EMORA + 'e7.jpg', 'Strategy — Watch · Mobile · User 흐름']],
+      [[EMORA + 'e8.jpg', 'Brand — emora 로고'],
+        [EMORA + 'e9.jpg', 'Color — emora 컬러 시스템'],
+        [EMORA + 'e10.jpg', 'Watch face — 생체신호로 구분되는 네 가지 감정 상태'],
+        [EMORA + 'e11.jpg', '마음을 알아채고, 나만의 회복으로'],
+        [EMORA + 'e12.jpg', 'Check — Sensing · Check · Result'],
+        [EMORA + 'e13.jpg', 'Care — 케어 화면'],
+        [EMORA + 'e14.jpg', 'Archive — 감정 기록 화면'],
+        [EMORA + 'e15.jpg', 'emora UI 컴포넌트']]
+    ] },
   { no: '05', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing',
     cover: TRACING + 'cover.jpg',
     detail: [
