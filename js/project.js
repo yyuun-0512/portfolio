@@ -11,7 +11,7 @@
   const w = WORKS[i];
   // NEXT는 상세가 있는(열린) 프로젝트끼리만 이어짐 — 준비 중(Coming soon)은 건너뜀
   const nextOpen = from => { for (let k = 1; k <= WORKS.length; k++) { const c = WORKS[(from + k) % WORKS.length]; if (c.detail) return c; } return WORKS[(from + 1) % WORKS.length]; };
-  const next = nextOpen(i), after = nextOpen(WORKS.indexOf(next));
+  const next = nextOpen(i);
   const hasMore = Array.isArray(w.detail) && w.detail.length > 0;
 
   const el = (tag, cls, text) => {
@@ -249,9 +249,10 @@
     label.append(el('span', 'no', next.no), h2);
     const meta = el('footer', 'project-meta');
     const back = el('a', 'project-back', 'ALL WORK'); back.href = 'work.html#all';
-    const nn = el('a', 'project-next', `NEXT  ${after.no}`); nn.href = 'project.html?id=' + after.no;
+    // 아래 NEXT도 위 제목과 같은 다음 프로젝트로 (한 칸 건너뛰지 않게)
+    const nn = el('a', 'project-next', `NEXT  ${next.no}`); nn.href = 'project.html?id=' + next.no;
     nn.dataset.cursor = 'detail-dark';
-    nn.setAttribute('aria-label', `다음 프로젝트: ${after.no} ${after.title}`);
+    nn.setAttribute('aria-label', `다음 프로젝트: ${next.no} ${next.title}`);
     meta.append(el('span', 'no', next.year), el('span', 'title', next.cat), back, nn);
     up.append(label, meta);
     content.append(up);
