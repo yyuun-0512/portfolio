@@ -45,9 +45,21 @@
     const content = $('project-content');
     w.detail.forEach(group => {
       const g = el('div', 'project-group');
-      group.forEach(([src, alt, h]) => {   // h: 높이가 532가 아닌 이미지만 (예: 574)
+      group.forEach(([src, alt, h, opt]) => {   // h: 높이가 532가 아닌 이미지만 (예: 574) · opt.fx: 기능 설명 모션 레이어
         let img;
-        if (src.endsWith('.mp4')) {
+        if (opt?.fx) {
+          // 기능 설명 모션 (05 Trac:ing): 배경 → 다이얼 → 제목 → 화면 → 옆 글 순서로 겹친 투명 레이어.
+          // 파일: 같은 폴더 fx/<이름>-<층>.webp (배경만 .jpg). 화면에 들어오면 .is-in 으로 차례로 등장.
+          img = el('div', 'project-fx');
+          img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
+          if (opt.bg) img.style.background = opt.bg;
+          const base = src.replace(/([^/]+)\.jpg$/, 'fx/$1-');
+          opt.fx.forEach(L => {
+            const layer = photo(base + L + (L === 'bg' ? '.jpg' : '.webp'), '');
+            layer.className = 'fx-' + L; layer.loading = 'lazy'; layer.decoding = 'async';
+            img.append(layer);
+          });
+        } else if (src.endsWith('.mp4')) {
           // 영상: 소리 없이 자동 재생 · 반복.
           // 층: 영상(첫 화면 .jpg) → Figma 색 레이어(#313131 50%) → 아이콘·글자(-overlay.png)
           img = el('div', 'project-video');
@@ -127,6 +139,11 @@
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
     shots.forEach(s => io.observe(s));
+    // 기능 설명 모션: 화면이 절반쯤 보일 때 층별로 시작
+    const fxo = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('fx-on'); fxo.unobserve(e.target); }
+    }), { threshold: .45 });
+    document.querySelectorAll('.project-fx').forEach(s => fxo.observe(s));
   }
 
   // 페이지를 떠날 때 살짝 흐려지며 이동
