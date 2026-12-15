@@ -164,3 +164,8 @@
   .about-foot { margin-top: 120px; }
   .about-page:not(.contact-page) .about-board { padding-bottom: 76px; }   /* 맨 아래 © 2026 줄이 화면에 들어왔다고 감지될 만큼 (아래 10% 기준) */
 }
+
+/* 모바일 히어로: 단어 · 점을 0.6배로 줄일 때 왼쪽 위 기준으로 (js/hero.js) */
+@media (max-width: 760px) {
+  .hero-word, .hero-dot { transform-origin: 0 0; }
+}
