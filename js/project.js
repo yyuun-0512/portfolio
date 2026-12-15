@@ -46,11 +46,30 @@
     w.detail.forEach(group => {
       const g = el('div', 'project-group');
       group.forEach(([src, alt, h]) => {   // h: 높이가 532가 아닌 이미지만 (예: 574)
-        const img = photo(src, alt);
-        img.className = 'project-shot';
+        let img;
+        if (src.endsWith('.mp4')) {
+          // 영상: 소리 없이 자동 재생 · 반복.
+          // 층: 영상(첫 화면 .jpg) → Figma 색 레이어(#313131 50%) → 아이콘·글자(-overlay.png)
+          img = el('div', 'project-video');
+          img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
+          const v = el('video');
+          // Safari 자동 재생: src보다 먼저 muted · playsinline 속성을 달아야 함
+          ['muted', 'loop', 'autoplay', 'playsinline'].forEach(a => v.setAttribute(a, ''));
+          v.muted = true; v.preload = 'auto';
+          v.poster = src.replace(/\.mp4$/, '.jpg');
+          v.src = src;
+          const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
+          v.addEventListener('loadeddata', play);
+          new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : v.pause())).observe(img);
+          const ov = photo(src.replace(/\.mp4$/, '-overlay.png'), '');
+          img.append(v, el('div', 'project-video-tint'), ov);
+        } else {
+          img = photo(src, alt);
+          img.loading = 'lazy'; img.decoding = 'async';
+        }
+        img.classList.add('project-shot');
         img.width = 920; img.height = h || 532;
         if (h) img.style.height = h + "px";
-        img.loading = 'lazy'; img.decoding = 'async';
         g.append(img);
       });
       content.append(g);
