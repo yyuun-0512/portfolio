@@ -58,7 +58,29 @@
           Object.assign(v.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%', borderRadius: r + 'px' });
           return v;
         };
-        if (opt?.video && !opt.fx) {
+        if (opt?.seq) {
+          // 아이콘 모션 (예: 02 k8 % 아이콘): Figma 변형 n개가 차례로 교차 전환(머묾 hold초 → 전환 fade초), 끝없이 반복.
+          // fx/<이름>-s1.png … -sN.png (투명 배경 흰 모양) 을 seq.box [x, y, w, h] 자리에 겹치고, 원본의 첫 모양은 seq.bg 색으로 덮음.
+          const { box: [x, y, w, hh], n, hold, fade, bg } = opt.seq;
+          img = el('div', 'project-fx fx-plain');
+          img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
+          const still = photo(src, ''); still.loading = 'lazy'; still.decoding = 'async'; still.className = 'fx-bg';
+          const seq = el('div', 'fx-seq');
+          Object.assign(seq.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%', background: bg });
+          const T = n * (hold + fade), pct = t => (t / T * 100).toFixed(3) + '%';
+          const name = 'fxseq' + Math.round(T * 1000) + '_' + Math.round(hold * 1000);
+          if (!document.getElementById(name)) {
+            const st = document.createElement('style'); st.id = name;
+            st.textContent = `@keyframes ${name} { 0%, ${pct(hold)} { opacity: 1 } ${pct(hold + fade)}, ${pct(T - fade)} { opacity: 0 } 100% { opacity: 1 } }`;
+            document.head.append(st);
+          }
+          for (let i = 0; i < n; i++) {
+            const s = photo(src.replace(/([^/]+)\.jpg$/, `fx/$1-s${i + 1}.png`), ''); s.decoding = 'async';
+            s.style.animation = `${name} ${T}s ${i * (hold + fade) - T}s infinite ease-in-out`;
+            seq.append(s);
+          }
+          img.append(still, seq);
+        } else if (opt?.video && !opt.fx) {
           // 레이어 없는 화면 (예: e17 카드 · e18 가이드): 원본 이미지 위에 영상만
           img = el('div', 'project-fx fx-plain');
           img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
