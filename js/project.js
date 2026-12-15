@@ -231,7 +231,7 @@
         }
         img.classList.add('project-shot');
         img.width = 920; img.height = h || 532;
-        if (h) img.style.height = h + "px";
+        if (h) { img.style.height = h + "px"; img.style.setProperty("--ar", `920 / ${h}`); }   // 모바일은 폭에 맞춰 같은 비율로
         g.append(img);
       });
       content.append(g);
@@ -269,7 +269,10 @@
   }
 
   // 1920 × 1080 기준 축소/확대. 아래 내용은 transform이라 높이를 직접 맞춰 줌
+  // 모바일(폭 760px 이하): 축소 없이 첫 화면과 상세 이미지가 화면 폭에 맞춰 위아래로 이어짐 (css/mobile.css)
+  const mobileQ = matchMedia('(max-width: 760px)');
   function fit() {
+    if (mobileQ.matches) { scale = 1; root.style.setProperty('--scale', 1); if (hasMore) more.style.height = ''; return; }
     scale = Math.min(root.clientWidth / 1920, innerHeight / 1080);
     root.style.setProperty('--scale', scale);
     if (hasMore) more.style.height = Math.ceil(inner.offsetHeight * scale) + 'px';
