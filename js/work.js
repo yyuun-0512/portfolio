@@ -56,7 +56,7 @@
     listEl.append(row);
     const pv = el('div', 'preview');
     const pic = el('div', 'pic');
-    if (w.img) { const img = el('img'); img.src = w.img; img.alt = ''; pic.append(img); }
+    if (w.img) { const img = el('img'); img.src = (window.av || (s => s))(w.img); img.alt = ''; pic.append(img); }
     else pic.append(el('span', 'pic-cat', w.cat));
     pv.append(pic);
     previewEl.append(pv);
@@ -82,7 +82,7 @@
     const pic = el('div', 'pic');
     pic.setAttribute('role', 'img');
     pic.setAttribute('aria-label', w.title + ' 이미지 자리');
-    if (w.img) { const img = el('img'); img.src = w.img; img.alt = ''; pic.append(img); }
+    if (w.img) { const img = el('img'); img.src = (window.av || (s => s))(w.img); img.alt = ''; pic.append(img); }
     else pic.append(el('span', 'pic-cat', w.cat));
     picY.append(pic); picX.append(picY); picMove.append(picX); thumb.append(picMove); thumbMove.append(thumb);
     // 등장할 때 삼각형 꼭짓점(오른쪽 아래)을 축으로 회전하며 떠오름: thumb-spin(원근 · 삼각형 → 사각형 클립) > thumb-turn(회전)
