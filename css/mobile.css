@@ -169,3 +169,25 @@
 @media (max-width: 760px) {
   .hero-word, .hero-dot { transform-origin: 0 0; }
 }
+
+/* 모바일 메뉴 이동: 덜컹거림 · 반짝임 없이, 로고 · 메뉴는 같은 자리에 그대로
+   - 페이지가 준비되기 전에도 로고 · 메뉴는 숨기지 않음 (다른 내용만 준비 후 나타남)
+   - 메뉴 글자는 외곽선(SVG)으로 바뀐 뒤에만 보이게 → 대체 서체로 잠깐 보였다 바뀌는 흔들림 없음
+   - 누를 때 iOS 회색 하이라이트 없음
+   - 페이지 사이를 부드럽게 겹쳐 넘기고(Safari 18.2+ · Chrome), 로고 · 메뉴는 한 덩어리로 제자리에 고정 */
+@media (max-width: 760px) {
+  a, button, [role="slider"] { -webkit-tap-highlight-color: transparent; }
+  body:not(.is-ready) .brand, body:not(.is-ready) .brand-layer .stage { visibility: visible; }
+  body:not(.is-ready) .stage > :not(.brand):not(.scroll-tri) { visibility: hidden; }
+  .nav a:not(:has(svg.ol)) { visibility: hidden !important; }
+  .brand { view-transition-name: site-brand; }
+  ::view-transition-group(site-brand) { animation: none; }
+  ::view-transition-old(site-brand) { display: none; }
+  ::view-transition-new(site-brand) { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+}
+@view-transition { navigation: auto; }
+@media (max-width: 760px) {
+  /* 메뉴는 처음부터 제자리에 그대로 (스크립트가 '항상 보임'을 켜기 전 잠깐 숨었다 나타나는 반짝임 없음) */
+  .nav a:has(svg.ol) { opacity: 1 !important; visibility: visible !important; transform: none !important; transition: none !important; }
+}
