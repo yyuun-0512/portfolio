@@ -5,6 +5,7 @@
 const MOA = 'assets/work/moa/';
 const VERSO = 'assets/work/verso/';   // Figma "PROJECT 상세" verso 섹션: v_cover → v1–v4 → v5–v10 (v6만 높이 574)
 const COFFEE = 'assets/work/coffee/';   // Figma "PROJECT 상세" hand drip coffee 섹션(72:148): h_TN → h1–h3 → h4–h6
+const KURLY = 'assets/work/kurly/';   // 같은 파일 kurly 섹션(93:7938): k1 → cover, 나머지 위→아래 k2–k13 (k12 폰 화면 영상: Desktop 화면 기록 10.34.46 → fx/k12-ui.mp4)
 const EMORA = 'assets/work/emora/';   // 같은 파일 emora 섹션(92:4224): em1 → cover, 나머지 위→아래 e2–e15 (e8 Brand의 로고 영상은 원본 파일이 생기면 교체)
 const TRACING = 'assets/work/tracing/';   // Figma "VERSO — Flower Carrier Dieline" 파일 tracing 섹션(82:13326): 첫 프레임 → cover, 나머지 위→아래 e1–e18
 window.WORKS = [
@@ -14,7 +15,22 @@ window.WORKS = [
       [[MOA + 'm1.jpg', '데스크 리서치 — 2030 세대의 저축 경험 변화'], [MOA + 'm2.jpg', 'MOA 앱 아이콘'], [MOA + 'm3.jpg', 'MOA 로고와 컬러 시스템']],
       [[MOA + 'm4.jpg', '마음에 드는 적금은 스크랩'], [MOA + 'm5.jpg', '응원금을 통한 관계 기반 동기 부여'], [MOA + 'm6.jpg', '소셜 랭킹 · 소셜 적금 화면'], [MOA + 'm7.jpg', 'MOA 앱 화면 목업']]
     ] },
-  { no: '02', year: '2026', cat: 'UI/UX',    title: '매일을 나답게 더 좋은 취향의 발견, 뷰티 컬리' },
+  { no: '02', year: '2026', cat: 'UI/UX',    title: '매일을 나답게 더 좋은 취향의 발견, 뷰티 컬리',
+    cover: KURLY + 'cover.jpg',
+    detail: [
+      [[KURLY + 'k2.jpg', '뷰티 컬리 소개 — Every day, more you'],
+        [KURLY + 'k3.jpg', '뷰티 시장 배경 — 70개 · 2.3조 · 6.6조'],
+        [KURLY + 'k4.jpg', 'Problem — 복잡하고 분산된 큐레이션'],
+        [KURLY + 'k5.jpg', 'Design Keywords — For me · Unified · Simple'],
+        [KURLY + 'k6.jpg', 'Persona — 이다연'],
+        [KURLY + 'k7.jpg', 'Color · Typography — Beauty Kurly Purple, Pretendard'],
+        [KURLY + 'k8.jpg', '아이콘 시스템']],
+      [[KURLY + 'k9.jpg', '와이어프레임'],
+        [KURLY + 'k10.jpg', 'FOR ME 화면 목업'],
+        [KURLY + 'k11.jpg', '데일리 메이크업 STEP'],
+        [KURLY + 'k12.jpg', '뷰티 컬리 홈 화면', 0, { video: [362.35, 56.69, 192.32, 418.66, 24], over: [351.78, 49, 214.89, 434.1] }],
+        [KURLY + 'k13.jpg', '뷰티 컬리 앱 화면 목업']]
+    ] },
   { no: '03', year: '2026', cat: 'UI/UX',    title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
   { no: '04', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA',
     cover: EMORA + 'cover.jpg',
@@ -25,13 +41,13 @@ window.WORKS = [
         [EMORA + 'e5.jpg', 'Persona — 윤서아'],
         [EMORA + 'e6.jpg', 'Features — 생체 신호의 변화를 감지하는 감지 단계'],
         [EMORA + 'e7.jpg', 'Strategy — Watch · Mobile · User 흐름']],
-      [[EMORA + 'e8.jpg', 'Brand — emora 로고'],
+      [[EMORA + 'e8.jpg', 'Brand — emora 로고', 0, { video: [44, 184, 406, 303, 0] }],
         [EMORA + 'e9.jpg', 'Color — emora 컬러 시스템'],
         [EMORA + 'e10.jpg', 'Watch face — 생체신호로 구분되는 네 가지 감정 상태'],
         [EMORA + 'e11.jpg', '마음을 알아채고, 나만의 회복으로'],
         [EMORA + 'e12.jpg', 'Check — Sensing · Check · Result'],
         [EMORA + 'e13.jpg', 'Care — 케어 화면'],
-        [EMORA + 'e14.jpg', 'Archive — 감정 기록 화면'],
+        [EMORA + 'e14.jpg', 'Archive — 감정 기록 화면', 0, { video: [328, 45, 203.3, 442, 10] }],
         [EMORA + 'e15.jpg', 'emora UI 컴포넌트']]
     ] },
   { no: '05', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing',
