@@ -5,6 +5,7 @@
 const MOA = 'assets/work/moa/';
 const VERSO = 'assets/work/verso/';   // Figma "PROJECT 상세" verso 섹션: v_cover → v1–v4 → v5–v10 (v6만 높이 574)
 const COFFEE = 'assets/work/coffee/';   // Figma "PROJECT 상세" hand drip coffee 섹션(72:148): h_TN → h1–h3 → h4–h6
+const TRACING = 'assets/work/tracing/';   // Figma "VERSO — Flower Carrier Dieline" 파일 tracing 섹션(82:13326): 첫 프레임 → cover, 나머지 위→아래 e1–e18
 window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
     cover: MOA + 'cover.jpg',
@@ -15,7 +16,28 @@ window.WORKS = [
   { no: '02', year: '2026', cat: 'UI/UX',    title: '매일을 나답게 더 좋은 취향의 발견, 뷰티 컬리' },
   { no: '03', year: '2026', cat: 'UI/UX',    title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
   { no: '04', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA' },
-  { no: '05', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing' },
+  { no: '05', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing',
+    cover: TRACING + 'cover.jpg',
+    detail: [
+      [[TRACING + 'e1.jpg', 'PROJECT APPROACH — 출근 준비 시간과 피부 관리'],
+        [TRACING + 'e2.jpg', '출근 준비 시간에 맞춘 화장 단계'],
+        [TRACING + 'e3.jpg', '페르소나 — 한지우, 34세'],
+        [TRACING + 'e4.jpg', 'Trac:ing 로고'],
+        [TRACING + 'e5.jpg', 'DESIGN MOTIF — 겹쳐지는 순간, 피부의 변화'],
+        [TRACING + 'e6.jpg', 'SERVICE FLOW — 맑고 선명한 블루'],
+        [TRACING + 'e7.jpg', 'EVERY DAY EFFORTLESSLY YOU']],
+      [[TRACING + 'e8.jpg', '아침 루틴 — 미러 화면', 0, { fx: ['bg', 'dial', 'title', 'ui', 'side'] }],
+        [TRACING + 'e9.jpg', '관심 지표 — 수분 · 유분', 0, { fx: ['bg', 'ui', 'side'] }],
+        [TRACING + 'e10.jpg', '메이크업 기록', 0, { fx: ['ui', 'side'], bg: '#fff' }],
+        [TRACING + 'e11.jpg', '시간대별 피부 기록', 0, { fx: ['dial', 'title', 'ui', 'side'], bg: '#fff' }],
+        [TRACING + 'e12.jpg', 'Product Insight — 내 피부에 맞춰가는 제품 관리', 0, { fx: ['ui', 'side'], bg: '#fff' }],
+        [TRACING + 'e13.jpg', 'Scan Ready — 하루의 끝, 피부를 살피는 시간', 0, { fx: ['dial', 'title', 'ui', 'side'], bg: '#EEF4FB' }],
+        [TRACING + 'e14.jpg', 'Personalized Care — 내 피부에 맞춘 관리 루틴', 0, { fx: ['bg', 'ui', 'side'] }],
+        [TRACING + 'e15.jpg', 'Skin Tracking — 기록으로 알아가는 나의 피부', 0, { fx: ['bg', 'ui', 'side'] }],
+        [TRACING + 'e16.jpg', 'Connected Routine — 나의 일상에 맞춰가는 뷰티 루틴', 0, { fx: ['bg', 'ui', 'side'] }],
+        [TRACING + 'e17.jpg', '미러와 모바일 연동'],
+        [TRACING + 'e18.jpg', '부위별 피부 고민 단계']]
+    ] },
   { no: '06', year: '2026', cat: 'BRANDING', title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
   { no: '07', year: '2026', cat: 'BRANDING', title: 'SAY IT WITHOUT WORDS, VERSO',
     cover: VERSO + 'cover.jpg',
