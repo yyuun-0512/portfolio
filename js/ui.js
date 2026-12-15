@@ -148,3 +148,26 @@
   document.documentElement.addEventListener('pointerleave', () => { toggle('is-visible', false); first = true; });
   window.addEventListener('blur', () => toggle('is-visible', false));
 })();
+
+/* 모바일 푸터(히어로 · WORK): 처음엔 숨겨 두고, 아래로 스크롤(손가락을 위로 밀기 · 휠 아래)하면 나타남.
+   다시 위로 올리면(목록은 맨 위에서) 사라짐 */
+(() => {
+  const foot = document.querySelector('.hero-foot');
+  if (!foot) return;
+  const mq = matchMedia('(max-width: 760px)');
+  const list = document.getElementById('work-list');
+  const atTop = () => !list || list.scrollTop <= 2;
+  let shown = false;
+  const set = v => { if (v !== shown) { shown = v; foot.classList.toggle('is-shown', v); } };
+  const down = () => mq.matches && set(true);
+  const up = () => mq.matches && atTop() && set(false);
+  let y0 = null;
+  addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (y0 == null) return;
+    const y = e.touches[0].clientY, dy = y0 - y;
+    if (dy > 20) { down(); y0 = y; } else if (dy < -20) { up(); y0 = y; }
+  }, { passive: true });
+  addEventListener('wheel', e => { if (e.deltaY > 3) down(); else if (e.deltaY < -3) up(); }, { passive: true });
+  list?.addEventListener('scroll', () => { if (list.scrollTop > 8) down(); else up(); }, { passive: true });
+})();
