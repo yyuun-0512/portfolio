@@ -160,7 +160,6 @@
       row.setAttribute('aria-hidden', String(!on));
       row.style.setProperty('--i', on ? k++ : k);
     });
-    document.getElementById('work-foot')?.style.setProperty('--n', k);   // 푸터는 남은 줄 아래에
     if (listEl.scrollTop) listEl.scrollTo({ top: 0, behavior: 'smooth' });   // 분류를 바꾸면 목록 맨 위부터
   }
   function apply(state) {
