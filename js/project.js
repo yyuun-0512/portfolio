@@ -175,15 +175,23 @@
       if (e.isIntersecting) { e.target.classList.add('fx-on'); fxo.unobserve(e.target); }
     }), { threshold: .45 });
     document.querySelectorAll('.project-fx').forEach(s => fxo.observe(s));
-    // 화면 속 기능 영상: 화면이 올라온 뒤(1.3s)부터 재생, 화면 밖으로 나가면 멈춤
+  }
+  // 화면 속 기능 영상: 화면이 올라온 뒤(1.3s)부터 재생, 화면 밖으로 나가면 멈춤.
+  // 동작 줄이기 설정이어도 재생(내용을 보여 주는 화면 녹화라서). 자동 재생이 막히면(저전력 모드 등) 첫 클릭·키·터치 때 다시 시도.
+  const blocked = new Set();
+  const tryPlay = v => { v.preload = 'auto'; const p = v.play(); if (p) p.then(() => blocked.delete(v), () => blocked.add(v)); };
+  const retry = () => { if (!blocked.size) return; [...blocked].forEach(v => v.inView && tryPlay(v)); };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, retry, { passive: true }));
+  const fxVids = [...document.querySelectorAll('.project-fx')].filter(s => s.fxVideo);
+  if ('IntersectionObserver' in window) {
     const vio = new IntersectionObserver(entries => entries.forEach(e => {
       const v = e.target.fxVideo;
-      clearTimeout(v.wait);
-      if (e.isIntersecting) v.wait = setTimeout(() => { const p = v.play(); if (p) p.catch(() => {}); }, v.started ? 0 : 1300), v.started = true;
-      else v.pause();
+      clearTimeout(v.wait); v.inView = e.isIntersecting;
+      if (e.isIntersecting) v.wait = setTimeout(() => tryPlay(v), v.started || reduce.matches ? 0 : 1300), v.started = true;
+      else { v.pause(); blocked.delete(v); }
     }), { threshold: .45 });
-    document.querySelectorAll('.project-fx').forEach(s => s.fxVideo && vio.observe(s));
-  }
+    fxVids.forEach(s => vio.observe(s));
+  } else fxVids.forEach(s => { s.fxVideo.inView = true; tryPlay(s.fxVideo); });
 
   // 페이지를 떠날 때 살짝 흐려지며 이동
   const stage = $('stage');
