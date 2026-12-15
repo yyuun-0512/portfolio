@@ -152,10 +152,6 @@
           v.muted = true; v.preload = 'auto';
           v.poster = av(src.replace(/\.mp4$/, '.jpg'));
           v.src = av(src);
-          const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
-          v.addEventListener('loadeddata', play);
-          play(); v.addEventListener('pause', () => { if (!document.hidden) play(); });   // 스크롤과 상관없이 계속 재생
-          ['pointerdown', 'touchstart', 'scroll'].forEach(t => addEventListener(t, play, { once: true, passive: true }));
           const ov = photo(src.replace(/\.mp4$/, '-overlay.png'), '');
           img.append(v, el('div', 'project-video-tint'), ov);
         } else {
@@ -228,15 +224,20 @@
     }), { threshold: .45 });
     document.querySelectorAll('.project-fx').forEach(s => fxo.observe(s));
   }
-  // 화면 속 목업 영상: 페이지를 열면 바로 재생되고, 스크롤·클릭 없이 계속 반복 재생 (멈추지 않음).
-  // 브라우저가 자동 재생을 막으면(저전력 모드 등) 화면 첫 클릭·키·터치·스크롤 때 다시 시도.
-  const fxVids = [...document.querySelectorAll('.project-fx')].map(s => s.fxVideo).filter(Boolean);
-  const blocked = new Set();
-  const tryPlay = v => { const p = v.play(); if (p) p.then(() => blocked.delete(v), () => blocked.add(v)); };
-  const retry = () => [...blocked].forEach(tryPlay);
-  ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach(t => addEventListener(t, retry, { passive: true }));
-  fxVids.forEach(v => { tryPlay(v); v.addEventListener('pause', () => { if (!document.hidden) tryPlay(v); }); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) fxVids.forEach(tryPlay); });
+  // 페이지의 모든 영상: 열자마자 재생되고, 클릭 · 호버 · 스크롤 없이 계속 반복 재생.
+  // 멈춰 있으면 1.5초마다 다시 재생. 브라우저가 자동 재생 자체를 막으면(Safari 저전력 모드 등)
+  // Safari는 <img>로 mp4를 재생할 수 있으므로 같은 자리의 이미지로 바꿔 끼워 계속 움직이게 함.
+  const vids = [...document.querySelectorAll('#project-more video')];
+  const apple = /Apple/.test(navigator.vendor || '');
+  const asImage = v => {
+    if (!v.isConnected || !apple) return;
+    const i = new Image(); i.alt = ''; i.className = (v.className + ' vid-img').trim(); i.style.cssText = v.style.cssText;
+    i.src = v.currentSrc || v.src; v.replaceWith(i);
+  };
+  const tryPlay = v => { if (!v.isConnected || !v.paused || document.hidden) return; const p = v.play(); if (p) p.catch(e => { if (e && e.name === 'NotAllowedError') asImage(v); }); };
+  vids.forEach(v => { v.addEventListener('pause', () => tryPlay(v)); v.addEventListener('canplay', () => tryPlay(v)); tryPlay(v); });
+  setInterval(() => vids.forEach(tryPlay), 1500);
+  document.addEventListener('visibilitychange', () => vids.forEach(tryPlay));
 
   // 페이지를 떠날 때 살짝 흐려지며 이동
   const stage = $('stage');
