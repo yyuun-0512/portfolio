@@ -24,7 +24,7 @@ window.WORKS = [
         [KURLY + 'k5.jpg', 'Design Keywords — For me · Unified · Simple'],
         [KURLY + 'k6.jpg', 'Persona — 이다연'],
         [KURLY + 'k7.jpg', 'Color · Typography — Beauty Kurly Purple, Pretendard'],
-        [KURLY + 'k8.jpg', '아이콘 시스템']],
+        [KURLY + 'k8.jpg', '아이콘 시스템', 0, { seq: { box: [91.5, 131.5, 291, 291], n: 7, hold: .1, fade: 1.022, bg: '#701996' } }]],
       [[KURLY + 'k9.jpg', '와이어프레임'],
         [KURLY + 'k10.jpg', 'FOR ME 화면 목업'],
         [KURLY + 'k11.jpg', '데일리 메이크업 STEP'],
