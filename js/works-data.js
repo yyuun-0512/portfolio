@@ -83,7 +83,7 @@ window.WORKS = [
       [[VERSO + 'v1.jpg', 'VERSO 브랜드 소개 — 꽃이 지닌 말 없는 언어'], [VERSO + 'v2.jpg', '브랜드 핵심 가치 — MEANING · CURATION · EXPRESSION'], [VERSO + 'v3.jpg', '디자인 확장 — Duality · Unspoken · Expression', 0, { draw: true }], [VERSO + 'v4.jpg', 'SAY IT WITHOUT WORDS 로고']],
       [[VERSO + 'v5.jpg', 'VERSO 심볼과 로고타입 그리드'], [VERSO + 'v6.jpg', '심볼 패턴', 574], [VERSO + 'v7.jpg', '컬러 시스템 #A79BC8 · #EEE3A5 · #F8F7F4'], [VERSO + 'v8.jpg', '명함과 포장지 목업'], [VERSO + 'v9.jpg', '쇼핑백 패키지'], [VERSO + 'v10.jpg', '쇼핑백 거리 목업']]
     ] },
-  { no: '07', year: '2026', cat: 'WEB',      title: '서체꼴 이야기, 자간 행간 사이사이',
+  { no: '07', year: '2026', cat: 'GRAPHIC',  title: '안상수체 2012, 네모틀 밖의 이야기',
     cover: TYPE + 'cover.jpg',
     detail: [
       [[TYPE + 'h1.jpg', 'Beyond the Square — 안상수체 2012 타이포그래피 에세이'], [TYPE + 'an2.jpg', '안상수체 2012 — AGAhnSangSoo2012']],
