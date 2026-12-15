@@ -27,7 +27,7 @@
   /* 분류 메뉴: 로고 아래 한 줄(넘치면 다음 줄), 목록 · 카드 화면에서도 계속 보임 */
   .work-filters {
     left: var(--m-pad); top: 112px; width: calc(100vw - 2 * var(--m-pad)); height: auto;
-    display: flex; flex-wrap: wrap; gap: 10px 22px;
+    display: flex; flex-wrap: wrap; gap: 10px 14px;
   }
   .work-filter, .stage[data-view="menu"] .work-filter,
   .stage[data-view="list"] .work-filter, .stage[data-view="all"] .work-filter {
@@ -40,20 +40,20 @@
 
   /* LIST: 번호 · 제목 / 아래 줄에 연도 · 분류 (흐리게), 넘치면 목록 안에서 스크롤 */
   .work-list {
-    left: 0; right: 0; top: 176px; bottom: 0;
+    left: 0; right: 0; top: 150px; bottom: 0;
     padding: 0 var(--m-pad);
     overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
   }
-  .work-row { left: var(--m-pad); top: calc(var(--i) * 66px); width: calc(100vw - 2 * var(--m-pad)); height: 42px; }
-  .work-row::after { content: ""; display: block; height: 66px; }   /* 마지막 줄 아래 여백 (스크롤 끝) */
+  .work-row { left: var(--m-pad); top: calc(var(--i) * 58px); width: calc(100vw - 2 * var(--m-pad)); height: 42px; }
+  .work-row::after { content: ""; display: block; height: 58px; }   /* 마지막 줄 아래 여백 (스크롤 끝) */
   .work-row .no { left: 0; }
-  .work-row .title { left: 40px; }
-  .work-row .year { left: 40px; top: 22px; opacity: .4; }
-  .work-row .cat { left: 92px; top: 22px; opacity: .4; }
+  .work-row .title { left: 32px; }
+  .work-row .year { left: 32px; top: 22px; opacity: .4; }
+  .work-row .cat { left: 84px; top: 22px; opacity: .4; }
   .work-list:hover .work-row { opacity: 1; }
 
   /* ALL: 카드 폭은 js가 화면에 맞춰 --cw · --pitch로 정함. 손가락으로 옆으로 밀어서 봄 */
-  .work-cards { left: var(--m-pad); top: 176px; width: calc(100vw - var(--m-pad)); height: calc(100svh - 176px); clip-path: none; }
+  .work-cards { left: var(--m-pad); top: 150px; width: calc(100vw - var(--m-pad)); height: calc(100svh - 150px); clip-path: none; }
   .work-card { width: var(--cw); transform: translateX(calc(var(--slot) * var(--pitch) + 40px)); }
   .stage[data-view="all"] .work-card.is-in { transform: translateX(calc(var(--slot) * var(--pitch))); }
   .work-card .thumb-move { width: var(--cw); height: calc(var(--cw) * 532 / 377); }
@@ -116,6 +116,7 @@
 /* 아주 좁은 휴대폰 (iPhone SE 등 380px 이하): 여백을 조금 줄여 긴 제목이 화면 안에 들어가게 */
 @media (max-width: 380px) {
   :root { --m-pad: 16px; }
-  .work-row .title, .work-row .year { left: 34px; }
-  .work-row .cat { left: 86px; }
+  .work-row .title, .work-row .year { left: 30px; }
+  .work-row .cat { left: 82px; }
+  .work-filters { gap: 10px 10px; }
 }
