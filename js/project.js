@@ -51,14 +51,42 @@
         // 첫 장면 = Figma 화면과 같은 상태라 이미지 → 영상 전환이 이어져 보임
         const fxVideo = (box, base) => {
           const v = el('video', 'fx-vid');
-          ['muted', 'loop', 'playsinline'].forEach(a => v.setAttribute(a, ''));
-          v.muted = true; v.preload = 'none';
+          ['muted', 'loop', 'playsinline', 'autoplay'].forEach(a => v.setAttribute(a, ''));
+          v.muted = true; v.autoplay = true; v.preload = 'auto';
           v.poster = base + 'ui.jpg'; v.src = base + 'ui.mp4';
           const [x, y, w, hh, r] = box;
           Object.assign(v.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%', borderRadius: r + 'px' });
           return v;
         };
-        if (opt?.seq) {
+        if (opt?.toggle) {
+          // 두 상태를 오가는 화면 모션 (예: 02 k11 메이크업 STEP 카드: 항목 → 설명 카드가 열리고 아래 항목이 내려감 → 다시 닫힘).
+          // toggle.box = [x, y, w, h] (920×532 기준), parts = [파일, x, y, w, h, 종류, 내려가는 거리] (box 안 픽셀 기준, box 크기 = toggle.px).
+          // 종류: still(고정) · out(사라짐) · in(나타남) · move(아래로 이동). 시간: a(A 머묾) → ab(전환) → b(B 머묾) → ba(전환), 반복.
+          const { box: [x, y, w, hh], px: [pw, ph], parts, a, ab, b, ba, radius } = opt.toggle;
+          img = el('div', 'project-fx fx-plain');
+          img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
+          const still = photo(src, ''); still.loading = 'lazy'; still.decoding = 'async'; still.className = 'fx-bg';
+          const card = el('div', 'fx-toggle');
+          Object.assign(card.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%' });
+          if (radius) card.style.borderRadius = radius;
+          const T = a + ab + b + ba, pct = t => (t / T * 100).toFixed(3) + '%';
+          const name = 'fxtg' + [a, ab, b, ba].map(v => Math.round(v * 1000)).join('_');
+          if (!document.getElementById(name)) {
+            const k = (from, to) => `0%, ${pct(a)} { ${from} } ${pct(a + ab)}, ${pct(a + ab + b)} { ${to} } 100% { ${from} }`;
+            const st = document.createElement('style'); st.id = name;
+            st.textContent = `@keyframes ${name}-out { ${k('opacity: 1', 'opacity: 0')} } @keyframes ${name}-in { ${k('opacity: 0', 'opacity: 1')} } @keyframes ${name}-move { ${k('transform: none', 'transform: translateY(var(--dy))')} }`;
+            document.head.append(st);
+          }
+          parts.forEach(([file, px, py, pw2, ph2, kind, dy]) => {
+            const p = photo(src.replace(/[^/]+\.jpg$/, 'fx/' + file), ''); p.decoding = 'async';
+            Object.assign(p.style, { left: px / pw * 100 + '%', top: py / ph * 100 + '%', width: pw2 / pw * 100 + '%', height: ph2 / ph * 100 + '%' });
+            if (kind === 'in') p.style.opacity = 0;
+            if (kind !== 'still') p.style.animation = `${name}-${kind} ${T}s infinite ease-in-out`;
+            if (dy) p.style.setProperty('--dy', dy / ph2 * 100 + '%');
+            card.append(p);
+          });
+          img.append(still, card);
+        } else if (opt?.seq) {
           // 아이콘 모션 (예: 02 k8 % 아이콘): Figma 변형 n개가 차례로 교차 전환(머묾 hold초 → 전환 fade초), 끝없이 반복.
           // fx/<이름>-s1.png … -sN.png (투명 배경 흰 모양) 을 seq.box [x, y, w, h] 자리에 겹치고, 원본의 첫 모양은 seq.bg 색으로 덮음.
           const { box: [x, y, w, hh], n, hold, fade, bg } = opt.seq;
@@ -125,7 +153,8 @@
           v.src = src;
           const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
           v.addEventListener('loadeddata', play);
-          new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : v.pause())).observe(img);
+          play(); v.addEventListener('pause', () => { if (!document.hidden) play(); });   // 스크롤과 상관없이 계속 재생
+          ['pointerdown', 'touchstart', 'scroll'].forEach(t => addEventListener(t, play, { once: true, passive: true }));
           const ov = photo(src.replace(/\.mp4$/, '-overlay.png'), '');
           img.append(v, el('div', 'project-video-tint'), ov);
         } else {
@@ -198,22 +227,15 @@
     }), { threshold: .45 });
     document.querySelectorAll('.project-fx').forEach(s => fxo.observe(s));
   }
-  // 화면 속 기능 영상: 화면이 올라온 뒤(1.3s)부터 재생, 화면 밖으로 나가면 멈춤.
-  // 동작 줄이기 설정이어도 재생(내용을 보여 주는 화면 녹화라서). 자동 재생이 막히면(저전력 모드 등) 첫 클릭·키·터치 때 다시 시도.
+  // 화면 속 목업 영상: 페이지를 열면 바로 재생되고, 스크롤·클릭 없이 계속 반복 재생 (멈추지 않음).
+  // 브라우저가 자동 재생을 막으면(저전력 모드 등) 화면 첫 클릭·키·터치·스크롤 때 다시 시도.
+  const fxVids = [...document.querySelectorAll('.project-fx')].map(s => s.fxVideo).filter(Boolean);
   const blocked = new Set();
-  const tryPlay = v => { v.preload = 'auto'; const p = v.play(); if (p) p.then(() => blocked.delete(v), () => blocked.add(v)); };
-  const retry = () => { if (!blocked.size) return; [...blocked].forEach(v => v.inView && tryPlay(v)); };
-  ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, retry, { passive: true }));
-  const fxVids = [...document.querySelectorAll('.project-fx')].filter(s => s.fxVideo);
-  if ('IntersectionObserver' in window) {
-    const vio = new IntersectionObserver(entries => entries.forEach(e => {
-      const v = e.target.fxVideo;
-      clearTimeout(v.wait); v.inView = e.isIntersecting;
-      if (e.isIntersecting) v.wait = setTimeout(() => tryPlay(v), v.started || reduce.matches ? 0 : 1300), v.started = true;
-      else { v.pause(); blocked.delete(v); }
-    }), { threshold: .45 });
-    fxVids.forEach(s => vio.observe(s));
-  } else fxVids.forEach(s => { s.fxVideo.inView = true; tryPlay(s.fxVideo); });
+  const tryPlay = v => { const p = v.play(); if (p) p.then(() => blocked.delete(v), () => blocked.add(v)); };
+  const retry = () => [...blocked].forEach(tryPlay);
+  ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach(t => addEventListener(t, retry, { passive: true }));
+  fxVids.forEach(v => { tryPlay(v); v.addEventListener('pause', () => { if (!document.hidden) tryPlay(v); }); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) fxVids.forEach(tryPlay); });
 
   // 페이지를 떠날 때 살짝 흐려지며 이동
   const stage = $('stage');
