@@ -6,7 +6,7 @@ const MOA = 'assets/work/moa/';
 const VERSO = 'assets/work/verso/';   // Figma "PROJECT 상세" verso 섹션: v_cover → v1–v4 → v5–v10 (v6만 높이 574)
 const COFFEE = 'assets/work/coffee/';   // Figma "PROJECT 상세" hand drip coffee 섹션(72:148): h_TN → h1–h3 → h4–h6
 const KURLY = 'assets/work/kurly/';   // 같은 파일 kurly 섹션(93:7938): k1 → cover, 나머지 위→아래 k2–k13 (k12 폰 화면 영상: Desktop 화면 기록 10.34.46 → fx/k12-ui.mp4)
-const EMORA = 'assets/work/emora/';   // 같은 파일 emora 섹션(92:4224): em1 → cover, 나머지 위→아래 e2–e15 (e8 Brand의 로고 영상은 원본 파일이 생기면 교체)
+const EMORA = 'assets/work/emora/';   // 같은 파일 emora 섹션(92:4224): em1 → cover, 나머지 위→아래 e2–e15 (e6 Features · e10 Watch face: 원본 사이트 emora2026.github.io 의 자동 전환을 녹화해 프레임에 맞춘 영상 / e8 로고 · e14 Archive: 원본 영상)
 const TRACING = 'assets/work/tracing/';   // Figma "VERSO — Flower Carrier Dieline" 파일 tracing 섹션(82:13326): 첫 프레임 → cover, 나머지 위→아래 e1–e18
 window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
@@ -41,11 +41,11 @@ window.WORKS = [
         [EMORA + 'e3.jpg', 'Background — 여러 감정이 함께하는 우리의 일상'],
         [EMORA + 'e4.jpg', '감정에 머무르지 않고 충동 행동으로 이어지는 순간'],
         [EMORA + 'e5.jpg', 'Persona — 윤서아'],
-        [EMORA + 'e6.jpg', 'Features — 생체 신호의 변화를 감지하는 감지 단계'],
+        [EMORA + 'e6.jpg', 'Features — 생체 신호의 변화를 감지하는 감지 단계', 0, { video: [44, 180, 841, 310, 0] }],
         [EMORA + 'e7.jpg', 'Strategy — Watch · Mobile · User 흐름']],
       [[EMORA + 'e8.jpg', 'Brand — emora 로고', 0, { video: [44, 184, 406, 303, 0] }],
         [EMORA + 'e9.jpg', 'Color — emora 컬러 시스템'],
-        [EMORA + 'e10.jpg', 'Watch face — 생체신호로 구분되는 네 가지 감정 상태'],
+        [EMORA + 'e10.jpg', 'Watch face — 생체신호로 구분되는 네 가지 감정 상태', 0, { video: [180, 244, 700, 247, 0] }],
         [EMORA + 'e11.jpg', '마음을 알아채고, 나만의 회복으로'],
         [EMORA + 'e12.jpg', 'Check — Sensing · Check · Result'],
         [EMORA + 'e13.jpg', 'Care — 케어 화면'],
