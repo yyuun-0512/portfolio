@@ -146,3 +146,21 @@
   }
   .stage[data-view="list"] .work-row.is-out { opacity: 0; transform: translateY(8px); pointer-events: none; }
 }
+
+/* 모바일 프로젝트 · 연락처 바닥 정리 */
+@media (max-width: 760px) {
+  /* 제목은 번호 아래 줄로 (긴 제목도 화면 안에) — 첫 화면 · 맨 아래 다음 프로젝트 모두 */
+  .project-label { height: 52px; }
+  .project-label .title { left: 4px; top: 24px; }
+  /* 맨 아래: 다음 프로젝트 줄이 화면 바닥 가까이에서 끝나게 (아래 빈 흰 공간 없이) */
+  .project-more-inner { padding-bottom: 28px; }
+  .project-content { gap: 64px; }
+  .project-upnext { padding-top: 24px; border-top: 1px solid currentColor; }
+  .project-upnext .project-label .title { top: 24px; }
+  /* 연락처: 줄과 © 2026 사이 간격, © 2026 줄은 화면 맨 아래 */
+  .contact-list { margin-bottom: 64px; }
+  .contact .contact-foot { margin-top: auto; padding-top: 0; }
+  .contact-page .about-board { padding-bottom: 28px; }
+  .about-foot { margin-top: 120px; }
+  .about-page:not(.contact-page) .about-board { padding-bottom: 76px; }   /* 맨 아래 © 2026 줄이 화면에 들어왔다고 감지될 만큼 (아래 10% 기준) */
+}
