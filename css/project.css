@@ -83,14 +83,9 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
    화면의 절반쯤 보이면(.fx-on) 다이얼이 원의 중심(460, 549)을 축으로 돌아 들어오고 → 제목 → 화면 → 옆 글 차례로 떠오름 */
 .project-fx { position: relative; overflow: hidden; --fx-ease: cubic-bezier(.22, 1, .36, 1); }
 .project-fx > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.project-fx > :not(.fx-bg) { opacity: 0; transition: opacity 1s var(--fx-ease), transform 1.4s var(--fx-ease); }
-.project-fx .fx-dial  { transform: rotate(-28deg); transform-origin: 50% 103.2%; transition-duration: 1.2s, 2s; }
-.project-fx .fx-title { transform: translateY(14px); transition-delay: .7s; }
-.project-fx .fx-ui    { transform: translateY(56px); transition-delay: .25s; }
-.project-fx .fx-side  { transform: translateY(28px); transition-delay: .55s; }
-.project-fx .fx-dial ~ .fx-ui   { transition-delay: .9s; }    /* 다이얼이 있는 화면은 다이얼·제목 다음에 */
-.project-fx .fx-dial ~ .fx-side { transition-delay: 1.15s; }
-.project-fx.fx-on > * { opacity: 1; transform: none; }
+/* 화면 안의 층(제목 · 화면 · 옆 글 · 영상 · 아이콘)은 바탕과 함께 한 번에 뜸 — 다이얼만 따로 돌며 나타남 */
+.project-fx .fx-dial { opacity: 0; transform: rotate(-28deg); transform-origin: 50% 103.2%; transition: opacity 1.2s var(--fx-ease), transform 2s var(--fx-ease); }
+.project-fx.fx-on .fx-dial { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .project-fx > * { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
