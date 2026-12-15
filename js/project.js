@@ -47,7 +47,25 @@
       const g = el('div', 'project-group');
       group.forEach(([src, alt, h, opt]) => {   // h: 높이가 532가 아닌 이미지만 (예: 574) · opt.fx: 기능 설명 모션 레이어
         let img;
-        if (opt?.fx) {
+        // 화면 속 기능 영상: 레퍼런스 프로토타입을 녹화한 반복 영상(fx/<이름>-ui.mp4)을 opt.video = [x, y, w, h, 모서리] 자리(920×532 기준)에 겹침.
+        // 첫 장면 = Figma 화면과 같은 상태라 이미지 → 영상 전환이 이어져 보임
+        const fxVideo = (box, base) => {
+          const v = el('video', 'fx-vid');
+          ['muted', 'loop', 'playsinline'].forEach(a => v.setAttribute(a, ''));
+          v.muted = true; v.preload = 'none';
+          v.poster = base + 'ui.jpg'; v.src = base + 'ui.mp4';
+          const [x, y, w, hh, r] = box;
+          Object.assign(v.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%', borderRadius: r + 'px' });
+          return v;
+        };
+        if (opt?.video && !opt.fx) {
+          // 레이어 없는 화면 (예: e17 카드 · e18 가이드): 원본 이미지 위에 영상만
+          img = el('div', 'project-fx fx-plain');
+          img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
+          const still = photo(src, ''); still.loading = 'lazy'; still.decoding = 'async'; still.className = 'fx-bg';
+          img.fxVideo = fxVideo(opt.video, src.replace(/([^/]+)\.jpg$/, 'fx/$1-'));
+          img.append(still, img.fxVideo);
+        } else if (opt?.fx) {
           // 기능 설명 모션 (05 Trac:ing): 배경 → 다이얼 → 제목 → 화면 → 옆 글 순서로 겹친 투명 레이어.
           // 파일: 같은 폴더 fx/<이름>-<층>.webp (배경만 .jpg). 화면에 들어오면 .is-in 으로 차례로 등장.
           img = el('div', 'project-fx');
@@ -57,17 +75,10 @@
           opt.fx.forEach(L => {
             let layer = photo(base + L + (L === 'bg' ? '.jpg' : '.webp'), '');
             layer.loading = 'lazy'; layer.decoding = 'async';
-            if (L === 'ui' && opt.video) {
-              // 화면 속 기능 영상: 레퍼런스 프로토타입을 녹화한 반복 영상(fx/<이름>-ui.mp4)을 UI 패널 자리(465×263.5)에 겹침.
-              // 첫 장면 = Figma 화면과 같은 상태라 이미지 → 영상 전환이 이어져 보임. 화면이 다 올라온 뒤 재생
+            if (L === 'ui' && opt.video) {   // UI 패널이 다 올라온 뒤 재생
               const wrap = el('div'); wrap.append(layer); layer = wrap;
-              const v = el('video', 'fx-vid');
-              ['muted', 'loop', 'playsinline'].forEach(a => v.setAttribute(a, ''));
-              v.muted = true; v.preload = 'none';
-              v.poster = base + 'ui.jpg'; v.src = base + 'ui.mp4';
-              v.style.left = opt.video[0] / 9.2 + '%'; v.style.top = opt.video[1] / 5.32 + '%';
-              wrap.append(v);
-              img.fxVideo = v;
+              img.fxVideo = fxVideo(opt.video, base);
+              wrap.append(img.fxVideo);
             }
             layer.classList.add('fx-' + L);
             img.append(layer);
