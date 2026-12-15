@@ -60,8 +60,9 @@
 }
 
 /* ── LIST (행 간격 63px · 열 x 970 / 1067 / 1280 / 1558) ── */
+/* 목록은 줄 수(--n)와 상관없이 로고 · 메뉴 줄화면 세로 가운데(y540)에 맞춤 */
 .work-list {
-  position: absolute; left: 970px; top: 297px;
+  position: absolute; left: 970px; top: calc(540px - ((var(--n, 10) - 1) * 63px + 21px) / 2);
   margin: 0; padding: 0; list-style: none;
   visibility: hidden;
   transition: visibility 0s linear 600ms;
