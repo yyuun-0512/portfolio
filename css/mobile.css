@@ -206,3 +206,15 @@
   .hero-foot-links { display: flex; gap: 16px; }
   .hero-foot-links a { color: inherit; text-decoration: none; font-weight: 500; }
 }
+
+@media (max-width: 760px) {
+  /* ABOUT · CONTACT: 배경 종이 질감 없앰 */
+  .about-grain { display: none; }
+  /* WORK 목록 맨 아래 푸터: 남은 줄 아래(최소 화면 바닥 근처)에 놓여, 스크롤을 내리면 나타남 */
+  .work-list .work-foot {
+    display: flex; left: var(--m-pad); right: var(--m-pad); bottom: auto;
+    top: max(calc(var(--n, 8) * 58px + 56px), calc(100% - 16px));
+    width: auto; opacity: 1; transform: none;
+  }
+  .work-list .work-foot::after { content: ""; position: absolute; left: 0; top: 100%; height: var(--m-pad); width: 1px; }
+}
