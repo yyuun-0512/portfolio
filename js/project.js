@@ -88,40 +88,40 @@
           });
           img.append(still, card);
         } else if (opt?.swatch) {
-          // 컬러 칩 모션 (예: 03 e9 Color — 원본 사이트 emora의 Color 인터랙션): 줄무늬 톤이 잠시 보인 뒤
-          // 대표색 줄을 기준으로 어두운 톤은 위 가장자리로, 밝은 톤은 아래 가장자리로 안쪽부터 접혀 들어가 대표색만 남고,
-          // 잠시 머문 뒤 바깥쪽부터 다시 펼쳐짐. 끝없이 반복.
+          // 컬러 칩 모션 (예: 03 e9 Color): 줄무늬 톤이 잠시 보인 뒤, 대표색 줄에서 대표색이 부드러운 그라데이션 경계로
+          // 위아래로 번지듯 퍼져(쓰아악) 칩 전체를 채우고, 잠시 머문 뒤 다시 대표색 줄로 스며들듯 모여 줄무늬가 드러남. 끝없이 반복.
           // swatch.boxes = [{ box: [x, y, w, h], r: 모서리, rows: [[y, h, 색], …] (위→아래, 920×532 기준), solid: 대표색 }]
           // swatch.text = [x, y, w, h]: 칩 위 글자(fx/<이름>-text.png, 투명 배경)를 다시 얹는 자리
-          const STRIPES = 3.4, SOLID = 2.2, STAGGER = .14, MOVE = .95, EASE = 'cubic-bezier(.77, 0, .175, 1)';
+          const STRIPES = 2.6, GROW = 2.8, SOLID = 1.6, SHRINK = 2.8, F = 30, T = STRIPES + GROW + SOLID + SHRINK;
+          const EASE = 'cubic-bezier(.37, 0, .63, 1)', pct = t => (t / T * 100).toFixed(3) + '%';
           img = el('div', 'project-fx fx-plain');
           img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
           const still = photo(src, ''); still.loading = 'lazy'; still.decoding = 'async'; still.className = 'fx-bg';
           img.append(still);
           const css = [];
+          if (!document.getElementById('fxsw-prop')) css.push('@property --swa { syntax: "<percentage>"; inherits: false; initial-value: 50%; } @property --swb { syntax: "<percentage>"; inherits: false; initial-value: 50%; }');
+          css.push(`@keyframes fxsw-o { 0%, ${pct(STRIPES)} { opacity: 0; animation-timing-function: ease-out } ${pct(STRIPES + GROW * .45)}, ${pct(STRIPES + GROW + SOLID + SHRINK * .55)} { opacity: 1; animation-timing-function: ease-in } ${pct(T - .05)}, 100% { opacity: 0 } }`);
           opt.swatch.boxes.forEach(({ box: [x, y, w, hh], r, rows, solid }, bi) => {
             const chip = el('div', 'fx-swatch');
             Object.assign(chip.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%', borderRadius: (r / w * 100) + '% / ' + (r / hh * 100) + '%', background: solid });
-            const pivot = rows.findIndex(rw => rw[2].toLowerCase() === solid.toLowerCase());
-            const far = Math.max(pivot, rows.length - 1 - pivot);
-            const span = MOVE + (far - 1) * STAGGER, T = STRIPES + span + SOLID + span, pct = t => (t / T * 100).toFixed(3) + '%';
             rows.forEach(([ry, rh, c], k) => {
               const row = el('i');
               const bottom = k === rows.length - 1 ? hh : rows[k + 1][0] - y;   // 다음 줄까지 이어 칠해 틈이 없게
               Object.assign(row.style, { top: (ry - y) / hh * 100 + '%', height: (Math.max(bottom, ry - y + rh) - (ry - y)) / hh * 100 + '%', background: c });
-              if (k !== pivot) {
-                const d = Math.abs(k - pivot), f0 = STRIPES + (d - 1) * STAGGER, u0 = STRIPES + span + SOLID + (far - d) * STAGGER;
-                const name = 'fxsw' + bi + '_' + k + '_' + Math.round(T * 1000);
-                const ry0 = ry - y, edge = k < pivot ? 0 : hh;
-                row.style.transformOrigin = '50% ' + ((edge - ry0) / (Math.max(bottom, ry0 + rh) - ry0) * 100) + '%';
-                css.push(`@keyframes ${name} { 0%, ${pct(f0)} { transform: none; animation-timing-function: ${EASE} } ${pct(f0 + MOVE)}, ${pct(u0)} { transform: scaleY(0); animation-timing-function: ${EASE} } ${pct(u0 + MOVE)}, 100% { transform: none } }`);
-                row.style.animation = `${name} ${T}s linear infinite`;
-              }
               chip.append(row);
             });
+            const pv = rows.find(rw => rw[2].toLowerCase() === solid.toLowerCase());
+            const mid = ((pv[0] + pv[1] / 2) - y) / hh * 100;
+            const name = 'fxsw' + bi + '_' + Math.round(mid * 10);
+            css.push(`@keyframes ${name} { 0%, ${pct(STRIPES)} { --swa: ${mid}%; --swb: ${mid}%; animation-timing-function: ${EASE} } ${pct(STRIPES + GROW)}, ${pct(STRIPES + GROW + SOLID)} { --swa: ${-F}%; --swb: ${100 + F}%; animation-timing-function: ${EASE} } 100% { --swa: ${mid}%; --swb: ${mid}%; } }`);
+            const fill = el('b', 'fx-swfill');
+            fill.style.background = solid;
+            fill.style.setProperty('--f', F + '%');
+            fill.style.animation = `${name} ${T}s linear infinite, fxsw-o ${T}s linear infinite`;
+            chip.append(fill);
             img.append(chip);
           });
-          const st = document.createElement('style'); st.textContent = css.join('\n'); document.head.append(st);
+          const st = document.createElement('style'); st.id = 'fxsw-prop'; st.textContent = css.join('\n'); document.head.append(st);
           if (opt.swatch.text) {
             const [x, y, w, hh] = opt.swatch.text;
             const t = photo(src.replace(/([^/]+)\.jpg$/, 'fx/$1-text.png'), ''); t.decoding = 'async'; t.className = 'fx-swtext';
