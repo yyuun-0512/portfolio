@@ -191,3 +191,18 @@
   /* 메뉴는 처음부터 제자리에 그대로 (스크립트가 '항상 보임'을 켜기 전 잠깐 숨었다 나타나는 반짝임 없음) */
   .nav a:has(svg.ol) { opacity: 1 !important; visibility: visible !important; transform: none !important; transition: none !important; }
 }
+
+/* 히어로 푸터: 데스크톱은 숨기고, 모바일은 화면 맨 아래 한 줄 (© 2026 · 연락처) */
+.hero-foot { display: none; }
+@media (max-width: 760px) {
+  body[data-tone] .credit { display: none; }
+  .hero-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    position: absolute; left: var(--m-pad); right: var(--m-pad); bottom: var(--m-pad);
+    padding-top: 12px; border-top: 1px solid currentColor;
+    font-size: 12px; line-height: 15.6px; letter-spacing: .04em; white-space: nowrap;
+  }
+  .hero-foot-copy { font-weight: 400; }
+  .hero-foot-links { display: flex; gap: 16px; }
+  .hero-foot-links a { color: inherit; text-decoration: none; font-weight: 500; }
+}
