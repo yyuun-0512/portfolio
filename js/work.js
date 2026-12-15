@@ -45,6 +45,7 @@
 
   // LIST: 줄마다 프로젝트 링크 + 호버하면 옆에 회전하며 떠오르는 사진(미리보기)
   const previewEl = document.getElementById('work-preview');
+  listEl.style.setProperty('--n', WORKS.length);
   const rows = WORKS.map((w, i) => {
     const row = el('li', 'work-row');
     row.style.setProperty('--i', i);
