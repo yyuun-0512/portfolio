@@ -72,3 +72,9 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 @media (prefers-reduced-motion: reduce) {
   .project .line, .project-visual, .project-shot, .project-card, .project-card img { transition: none !important; }
 }
+
+/* 영상 상세 (예: 09 h6) — Figma처럼 가운데 기준 자르기 + #313131 50% 색 레이어 */
+.project-video { position: relative; overflow: hidden; }
+.project-video > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.project-video video { object-fit: cover; }
+.project-video-tint { background: rgba(49, 49, 49, .5); pointer-events: none; }   /* Figma video 레이어의 두 번째 칠: #313131 50% */
