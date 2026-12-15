@@ -7,9 +7,14 @@
   const stageEl = document.getElementById('stage');
 
   /* ───────── 1920×1080 아트보드 스케일 ───────── */
+  // 모바일(폭 760px 이하): 축소하지 않고 화면 크기 그대로 쓰고, 아트보드 좌표를 세로 화면에 맞춰 옮겨 그림 (mobilePos)
+  const mobileQ = matchMedia('(max-width: 760px)');
+  let MW = 0, MH = 0;
   function fit() {
-    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    const mobile = mobileQ.matches;
+    const s = mobile ? 1 : Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
     root.style.setProperty('--scale', s);
+    MW = stageEl.clientWidth || innerWidth; MH = stageEl.clientHeight || innerHeight;
   }
   fit();
   window.addEventListener('resize', fit);
@@ -50,12 +55,34 @@
   }
   const lerp = (a, b, t) => a + (b - a) * t;
 
+  /* ───────── 모바일 배치 ─────────
+     흩어진 단계: 아트보드(1920×1080)의 위치를 세로 화면 안쪽으로 비율대로 옮김.
+     문장 단계(Stage 04~08: 두 줄 문장): 한 줄에 한 단어씩, 왼쪽 위에서 오른쪽 아래로 비스듬히 내려가는 계단 —
+     사이트의 삼각형 빗변처럼. 단계 사이에서는 두 배치를 이어서 섞어 움직임이 끊기지 않게 함 */
+  const SENTENCE = DATA.stages.map(st => st.en.every(([, y]) => Math.abs(y - 555) < 12 || Math.abs(y - 599) < 12) ? 1 : 0);
+  const ROWS = [555, 599], LH = 34, MAX_W = 150;
+  const scatter = (x, y) => [20 + x / 1920 * (MW - 40 - 120), 128 + (y - 150) / 850 * (MH - 128 - 110)];
+  function slot(i, y) {   // 문장의 i번째 단어 자리 (+ 줄 기준에서 살짝 움직이는 만큼은 그대로)
+    const dy = y - ROWS[i < 6 ? 0 : 1];
+    return [28 + i / 10 * (MW - 48 - MAX_W), MH / 2 - 5 * LH + i * LH - 10 + dy];
+  }
+  function mobilePos(x, y, i, w) {
+    const [sx, sy] = scatter(x, y);
+    if (w <= 0 || i == null) return [sx, sy];
+    const [tx, ty] = slot(i, y);
+    return [sx + (tx - sx) * w, sy + (ty - sy) * w];
+  }
+
   /* ───────── 한 프레임 그리기: stage a → b, 진행도 t ───────── */
   function render(a, b, t) {
+    const mobile = mobileQ.matches;
+    const sw = lerp(SENTENCE[stages.indexOf(a)] || 0, SENTENCE[stages.indexOf(b)] || 0, t);
+    const LS = mobile ? (MW - 40) / 1920 * 1.7 : 1;   // 모바일: 삼각형 선 길이 비율
     lineNodes.forEach((el, i) => {
       const A = a.lines[i], B = b.lines[i];
-      const cx = lerp(A[0], B[0], t), cy = lerp(A[1], B[1], t);
-      const len = lerp(A[2], B[2], t), rot = lerp(A[3], B[3], t);
+      let cx = lerp(A[0], B[0], t), cy = lerp(A[1], B[1], t);
+      let len = lerp(A[2], B[2], t); const rot = lerp(A[3], B[3], t);
+      if (mobile) { [cx, cy] = scatter(cx, cy); len *= LS; }
       const th = lerp(A[4], B[4], t);
       el.style.width = len + 'px';
       el.style.height = th + 'px';
@@ -65,12 +92,17 @@
     DATA.dotIds.forEach((id, i) => {
       const A = a.dots[id], B = b.dots[id] || A;
       const el = dotNodes[i];
-      el.style.transform = `translate(${lerp(A[0], B[0], t)}px, ${lerp(A[1], B[1], t)}px)`;
+      let x = lerp(A[0], B[0], t), y = lerp(A[1], B[1], t);
+      // 앞 11개 점 = 문장 단어 앞의 네모 (단어 왼쪽 17px): 모바일에서도 단어를 따라감
+      if (mobile) { if (i < 11) { [x, y] = mobilePos(x + 17, y, i, sw); x -= 17; } else [x, y] = scatter(x, y); }
+      el.style.transform = `translate(${x}px, ${y}px)`;
       el.style.opacity = lerp(A[2], B[2], t);
     });
     const words = (nodes, key) => nodes.forEach((el, i) => {
       const A = a[key][i], B = b[key][i];
-      el.style.transform = `translate(${lerp(A[0], B[0], t)}px, ${lerp(A[1], B[1], t)}px)`;
+      let x = lerp(A[0], B[0], t), y = lerp(A[1], B[1], t);
+      if (mobile) [x, y] = mobilePos(x, y, i, sw);
+      el.style.transform = `translate(${x}px, ${y}px)`;
       el.style.opacity = lerp(A[2], B[2], t);
     });
     words(enNodes, 'en');
