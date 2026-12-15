@@ -63,7 +63,7 @@
      단계 사이에서는 두 배치를 이어서 섞어 움직임이 끊기지 않게 함 */
   const SENTENCE = DATA.stages.map(st => st.en.every(([, y]) => Math.abs(y - 555) < 12 || Math.abs(y - 599) < 12) ? 1 : 0);
   const KR_ON = DATA.stages.map(st => st.kr.reduce((n, w) => n + w[2], 0) / st.kr.length);   // 단계마다 한글이 보이는 정도 (0 영문 ~ 1 한글)
-  const ROWS = [555, 599], TOP = 116, BOTTOM = 64, SIDE = 18, WS = 0.6, GAP = 16, LH = 25, BULLET = 17;
+  const ROWS = [555, 599], TOP = 116, BOTTOM = 84, SIDE = 18, WS = 0.6, GAP = 16, LH = 25, BULLET = 17;
   // 세로는 가로의 최대 1.45배까지만 늘림 (삼각형이 너무 길쭉해지지 않게) · 남는 높이는 위아래 가운데 정렬
   const STRETCH = 1.45;
   const map = (x, y) => {
