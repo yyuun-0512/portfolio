@@ -55,8 +55,21 @@
           if (opt.bg) img.style.background = opt.bg;
           const base = src.replace(/([^/]+)\.jpg$/, 'fx/$1-');
           opt.fx.forEach(L => {
-            const layer = photo(base + L + (L === 'bg' ? '.jpg' : '.webp'), '');
-            layer.className = 'fx-' + L; layer.loading = 'lazy'; layer.decoding = 'async';
+            let layer = photo(base + L + (L === 'bg' ? '.jpg' : '.webp'), '');
+            layer.loading = 'lazy'; layer.decoding = 'async';
+            if (L === 'ui' && opt.video) {
+              // 화면 속 기능 영상: 레퍼런스 프로토타입을 녹화한 반복 영상(fx/<이름>-ui.mp4)을 UI 패널 자리(465×263.5)에 겹침.
+              // 첫 장면 = Figma 화면과 같은 상태라 이미지 → 영상 전환이 이어져 보임. 화면이 다 올라온 뒤 재생
+              const wrap = el('div'); wrap.append(layer); layer = wrap;
+              const v = el('video', 'fx-vid');
+              ['muted', 'loop', 'playsinline'].forEach(a => v.setAttribute(a, ''));
+              v.muted = true; v.preload = 'none';
+              v.poster = base + 'ui.jpg'; v.src = base + 'ui.mp4';
+              v.style.left = opt.video[0] / 9.2 + '%'; v.style.top = opt.video[1] / 5.32 + '%';
+              wrap.append(v);
+              img.fxVideo = v;
+            }
+            layer.classList.add('fx-' + L);
             img.append(layer);
           });
         } else if (src.endsWith('.mp4')) {
@@ -144,6 +157,14 @@
       if (e.isIntersecting) { e.target.classList.add('fx-on'); fxo.unobserve(e.target); }
     }), { threshold: .45 });
     document.querySelectorAll('.project-fx').forEach(s => fxo.observe(s));
+    // 화면 속 기능 영상: 화면이 올라온 뒤(1.3s)부터 재생, 화면 밖으로 나가면 멈춤
+    const vio = new IntersectionObserver(entries => entries.forEach(e => {
+      const v = e.target.fxVideo;
+      clearTimeout(v.wait);
+      if (e.isIntersecting) v.wait = setTimeout(() => { const p = v.play(); if (p) p.catch(() => {}); }, v.started ? 0 : 1300), v.started = true;
+      else v.pause();
+    }), { threshold: .45 });
+    document.querySelectorAll('.project-fx').forEach(s => s.fxVideo && vio.observe(s));
   }
 
   // 페이지를 떠날 때 살짝 흐려지며 이동
