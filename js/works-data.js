@@ -93,6 +93,6 @@ window.WORKS = [
     cover: COFFEE + 'cover.jpg',
     detail: [
       [[COFFEE + 'h1.jpg', '핸드드립 커피가 한 방울씩 떨어지는 순간에서 받은 영감'], [COFFEE + 'h2.jpg', 'VISUAL TRANSLATION — 추출의 간격과 리듬을 선과 여백으로'], [COFFEE + 'h3.jpg', '아이콘 규칙 — Corner & line gap · Line interval']],
-      [[COFFEE + 'h4.jpg', 'Grinder · Dripper · Kettle 아이콘', 0, { draw: true }], [COFFEE + 'h5.jpg', '핸드드립 도구 아이콘 세트'], [COFFEE + 'h6.mp4', 'How to make drip coffee — 아이콘으로 보는 추출 순서']]
+      [[COFFEE + 'h4.jpg', 'Grinder · Dripper · Kettle 아이콘', 0, { draw: true }], [COFFEE + 'h5.jpg', '핸드드립 도구 아이콘 세트'], [COFFEE + 'h6.mp4', 'How to make drip coffee — Scoop · Grind · Transfer → Pour · Brew · Serve', 0, { steps: { steps: ['h6-overlay.png', 'h7-overlay.png'], hold: 4.5, fade: 1.4, keep: [70, 34] } }]]
     ] }
 ];
