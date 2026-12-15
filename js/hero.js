@@ -64,9 +64,12 @@
   const SENTENCE = DATA.stages.map(st => st.en.every(([, y]) => Math.abs(y - 555) < 12 || Math.abs(y - 599) < 12) ? 1 : 0);
   const KR_ON = DATA.stages.map(st => st.kr.reduce((n, w) => n + w[2], 0) / st.kr.length);   // 단계마다 한글이 보이는 정도 (0 영문 ~ 1 한글)
   const ROWS = [555, 599], TOP = 116, BOTTOM = 64, SIDE = 18, WS = 0.6, GAP = 16, LH = 25, BULLET = 17;
+  // 세로는 가로의 최대 1.45배까지만 늘림 (삼각형이 너무 길쭉해지지 않게) · 남는 높이는 위아래 가운데 정렬
+  const STRETCH = 1.45;
   const map = (x, y) => {
-    const sx = (MW - 2 * SIDE) / 1840, sy = (MH - TOP - BOTTOM) / 830;
-    return [SIDE + (x - 40) * sx, TOP + (y - 160) * sy];
+    const sx = (MW - 2 * SIDE) / 1840, sy = Math.min((MH - TOP - BOTTOM) / 830, sx * STRETCH);
+    const oy = TOP + ((MH - TOP - BOTTOM) - 830 * sy) / 2;
+    return [SIDE + (x - 40) * sx, oy + (y - 160) * sy];
   };
   let widths = { en: [], kr: [] }, slots = { en: [], kr: [] };
   function layoutSlots() {
