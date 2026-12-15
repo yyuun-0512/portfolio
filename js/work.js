@@ -18,7 +18,7 @@
   addEventListener('resize', fit);
 
   const WORKS = window.WORKS;   // js/works-data.js
-  const FILTERS = { 'ui-ux': 'UI/UX', branding: 'BRANDING', web: 'WEB', graphic: 'GRAPHIC' };
+  const FILTERS = { 'ui-ux': 'UI/UX', branding: 'BRANDING', graphic: 'GRAPHIC' };
 
   const stage = document.getElementById('stage');
   const listEl = document.getElementById('work-list');
