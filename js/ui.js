@@ -23,10 +23,7 @@
   brand.addEventListener('focusin', () => setOpen(true));
   brand.addEventListener('focusout', e => { if (!brand.contains(e.relatedTarget)) setOpen(false); });
   brand.addEventListener('keydown', e => { if (e.key === 'Escape') { setOpen(false); logo.focus(); } });
-  logo.addEventListener('click', e => {
-    // 터치에서는 탭으로 열고 닫기
-    if (!matchMedia('(hover: hover)').matches) { e.preventDefault(); setOpen(!brand.classList.contains('is-open')); }
-  });
+  // 로고를 누르면 홈(히어로)으로 이동 — 터치 기기는 메뉴가 늘 보이므로 탭으로 열고 닫지 않음
   }
 
   /* ───────── 커스텀 마우스 포인터 ───────── */
