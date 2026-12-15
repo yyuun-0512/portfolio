@@ -196,8 +196,35 @@
           v.muted = true; v.preload = 'auto';
           v.poster = av(src.replace(/\.mp4$/, '.jpg'));
           v.src = av(src);
-          const ov = photo(src.replace(/\.mp4$/, '-overlay.png'), '');
-          img.append(v, el('div', 'project-video-tint'), ov);
+          if (opt?.steps) {
+            // 영상은 그대로 반복하고, 그 위의 아이콘·글자 층(steps: [<이름>-overlay.png, …])만 차례로 부드럽게 바뀌며 끝없이 반복.
+            // keep = [y, h] (920×532 기준): 모든 층에 같은 제목 줄 — 첫 층에서 잘라 늘 보이게 두고, 바뀌는 층에서는 빼서 깜빡임이 없게
+            const { steps, hold = 5, fade = 1.2, keep } = opt.steps, n = steps.length, T = n * (hold + fade), pc = t => (t / T * 100).toFixed(2) + '%';
+            const dir = src.replace(/[^/]+$/, '');
+            img.append(v, el('div', 'project-video-tint'));
+            const ins = keep ? [keep[0] / 5.32, (532 - keep[0] - keep[1]) / 5.32] : null;
+            const css = [];
+            steps.forEach((name, i) => {
+              const ov = photo(dir + name, ''); ov.decoding = 'async';
+              if (ins) ov.style.clipPath = `polygon(0 0, 100% 0, 100% ${ins[0]}%, 0 ${ins[0]}%, 0 ${100 - ins[1]}%, 100% ${100 - ins[1]}%, 100% 100%, 0 100%)`;
+              // 층마다 hold초 보이고 fade초 동안 다음 층과 겹쳐 바뀜 (P = hold + fade 간격으로 차례로)
+              const k = 'vstep' + n + '_' + i, P = hold + fade, io = 'animation-timing-function:ease-in-out';
+              css.push(i === 0
+                ? `@keyframes ${k}{0%,${pc(hold)}{opacity:1;${io}}${pc(P)},${pc(T - fade)}{opacity:0;${io}}100%{opacity:1}}`
+                : `@keyframes ${k}{0%,${pc(P * i - fade)}{opacity:0;${io}}${pc(P * i)},${pc(P * i + hold)}{opacity:1;${io}}${pc(P * i + P)},100%{opacity:0}}`);
+              ov.style.animation = `${k} ${T}s linear infinite`;
+              img.append(ov);
+            });
+            if (ins) {
+              const t = photo(dir + steps[0], ''); t.decoding = 'async';
+              t.style.clipPath = `inset(${ins[0]}% 0 ${ins[1]}% 0)`;
+              img.append(t);
+            }
+            const st = document.createElement('style'); st.textContent = css.join('\n'); document.head.append(st);
+          } else {
+            const ov = photo(src.replace(/\.mp4$/, '-overlay.png'), '');
+            img.append(v, el('div', 'project-video-tint'), ov);
+          }
         } else {
           img = photo(src, alt);
           img.loading = 'lazy'; img.decoding = 'async';
