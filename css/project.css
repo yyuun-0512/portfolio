@@ -100,3 +100,5 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-fx .fx-vid { position: absolute; object-fit: cover; display: block; }   /* 자리 · 크기 · 모서리는 works-data video 값으로 */
 .project-fx .fx-seq { position: absolute; }   /* 아이콘 모션 칸: 자리 · 바탕색은 works-data seq 값으로 */
 .project-fx .fx-seq > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.project-fx .fx-toggle { position: absolute; overflow: hidden; }   /* 두 상태 화면 모션 칸 (works-data toggle) */
+.project-fx .fx-toggle > img { position: absolute; display: block; }
