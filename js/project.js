@@ -65,6 +65,13 @@
           const still = photo(src, ''); still.loading = 'lazy'; still.decoding = 'async'; still.className = 'fx-bg';
           img.fxVideo = fxVideo(opt.video, src.replace(/([^/]+)\.jpg$/, 'fx/$1-'));
           img.append(still, img.fxVideo);
+          if (opt.over) {
+            // 영상 위에 오는 기기 테두리 (예: 02 k12 폰 목업) — fx/<이름>-over.png, [x, y, w, h] 920×532 기준
+            const o = photo(src.replace(/([^/]+)\.jpg$/, 'fx/$1-over.png'), ''); o.loading = 'lazy'; o.decoding = 'async';
+            const [x, y, w, hh] = opt.over;
+            Object.assign(o.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%' });
+            img.append(o);
+          }
         } else if (opt?.fx) {
           // 기능 설명 모션 (05 Trac:ing): 배경 → 다이얼 → 제목 → 화면 → 옆 글 순서로 겹친 투명 레이어.
           // 파일: 같은 폴더 fx/<이름>-<층>.webp (배경만 .jpg). 화면에 들어오면 .is-in 으로 차례로 등장.
