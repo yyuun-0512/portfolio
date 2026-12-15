@@ -3,7 +3,17 @@
 
   /* ───────── 1920×1080 아트보드 스케일 (홈과 동일) ───────── */
   const root = document.documentElement;
-  function fit() { root.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); }
+  // 모바일(폭 760px 이하): 축소 없이 화면 크기 그대로 · 카드 폭은 화면에 맞춤 (css/mobile.css)
+  const mobileQ = matchMedia('(max-width: 760px)');
+  function fit() {
+    const mobile = mobileQ.matches;
+    root.style.setProperty('--scale', mobile ? 1 : Math.min(innerWidth / 1920, innerHeight / 1080));
+    if (mobile) {
+      const cw = Math.round(Math.max(200, Math.min(innerWidth - 70, (innerHeight - 176 - 52 - 37 - 24) * 377 / 532)));
+      root.style.setProperty('--cw', cw + 'px');
+      root.style.setProperty('--pitch', cw + 16 + 'px');
+    }
+  }
   fit();
   addEventListener('resize', fit);
 
@@ -112,7 +122,7 @@
     if (h === 'list') return { view: 'list' };
     if (h === 'all') return { view: 'all', cat: null };
     if (FILTERS[h]) return { view: 'all', cat: FILTERS[h] };
-    return { view: 'menu' };
+    return mobileQ.matches ? { view: 'list' } : { view: 'menu' };
   }
 
   function showCards(cat) {
@@ -139,7 +149,10 @@
     target = 0;   // 분류를 바꾸면 처음 카드로
   }
 
+  const filterLinks = [...document.querySelectorAll('.work-filter')];
   function apply(state) {
+    const h = location.hash.slice(1) || (state.view === 'list' ? 'list' : '');
+    filterLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + h)));
     if (state.view === 'all') showCards(state.cat);
     else { cards.forEach(c => { c.classList.remove('is-in'); c.dataset.wasIn = ''; }); stage.classList.remove('is-refilter'); }
     view = state.view;
@@ -152,7 +165,12 @@
   });
 
   /* ───────── ALL: 휠·드래그·방향키로 카드 가로 이동 (감속하며 따라감) ───────── */
-  const PITCH = 419, CARD = 377, RIGHT_EDGE = 1880 - 960;  // 마지막 카드가 오른쪽 여백 40px에서 멈춤
+  let PITCH = 419, CARD = 377, RIGHT_EDGE = 1880 - 960;  // 마지막 카드가 오른쪽 여백 40px에서 멈춤
+  const sizes = () => {   // 모바일: 화면에 맞춘 카드 폭 · 간격, 마지막 카드가 오른쪽 여백 20px에서 멈춤
+    if (mobileQ.matches) { const cs = getComputedStyle(root); CARD = parseFloat(cs.getPropertyValue('--cw')) || 300; PITCH = parseFloat(cs.getPropertyValue('--pitch')) || CARD + 16; RIGHT_EDGE = innerWidth - 40; }
+    else { PITCH = 419; CARD = 377; RIGHT_EDGE = 1880 - 960; }
+  };
+  sizes(); addEventListener('resize', () => { sizes(); target = clamp(target); kick(); });
   let count = 0, target = 0, offset = 0, last = null, raf = 0;
   const maxOffset = () => Math.max(0, (count - 1) * PITCH + CARD - RIGHT_EDGE);
   const clamp = v => Math.min(maxOffset(), Math.max(0, v));
