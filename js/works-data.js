@@ -7,6 +7,7 @@ const VERSO = 'assets/work/verso/';   // Figma "PROJECT 상세" verso 섹션: v_
 const COFFEE = 'assets/work/coffee/';   // Figma "PROJECT 상세" hand drip coffee 섹션(72:148): h_TN → h1–h3 → h4–h6
 const KURLY = 'assets/work/kurly/';   // 같은 파일 kurly 섹션(93:7938): k1 → cover, 나머지 위→아래 k2–k13 (k12 폰 화면 영상: Desktop 화면 기록 10.34.46 → fx/k12-ui.mp4)
 const EMORA = 'assets/work/emora/';   // 같은 파일 emora 섹션(92:4224): em1 → cover, 나머지 위→아래 e2–e15 (e6 Features · e10 Watch face: 원본 사이트 emora2026.github.io 의 자동 전환을 녹화해 프레임에 맞춘 영상 / e8 로고 · e14 Archive: 원본 영상)
+const TYPE = 'assets/work/type/';   // 같은 파일 '서체꼴 이야기' 페이지 안상수체 섹션(186:2299): h1 → an2–an5 (an2 → cover), 타이포그래피 에세이
 const TRACING = 'assets/work/tracing/';   // Figma "VERSO — Flower Carrier Dieline" 파일 tracing 섹션(82:13326): 첫 프레임 → cover, 나머지 위→아래 e1–e18
 window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
@@ -82,7 +83,12 @@ window.WORKS = [
       [[VERSO + 'v1.jpg', 'VERSO 브랜드 소개 — 꽃이 지닌 말 없는 언어'], [VERSO + 'v2.jpg', '브랜드 핵심 가치 — MEANING · CURATION · EXPRESSION'], [VERSO + 'v3.jpg', '디자인 확장 — Duality · Unspoken · Expression', 0, { draw: true }], [VERSO + 'v4.jpg', 'SAY IT WITHOUT WORDS 로고']],
       [[VERSO + 'v5.jpg', 'VERSO 심볼과 로고타입 그리드'], [VERSO + 'v6.jpg', '심볼 패턴', 574], [VERSO + 'v7.jpg', '컬러 시스템 #A79BC8 · #EEE3A5 · #F8F7F4'], [VERSO + 'v8.jpg', '명함과 포장지 목업'], [VERSO + 'v9.jpg', '쇼핑백 패키지'], [VERSO + 'v10.jpg', '쇼핑백 거리 목업']]
     ] },
-  { no: '07', year: '2026', cat: 'WEB',      title: '서체꼴 이야기, 자간 행간 사이사이' },
+  { no: '07', year: '2026', cat: 'WEB',      title: '서체꼴 이야기, 자간 행간 사이사이',
+    cover: TYPE + 'cover.jpg',
+    detail: [
+      [[TYPE + 'h1.jpg', 'Beyond the Square — 안상수체 2012 타이포그래피 에세이'], [TYPE + 'an2.jpg', '안상수체 2012 — AGAhnSangSoo2012']],
+      [[TYPE + 'an3.jpg', '굵기 변화 — 틀을 벗어나, 글자 본연의 모습으로'], [TYPE + 'an4.jpg', '자소의 구조와 비례 — 서로 다른 형태, 하나의 리듬'], [TYPE + 'an5.jpg', '탈네모틀 — 자간 행간 사이사이']]
+    ] },
   { no: '08', year: '2026', cat: 'GRAPHIC',  title: 'HAND DRIP COFFEE 아이콘 디자인',
     cover: COFFEE + 'cover.jpg',
     detail: [
