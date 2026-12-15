@@ -119,6 +119,8 @@
   let view = 'intro';
   function stateFromHash() {
     const h = location.hash.slice(1);
+    // 모바일: 카드(ALL) 화면 없이 목록 하나 — 분류를 누르면 그 분류의 줄만 남음
+    if (mobileQ.matches) return { view: 'list', cat: FILTERS[h] || null };
     if (h === 'list') return { view: 'list' };
     if (h === 'all') return { view: 'all', cat: null };
     if (FILTERS[h]) return { view: 'all', cat: FILTERS[h] };
@@ -150,7 +152,17 @@
   }
 
   const filterLinks = [...document.querySelectorAll('.work-filter')];
+  function filterRows(cat) {   // 고른 분류의 줄만 남기고, 남은 줄은 위로 모여 차례로 자리 잡음
+    let k = 0;
+    rows.forEach((row, i) => {
+      const on = !cat || WORKS[i].cat === cat;
+      row.classList.toggle('is-out', !on);
+      row.setAttribute('aria-hidden', String(!on));
+      row.style.setProperty('--i', on ? k++ : k);
+    });
+  }
   function apply(state) {
+    filterRows(state.view === 'list' ? state.cat : null);
     const h = location.hash.slice(1) || (state.view === 'list' ? 'list' : '');
     filterLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + h)));
     if (state.view === 'all') showCards(state.cat);
