@@ -9,7 +9,10 @@
 
   // ── 1920 × 1080 기준 축소/확대 · 보드 높이만큼 스크롤 ──
   const about = $('about'), board = $('about-board');
+  // 모바일(폭 760px 이하): 축소 없이 글이 화면 폭에 맞춰 흐름 (css/mobile.css) — 높이도 저절로
+  const mobileQ = matchMedia('(max-width: 760px)');
   function fit() {
+    if (mobileQ.matches) { root.style.setProperty('--scale', 1); about.style.height = ''; return; }
     const scale = Math.min(root.clientWidth / 1920, innerHeight / 1080);
     root.style.setProperty('--scale', scale);
     about.style.height = Math.ceil(board.offsetHeight * scale) + 'px';
