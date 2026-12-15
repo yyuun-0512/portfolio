@@ -213,7 +213,7 @@
   /* WORK 목록 맨 아래 푸터: 남은 줄 아래(최소 화면 바닥 근처)에 놓여, 스크롤을 내리면 나타남 */
   .work-list .work-foot {
     display: flex; left: var(--m-pad); right: var(--m-pad); bottom: auto;
-    top: max(calc(var(--n, 8) * 58px + 56px), calc(100% - 16px));
+    top: max(calc(var(--n, 8) * 58px + 56px), calc(100% - 16px - var(--m-pad)));   /* 짧은 목록: 히어로 푸터와 같은 높이 */
     width: auto; opacity: 1; transform: none;
   }
   .work-list .work-foot::after { content: ""; position: absolute; left: 0; top: 100%; height: var(--m-pad); width: 1px; }
