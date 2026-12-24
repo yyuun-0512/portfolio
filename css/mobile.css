@@ -225,5 +225,5 @@
 @media (max-width: 760px) {
   .about-hist { width: auto; }
   .about-hist-group { grid-template-columns: 1fr; row-gap: 10px; }
-  .about-hist-list li { grid-template-columns: 80px 1fr; }
+  .about-hist-list li { grid-template-columns: 92px 1fr; }
 }
