@@ -82,10 +82,16 @@ body:not(.is-ready) .about-board { visibility: hidden; }
   .ln, .about-label span, .about-label::before, .about-rows .about-row { transition: none !important; }
 }
 
-/* ── 이력 (Figma 259:26): 분류 | 한 줄씩 '날짜 내용' · 선 없이 넓은 간격 ── */
-.about-hist { width: 440px; }
-.about-hist-group { display: grid; grid-template-columns: 88px 1fr; align-items: start; }
-.about-hist-group + .about-hist-group { margin-top: 48px; }
+/* ── 이력: 아래 TRIANGLE 표와 같은 칸(96 · 200 · 나머지) · 위 선이 그려짐 · 굵은 분류 ── */
+.about-hist { width: 920px; }
+.about-hist-group { display: grid; grid-template-columns: 96px 1fr; align-items: start; padding: 12px 0; font-size: 12px; line-height: 15.6px;
+  background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 0;
+  transition: background-size 1.2s cubic-bezier(.65, .05, .36, 1); }
+.about-hist-group + .about-hist-group { margin-top: 12px; }
+.about-hist.is-in .about-hist-group { background-size: 100% 1px; }
+.about-hist.is-in .about-hist-group:nth-child(2) { transition-delay: .12s; }
+.about-hist.is-in .about-hist-group:nth-child(3) { transition-delay: .24s; }
+.about .about-hist-head { font-weight: 500; }
 .about .about-hist-list { list-style: none; margin: 0; padding: 0; }
-.about .about-hist-head { font-size: 12px; line-height: 15.6px; font-weight: 500; }   /* 분류도 내용과 같은 12px · 첫 줄 높이 맞춤 */
-.about .about-hist-head + .about-hist-list { margin-top: 0; }   /* 분류와 첫 줄을 같은 높이로 */
+.about-hist-list li { display: grid; grid-template-columns: 200px 1fr; }
+.about-hist-list li + li { margin-top: 8px; }
