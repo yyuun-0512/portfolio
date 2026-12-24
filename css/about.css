@@ -84,14 +84,15 @@ body:not(.is-ready) .about-board { visibility: hidden; }
 
 /* ── 이력: 아래 TRIANGLE 표와 같은 칸(96 · 200 · 나머지) · 위 선이 그려짐 · 굵은 분류 ── */
 .about-hist { width: 920px; }
-.about-hist-group { display: grid; grid-template-columns: 96px 1fr; align-items: start; padding: 12px 0; font-size: 12px; line-height: 15.6px;
+.about-hist-group { display: grid; grid-template-columns: 200px 1fr; align-items: start; padding: 14px 0 16px; font-size: 14px; line-height: 18.2px;
   background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 0;
   transition: background-size 1.2s cubic-bezier(.65, .05, .36, 1); }
 .about-hist-group + .about-hist-group { margin-top: 12px; }
 .about-hist.is-in .about-hist-group { background-size: 100% 1px; }
 .about-hist.is-in .about-hist-group:nth-child(2) { transition-delay: .12s; }
 .about-hist.is-in .about-hist-group:nth-child(3) { transition-delay: .24s; }
-.about .about-hist-head { font-weight: 500; }
+.about .about-hist-head { font-size: 16px; line-height: 20.8px; font-weight: 500; }   /* 위 이름 · 아래 NOTICE 소제목과 같은 16px */
 .about .about-hist-list { list-style: none; margin: 0; padding: 0; }
-.about-hist-list li { display: grid; grid-template-columns: 200px 1fr; }
-.about-hist-list li + li { margin-top: 8px; }
+.about-hist-list li { display: grid; grid-template-columns: 96px 1fr; }   /* 내용 칸 = TRIANGLE 표 셋째 칸(296) */
+.about-hist-list li + li { margin-top: 6px; }
+.about-hist-list li:first-child { padding-top: 1px; }
