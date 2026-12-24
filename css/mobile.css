@@ -220,3 +220,11 @@
   /* WORK: 목록 위에 겹칠 때 글자가 비치지 않게 흰 바탕 */
   .work-page .hero-foot { left: 0; right: 0; bottom: 0; padding: 12px var(--m-pad) var(--m-pad); background: var(--background); }
 }
+
+/* 모바일 ABOUT 이력: 디자인 그대로 두 칸 (분류 | 날짜 내용), 긴 줄은 화면 폭에서 줄바꿈 */
+@media (max-width: 760px) {
+  .about-hist { width: auto; }
+  .about-hist-group { grid-template-columns: 76px 1fr; }
+  .about-hist-list .m { overflow: visible; overflow-y: clip; }
+  .about-hist-list .ln { white-space: normal; }
+}
