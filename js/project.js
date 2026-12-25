@@ -38,21 +38,18 @@
   nextLink.querySelector('.line').textContent = `NEXT  ${next.no}`;
   nextLink.setAttribute('aria-label', `다음 프로젝트: ${next.no} ${next.title}`);
 
-  // 소개 (works-data info): 한글 소개 · 영문 소개 · 정보 표 — 데스크톱은 왼쪽 글 칸, 휴대폰은 썸네일 아래
+  // 코멘트 + 정보 표 (works-data note · info.rows) — 데스크톱은 로고 아래 고정, 휴대폰은 썸네일 아래
   const lines = (cls, arr) => { const p = el('p', cls); arr.forEach(t => { const m = el('span', 'm'); m.append(el('span', 'ln', t)); p.append(m); }); return p; };
   let info = null;
-  if (w.info) {
+  if (w.note || w.info?.rows) {
     info = el('section', 'project-info');
-    info.setAttribute('aria-label', '프로젝트 소개');
-    if (w.info.ko) info.append(lines('project-info-ko', w.info.ko));
-    if (w.info.en) info.append(lines('project-info-en', w.info.en));
-    if (w.info.rows) {
+    info.setAttribute('aria-label', '프로젝트 정보');
+    if (w.note) info.append(lines('project-note', w.note));
+    if (w.info?.rows) {
       const dl = el('dl', 'project-info-rows');
       w.info.rows.forEach(([k, v]) => { const r = el('div', 'project-info-row'); r.append(el('dt', '', k), el('dd', '', v)); dl.append(r); });
       info.append(dl);
     }
-    if (w.note) info.append(lines('project-note project-note-inline', w.note));
-    $('stage').append(info);
   }
 
   // ── 첫 화면 아래: 이미지 묶음 + 다음 프로젝트 (Figma "PROJECT · 01 MOA 상세") ──
@@ -283,7 +280,6 @@
     document.body.append(layer);
     brandStage.append($('brand'));
     // 스크롤한 만큼 그려지는 왼쪽 위 삼각형 (js/scroll-tri.js)
-    // 왼쪽 코멘트: 로고 아래 고정 (works-data note) — 휴대폰에서는 소개 아래 글로
     brandStage.insertAdjacentHTML('beforeend', '<svg class="scroll-tri" id="scroll-tri" viewBox="0 0 44 38" aria-hidden="true"><polygon class="scroll-tri-line" points="22,1.5 42.5,36.5 1.5,36.5" pathLength="1" /><rect class="scroll-tri-dot" x="20.5" y="0" width="3" height="3" /><rect class="scroll-tri-dot" x="41" y="35" width="3" height="3" /><rect class="scroll-tri-dot" x="0" y="35" width="3" height="3" /></svg>');
   }
 
@@ -291,27 +287,17 @@
   // 모바일(폭 760px 이하): 축소 없이 첫 화면과 상세 이미지가 화면 폭에 맞춰 위아래로 이어짐 (css/mobile.css)
   const mobileQ = matchMedia('(max-width: 760px)');
   function fit() {
-    if (mobileQ.matches) { scale = 1; root.style.setProperty('--scale', 1); if (hasMore) { more.style.height = ''; more.style.marginTop = ''; } return; }
+    if (mobileQ.matches) { scale = 1; root.style.setProperty('--scale', 1); if (hasMore) more.style.height = ''; return; }
     scale = Math.min(root.clientWidth / 1920, innerHeight / 1080);
     root.style.setProperty('--scale', scale);
-    if (hasMore) {
-      more.style.height = Math.ceil(inner.offsetHeight * scale) + 'px';
-      // 상세 사진이 첫 화면 사진 바로 아래(12 간격)에서 이어지게: 첫 화면 무대 위치 기준으로 끌어올림
-      const vh = $('stage').parentElement.clientHeight, stageTop = (vh - 1080 * scale) / 2;
-      more.style.marginTop = (stageTop + (24 + 535 + 12) * scale - vh) + 'px';
-    }
+    if (hasMore) more.style.height = Math.ceil(inner.offsetHeight * scale) + 'px';
   }
-  // 왼쪽 글 칸: 데스크톱에서는 제목 줄 · 메타 줄을 로고 층(화면 고정)으로 옮김, 휴대폰에서는 원래 자리(사진 위아래)로
-  const side = el('div', 'project-side');
-  const under = el('div', 'project-under');   // 로고 아래: 코멘트 + 정보 표 (화면 고정)
-  const lab = document.querySelector('#project .project-label'), met = document.querySelector('#project .project-meta');
-  function placeSide() {
-    if (!hasMore || !lab || !met) return;
-    if (!mobileQ.matches) { if (!side.isConnected) brandStage.append(side); side.append(lab, met); if (info) { if (!under.isConnected) brandStage.append(under); under.append(info); } }
-    else { const art = $('project'); art.prepend(lab); art.append(met); if (info) $('stage').append(info); side.remove(); under.remove(); }
+  function placeInfo() {
+    if (!info) return;
+    if (!mobileQ.matches && hasMore) brandStage.append(info); else $('stage').append(info);
   }
-  placeSide();
-  mobileQ.addEventListener?.('change', () => { placeSide(); fit(); });
+  placeInfo();
+  mobileQ.addEventListener?.('change', placeInfo);
   fit();
   addEventListener('resize', fit);
   if (hasMore) new ResizeObserver(fit).observe(root);
