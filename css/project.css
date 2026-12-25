@@ -117,3 +117,5 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-info-row { display: grid; grid-template-columns: 120px 1fr; padding: 3px 0; white-space: nowrap; }
 .project-info-row dt { color: #8a8a8a; }
 .stage.is-leaving .project-info, .brand-stage.is-leaving .project-info { opacity: 0; transition: opacity .45s var(--fade-out); }
+/* 왼쪽 아래 코멘트 + 정보 표: 마지막 줄을 오른쪽 메타 줄(2026 · UI/UX … NEXT, y901–922)과 같은 높이에 맞춤 */
+.project-info { top: auto; bottom: 153px; }
