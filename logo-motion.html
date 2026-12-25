@@ -79,59 +79,49 @@
   const E3 = t => 1 - Math.pow(1 - t, 3), Q5 = t => 1 - Math.pow(1 - t, 5), S3 = t => t * t * (3 - 2 * t);
   const OBK = t => { const c = 1.1; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 
-  /* 카메라: 로고 좌표계의 (fx,cy)를 화면 가운데에, 배율 z
-     e 아래 곡선의 앵커에 아주 가깝게 붙어서 시작 (핸들이 화면에서 길게 보이도록) → 로그 스케일로 부드럽게 물러나 전체 로고에 안착 */
-  const ZF = 1.72, CYF = 51.5, FXF = 160.5;
-  const Z0 = 27, Z1 = 19, F0 = [99.2, 66.4], F1 = [104.5, 62.5];
-  const T_CLOSE = 2100, T_OUT = 2500, PN = T_CLOSE + T_OUT;
-  const T_FILL0 = PN - 100, T_FILLD = 700, T_FADE = 7300, TOTAL = 7900;
+  /* 카메라: 로고 좌표계의 (fx,cy)를 화면 가운데에, 배율 z */
+  const ZF = 1.72, CYF = 51.5, FXF = 160.5;     // 최종(전체 로고)
+  const ZD = ZF * 2.7, ZB = ZF * 3.0;            // 디테일 확대
+  const FX0 = 30, FXM = 118, FX1 = 288, CUT = 1150, HOLD = 380, PN = 2900;
+  const T_OUT = 1500, T_FILL0 = PN + 650, T_FILLD = 650, T_FADE = 7300, TOTAL = 7900;
+  const leg2 = t => cl((t - CUT - HOLD) / (PN - CUT - HOLD));
+  const fxAt = t => t < CUT ? L(FX0, FXM, E2(cl(t / CUT))) : t < CUT + HOLD ? FXM : L(FXM, FX1, E2(leg2(t)));
   const gcx = GL.map(ds => { const p = mk('path', { d: ds[0] }); gLines.append(p); const b = p.getBBox(); p.remove(); return b.x + b.width / 2; });
-  const gStart = [2350, 150, 2500, 2650, 2800, 2950], gDur = [950, 1900, 950, 950, 950, 950];
-  /* 각 앵커·핸들이 외곽선 위 어디쯤인지(0~1) → 선이 지나갈 때 톡 튀어나오게 */
-  const along = (x, y, g) => { let best = 1e9, f = 0;
-    outP.filter(o => o.g === g).forEach(o => { for (let i = 0; i <= 600; i++) { const q = o.p.getPointAtLength(o.n * i / 600), d = (q.x - x) ** 2 + (q.y - y) ** 2; if (d < best) { best = d; f = i / 600; } } });
-    return f; };
-  rects.forEach(o => o.f = along(o.x, o.y, o.g));
-  hnds.forEach(h => h.f = along(h.ax, h.ay, h.g));
-  /* 외곽선 진행률(EIO)의 역함수 — 선 끝이 그 점에 닿는 시각 */
-  const inv = f => { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; EIO(m) < f ? lo = m : hi = m; } return lo; };
-  rects.forEach(o => o.t = gStart[o.g] + inv(o.f) * gDur[o.g]);
-  hnds.forEach(h => h.t = gStart[h.g] + inv(h.f) * gDur[h.g] + 90);
+  const gStart = gcx.map(cx => { for (let t = 0; t <= PN; t += 10) if (fxAt(t) >= cx - 62) return t; return PN; });
+  const GDUR = 760;
 
-  let curZ = Z0;
+  /* 점·핸들 크기: 확대 화면 기준으로 작게, 물러날수록 같이 작아져서 전체 샷에서 다닥다닥 붙어 보이지 않게 */
+  let curZ = ZD, ps = 1;
   const setCam = (fx, z, cy) => {
-    curZ = z;
+    curZ = z; ps = Math.min(1, Math.pow(z / ZD, 0.8));
     cam.setAttribute('transform', `translate(${W / 2} ${H / 2}) scale(${z.toFixed(4)}) translate(${(-fx).toFixed(3)} ${(-cy).toFixed(3)})`);
     gLines.setAttribute('stroke-width', (1 / z).toFixed(4));
-    gOut.setAttribute('stroke-width', (1.3 / z).toFixed(4));
-    gPts.setAttribute('stroke-width', (1 / z).toFixed(4));
-    gHnd.setAttribute('stroke-width', (1 / z).toFixed(4));
+    gOut.setAttribute('stroke-width', (1.2 / z).toFixed(4));
+    gPts.setAttribute('stroke-width', (.7 * ps / z).toFixed(4));
+    gHnd.setAttribute('stroke-width', (.6 * ps / z).toFixed(4));
   };
   const drawPts = () => {
-    const s = 9 / curZ;
+    const s = 4.2 * ps / curZ, rr = 1.3 * ps / curZ;
     rects.forEach(o => { const q = Math.max(0, s * o.k); o.r.setAttribute('x', (o.x - q / 2).toFixed(3)); o.r.setAttribute('y', (o.y - q / 2).toFixed(3)); o.r.setAttribute('width', q.toFixed(3)); o.r.setAttribute('height', q.toFixed(3)); });
     hnds.forEach(h => {
       const p = Math.max(0, h.k), ex = h.ax + (h.cx - h.ax) * p, ey = h.ay + (h.cy - h.ay) * p;
       h.l.setAttribute('x1', h.ax); h.l.setAttribute('y1', h.ay); h.l.setAttribute('x2', ex.toFixed(3)); h.l.setAttribute('y2', ey.toFixed(3));
-      h.c.setAttribute('cx', ex.toFixed(3)); h.c.setAttribute('cy', ey.toFixed(3)); h.c.setAttribute('r', (2.2 / curZ * Math.min(1, p)).toFixed(3));
+      h.c.setAttribute('cx', ex.toFixed(3)); h.c.setAttribute('cy', ey.toFixed(3)); h.c.setAttribute('r', (rr * Math.min(1, p)).toFixed(3));
       h.l.setAttribute('opacity', Math.min(1, p * 2).toFixed(3));
     });
   };
 
   /* 한 프레임 (ms) — 컷 없이 이어지는 하나의 무브 */
   const frame = ms => {
-    let fx, cy, z;
-    if (ms <= T_CLOSE) { const k = S3(cl(ms / T_CLOSE)); fx = L(F0[0], F1[0], k); cy = L(F0[1], F1[1], k); z = Math.exp(L(Math.log(Z0), Math.log(Z1), k)); }
-    else { const k = EIO(cl((ms - T_CLOSE) / T_OUT)); z = Math.exp(L(Math.log(Z1), Math.log(ZF), k));
-      const w = (1 / z - 1 / Z1) / (1 / ZF - 1 / Z1);   // 줌과 함께 초점이 자연스럽게 따라가도록
-      fx = L(F1[0], FXF, w); cy = L(F1[1], CYF, w); }
+    let fx = fxAt(ms), z = L(ZD, ZB, E2(leg2(ms))), cy = L(CYF, CYF + 2, E2(leg2(ms)));
+    if (ms > PN) { const q = Q5(cl((ms - PN) / T_OUT)); fx = L(FX1, FXF, q); z = L(ZB, ZF, q); cy = L(CYF + 2, CYF, q); }
     setCam(fx, z, cy);
-    LN.forEach(o => { const k = E3(cl((ms - o.i * 45) / 1100)); o.l.style.strokeDasharray = `${(o.n * k).toFixed(1)} ${o.n}`; o.l.style.strokeDashoffset = (-(o.n / 2) * (1 - k)).toFixed(1); });
-    const clr = 1 - S3(cl((ms - PN + 200) / 700));
+    LN.forEach(o => { const k = E3(cl((ms - o.i * 45) / 1000)); o.l.style.strokeDasharray = `${(o.n * k).toFixed(1)} ${o.n}`; o.l.style.strokeDashoffset = (-(o.n / 2) * (1 - k)).toFixed(1); });
+    const clr = 1 - S3(cl((ms - PN - 250) / 700));
     const fl = S3(cl((ms - T_FILL0) / T_FILLD));
-    outP.forEach(o => { const k = EIO(cl((ms - gStart[o.g]) / gDur[o.g])); o.p.style.strokeDashoffset = (o.n * (1 - k)).toFixed(3); o.p.style.opacity = (1 - fl).toFixed(3); });
-    rects.forEach(o => { const k = cl((ms - o.t) / 320); o.k = k <= 0 ? 0 : OBK(k); });
-    hnds.forEach(h => { const k = cl((ms - h.t) / 620); h.k = k <= 0 ? 0 : OBK(k); });
+    outP.forEach(o => { const k = EIO(cl((ms - gStart[o.g]) / GDUR)); o.p.style.strokeDashoffset = (o.n * (1 - k)).toFixed(2); o.p.style.opacity = (1 - fl).toFixed(3); });
+    rects.forEach(o => { const k = cl((ms - gStart[o.g] - GDUR * .3 - (o.x - gcx[o.g]) * 4) / 300); o.k = k <= 0 ? 0 : OBK(k); });
+    hnds.forEach(h => { const k = cl((ms - gStart[h.g] - GDUR * .45 - (h.ax - gcx[h.g]) * 4) / 480); h.k = k <= 0 ? 0 : OBK(k); });
     gPts.setAttribute('opacity', clr.toFixed(3)); gHnd.setAttribute('opacity', clr.toFixed(3)); gLines.setAttribute('opacity', clr.toFixed(3));
     gFill.setAttribute('opacity', fl.toFixed(3));
     cam.setAttribute('opacity', (1 - S3(cl((ms - T_FADE) / 450))).toFixed(3));
@@ -140,7 +130,7 @@
   window.__frame = frame; window.__total = TOTAL;
 
   if (new URLSearchParams(location.search).has('rec')) { frame(0); return; }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(PN + 900); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(PN + T_OUT + 200); return; }
   const t0 = performance.now();
   const loop = n => { frame((n - t0) % TOTAL); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
