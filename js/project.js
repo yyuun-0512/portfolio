@@ -284,7 +284,6 @@
     brandStage.append($('brand'));
     // 스크롤한 만큼 그려지는 왼쪽 위 삼각형 (js/scroll-tri.js)
     // 왼쪽 코멘트: 로고 아래 고정 (works-data note) — 휴대폰에서는 소개 아래 글로
-    if (w.note) { const n = el('aside', 'project-note project-note-fixed'); n.setAttribute('aria-label', '코멘트'); n.append(el('span', 'project-note-head', 'NOTE')); w.note.forEach(t => n.append(el('span', 'nl', t))); brandStage.append(n); }
     brandStage.insertAdjacentHTML('beforeend', '<svg class="scroll-tri" id="scroll-tri" viewBox="0 0 44 38" aria-hidden="true"><polygon class="scroll-tri-line" points="22,1.5 42.5,36.5 1.5,36.5" pathLength="1" /><rect class="scroll-tri-dot" x="20.5" y="0" width="3" height="3" /><rect class="scroll-tri-dot" x="41" y="35" width="3" height="3" /><rect class="scroll-tri-dot" x="0" y="35" width="3" height="3" /></svg>');
   }
 
@@ -304,11 +303,12 @@
   }
   // 왼쪽 글 칸: 데스크톱에서는 제목 줄 · 메타 줄을 로고 층(화면 고정)으로 옮김, 휴대폰에서는 원래 자리(사진 위아래)로
   const side = el('div', 'project-side');
+  const under = el('div', 'project-under');   // 로고 아래: 코멘트 + 정보 표 (화면 고정)
   const lab = document.querySelector('#project .project-label'), met = document.querySelector('#project .project-meta');
   function placeSide() {
     if (!hasMore || !lab || !met) return;
-    if (!mobileQ.matches) { if (!side.isConnected) brandStage.append(side); side.append(lab); if (info) side.append(info); side.append(met); }
-    else { const art = $('project'); art.prepend(lab); art.append(met); if (info) $('stage').append(info); side.remove(); }
+    if (!mobileQ.matches) { if (!side.isConnected) brandStage.append(side); side.append(lab, met); if (info) { if (!under.isConnected) brandStage.append(under); under.append(info); } }
+    else { const art = $('project'); art.prepend(lab); art.append(met); if (info) $('stage').append(info); side.remove(); under.remove(); }
   }
   placeSide();
   mobileQ.addEventListener?.('change', () => { placeSide(); fit(); });
