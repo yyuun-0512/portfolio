@@ -273,11 +273,26 @@
   // 모바일(폭 760px 이하): 축소 없이 첫 화면과 상세 이미지가 화면 폭에 맞춰 위아래로 이어짐 (css/mobile.css)
   const mobileQ = matchMedia('(max-width: 760px)');
   function fit() {
-    if (mobileQ.matches) { scale = 1; root.style.setProperty('--scale', 1); if (hasMore) more.style.height = ''; return; }
+    if (mobileQ.matches) { scale = 1; root.style.setProperty('--scale', 1); if (hasMore) { more.style.height = ''; more.style.marginTop = ''; } return; }
     scale = Math.min(root.clientWidth / 1920, innerHeight / 1080);
     root.style.setProperty('--scale', scale);
-    if (hasMore) more.style.height = Math.ceil(inner.offsetHeight * scale) + 'px';
+    if (hasMore) {
+      more.style.height = Math.ceil(inner.offsetHeight * scale) + 'px';
+      // 상세 사진이 첫 화면 사진 바로 아래(12 간격)에서 이어지게: 첫 화면 무대 위치 기준으로 끌어올림
+      const vh = $('stage').parentElement.clientHeight, stageTop = (vh - 1080 * scale) / 2;
+      more.style.marginTop = (stageTop + (24 + 660 + 12) * scale - vh) + 'px';
+    }
   }
+  // 왼쪽 글 칸: 데스크톱에서는 제목 줄 · 메타 줄을 로고 층(화면 고정)으로 옮김, 휴대폰에서는 원래 자리(사진 위아래)로
+  const side = el('div', 'project-side');
+  const lab = document.querySelector('#project .project-label'), met = document.querySelector('#project .project-meta');
+  function placeSide() {
+    if (!hasMore || !lab || !met) return;
+    if (!mobileQ.matches) { if (!side.isConnected) brandStage.append(side); side.append(lab, met); }
+    else { const art = $('project'); art.prepend(lab); art.append(met); side.remove(); }
+  }
+  placeSide();
+  mobileQ.addEventListener?.('change', () => { placeSide(); fit(); });
   fit();
   addEventListener('resize', fit);
   if (hasMore) new ResizeObserver(fit).observe(root);
@@ -328,6 +343,6 @@
   const ready = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();
   ready.then(() => {
     document.body.classList.add('is-ready');
-    requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('is-shown')));
+    requestAnimationFrame(() => requestAnimationFrame(() => { stage.classList.add('is-shown'); brandStage.classList.add('is-shown'); }));
   });
 })();
