@@ -38,6 +38,23 @@
   nextLink.querySelector('.line').textContent = `NEXT  ${next.no}`;
   nextLink.setAttribute('aria-label', `다음 프로젝트: ${next.no} ${next.title}`);
 
+  // 소개 (works-data info): 한글 소개 · 영문 소개 · 정보 표 — 데스크톱은 왼쪽 글 칸, 휴대폰은 썸네일 아래
+  const lines = (cls, arr) => { const p = el('p', cls); arr.forEach(t => { const m = el('span', 'm'); m.append(el('span', 'ln', t)); p.append(m); }); return p; };
+  let info = null;
+  if (w.info) {
+    info = el('section', 'project-info');
+    info.setAttribute('aria-label', '프로젝트 소개');
+    if (w.info.ko) info.append(lines('project-info-ko', w.info.ko));
+    if (w.info.en) info.append(lines('project-info-en', w.info.en));
+    if (w.info.rows) {
+      const dl = el('dl', 'project-info-rows');
+      w.info.rows.forEach(([k, v]) => { const r = el('div', 'project-info-row'); r.append(el('dt', '', k), el('dd', '', v)); dl.append(r); });
+      info.append(dl);
+    }
+    if (w.note) info.append(lines('project-note project-note-inline', w.note));
+    $('stage').append(info);
+  }
+
   // ── 첫 화면 아래: 이미지 묶음 + 다음 프로젝트 (Figma "PROJECT · 01 MOA 상세") ──
   const more = $('project-more'), inner = $('project-more-inner');
   if (hasMore) {
@@ -266,6 +283,8 @@
     document.body.append(layer);
     brandStage.append($('brand'));
     // 스크롤한 만큼 그려지는 왼쪽 위 삼각형 (js/scroll-tri.js)
+    // 왼쪽 코멘트: 로고 아래 고정 (works-data note) — 휴대폰에서는 소개 아래 글로
+    if (w.note) { const n = el('aside', 'project-note project-note-fixed'); n.setAttribute('aria-label', '코멘트'); n.append(el('span', 'project-note-head', 'NOTE')); w.note.forEach(t => n.append(el('span', 'nl', t))); brandStage.append(n); }
     brandStage.insertAdjacentHTML('beforeend', '<svg class="scroll-tri" id="scroll-tri" viewBox="0 0 44 38" aria-hidden="true"><polygon class="scroll-tri-line" points="22,1.5 42.5,36.5 1.5,36.5" pathLength="1" /><rect class="scroll-tri-dot" x="20.5" y="0" width="3" height="3" /><rect class="scroll-tri-dot" x="41" y="35" width="3" height="3" /><rect class="scroll-tri-dot" x="0" y="35" width="3" height="3" /></svg>');
   }
 
@@ -288,8 +307,8 @@
   const lab = document.querySelector('#project .project-label'), met = document.querySelector('#project .project-meta');
   function placeSide() {
     if (!hasMore || !lab || !met) return;
-    if (!mobileQ.matches) { if (!side.isConnected) brandStage.append(side); side.append(lab, met); }
-    else { const art = $('project'); art.prepend(lab); art.append(met); side.remove(); }
+    if (!mobileQ.matches) { if (!side.isConnected) brandStage.append(side); side.append(lab, met); if (info) side.append(info); }
+    else { const art = $('project'); art.prepend(lab); art.append(met); if (info) $('stage').append(info); side.remove(); }
   }
   placeSide();
   mobileQ.addEventListener?.('change', () => { placeSide(); fit(); });
