@@ -298,7 +298,7 @@
       more.style.height = Math.ceil(inner.offsetHeight * scale) + 'px';
       // 상세 사진이 첫 화면 사진 바로 아래(12 간격)에서 이어지게: 첫 화면 무대 위치 기준으로 끌어올림
       const vh = $('stage').parentElement.clientHeight, stageTop = (vh - 1080 * scale) / 2;
-      more.style.marginTop = (stageTop + (24 + 660 + 12) * scale - vh) + 'px';
+      more.style.marginTop = (stageTop + (24 + 535 + 12) * scale - vh) + 'px';
     }
   }
   // 왼쪽 글 칸: 데스크톱에서는 제목 줄 · 메타 줄을 로고 층(화면 고정)으로 옮김, 휴대폰에서는 원래 자리(사진 위아래)로
