@@ -106,15 +106,15 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-fx img.fx-swtext { position: absolute; display: block; }
 
 /* 썸네일 아래 정보 네 칸 (Figma 284:3842): 제목 y180 · 썸네일 236–771 · 항목 이름 y843 · 내용 y872
-   칸 시작 x970 · 1215 · 1408 · 1774 (사진 칸 기준 0 · 245 · 438 · 804) */
+   칸 시작 x970 · 1204 · 1364 · 1721 (사진 칸 기준 0 · 234 · 394 · 751) */
 .project.has-facts { top: 183.5px; }   /* 위아래 여백 183.5로 같게 (블록 713 = 제목 y183.5 ~ 내용 y896.5) */
 .project.has-facts .project-meta { display: none; }
 .project-facts { position: relative; height: 50px; margin: 72px 0 0; white-space: nowrap; }
 .project-facts .fact { position: absolute; top: 0; }
 .project-facts .fact:nth-child(1) { left: 0; }
-.project-facts .fact:nth-child(2) { left: 245px; }
-.project-facts .fact:nth-child(3) { left: 438px; }
-.project-facts .fact:nth-child(4) { left: 804px; }
+.project-facts .fact:nth-child(2) { left: 234px; }
+.project-facts .fact:nth-child(3) { left: 394px; }
+.project-facts .fact:nth-child(4) { left: 751px; }
 .project-facts dt, .project-facts dd { margin: 0; }
 .project-facts dd { margin-top: 8px; }
 .is-shown .project-facts .fact:nth-child(2) .line { transition-delay: .06s; }
