@@ -230,3 +230,12 @@
   .about .d-only { display: none; }
   .about .m-only { display: block; }
 }
+
+/* 모바일 프로젝트 소개: 썸네일 · 메타 줄 아래, 정보 표 112 | 값 · 왼쪽 고정 코멘트는 표 아래 글로 */
+@media (max-width: 760px) {
+  .project-info { margin: 48px var(--m-pad) 0; }
+  .project-info-row { grid-template-columns: 112px 1fr; }
+  .project-note-fixed { display: none; }
+  .project-note-inline { display: block; margin-top: 40px !important; color: #8a8a8a; }
+  .project-note-inline .m + .m { margin-top: 4px; }
+}
