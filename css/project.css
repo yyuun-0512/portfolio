@@ -1,9 +1,8 @@
 /* ── 프로젝트 상세 (임시) ──
    카드(377×532, x960)에서 들어오면 사진이 오른쪽으로 넓어지며(920px) 이어지는 느낌 */
 .project-page .brand { left: 24px; top: 509px; }
-/* 사진 칸: WORK 목록과 같은 x970 ~ 1896 (오른쪽 마진 24) · 폭 926 · 위 24에서 시작해 사진이 위아래로 12 간격으로 이어짐
-   제목 · 연도 · 분류 · ALL WORK · NEXT는 왼쪽 글 칸(x24, 위 297)에 고정 (js/project.js가 옮김) */
-.project { position: absolute; left: 970px; top: 24px; width: 926px; font-size: 16px; line-height: 21px; }
+/* 사진 칸: WORK 목록과 같은 x970에서 시작 ~ 1896 (오른쪽 마진 24) · 폭 926 */
+.project { position: absolute; left: 970px; top: 297px; width: 926px; font-size: 16px; line-height: 21px; }
 .project .mask { display: block; overflow: hidden; height: 21px; }
 .project .line { display: block; transform: translateY(100%); transition: transform 1s cubic-bezier(.87, 0, .13, 1); }
 .is-shown .project .line { transform: none; }
@@ -48,16 +47,16 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-more[hidden] { display: none; }
 .project-more-inner {
   position: absolute; left: 50%; top: 0; width: 1920px;
-  padding: 0 0 200px 970px;                       /* 첫 화면 사진 바로 아래(12)부터 이어짐 · js가 위치 맞춤 */
+  padding: 120px 0 200px 970px;                       /* 첫 화면 아래 120 · 본문 x970 (WORK 목록과 같은 줄) */
   transform: translateX(-50%) scale(var(--scale)); transform-origin: 50% 0;
   font-size: 16px; line-height: 21px; font-weight: 400;
 }
-.project-content { display: flex; flex-direction: column; gap: 12px; width: 926px; }   /* 묶음 사이 160 */
-.project-group { display: flex; flex-direction: column; gap: 12px; }                     /* 묶음 안 40 */
+.project-content { display: flex; flex-direction: column; gap: 160px; width: 926px; }   /* 묶음 사이 160 */
+.project-group { display: flex; flex-direction: column; gap: 40px; }                     /* 묶음 안 40 */
 .project-shot { display: block; width: 926px; height: auto; aspect-ratio: var(--ar, 920 / 532); object-fit: cover; background: #d9d9d9; }   /* 원본 920 기준 비율 그대로 크게 */
 
 /* 다음 프로젝트: 라벨 · 카드 377×532 · 메타 줄 */
-.project-upnext { gap: 0; margin-top: 148px; }
+.project-upnext { gap: 0; }
 .project-card { display: block; width: 377px; height: 532px; overflow: hidden; background: #d9d9d9; }
 .project-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.87, 0, .13, 1); }
 .project-card:hover img { transform: scale(1.04); }
@@ -106,51 +105,15 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-fx .fx-swatch > i { position: absolute; left: 0; width: 100%; display: block; }
 .project-fx img.fx-swtext { position: absolute; display: block; }
 
-/* 왼쪽 글 칸 (데스크톱): 사진 칸 바로 왼쪽 x530–930 (사진과 40 간격) · 번호 · 제목 / 메타 줄 / 소개 / 정보 표 — 화면에 고정 */
-.project-side { position: absolute; left: 530px; top: 104px; width: 400px; font-size: 16px; line-height: 21px; pointer-events: auto; }
-.project-side .mask { display: block; overflow: hidden; height: 21px; }
-.project-side .line { display: block; transform: translateY(100%); transition: transform 1s cubic-bezier(.87, 0, .13, 1); }
-.is-shown .project-side .line { transform: none; }
-.project-side .project-meta { margin-top: 0; }
-.brand-stage.is-leaving .project-side { opacity: 0; transition: opacity .45s var(--fade-out); }
-
-/* 소개 (works-data info) · 글자 18 / 15 */
-.project-info { margin-top: 48px; font-size: 15px; line-height: 19.5px; }
+/* 코멘트 + 정보 표 (선 없음): 데스크톱은 로고(509) 아래 x24에 고정 */
+.project-info { position: absolute; left: 24px; top: 640px; width: 420px; font-size: 15px; line-height: 19.5px; pointer-events: auto;
+  opacity: 0; transition: opacity .9s ease .35s; }
+.is-shown .project-info, .is-shown > .project-info { opacity: 1; }
+.brand-stage.is-shown .project-info { opacity: 1; }
 .project-info p, .project-info dl, .project-info dd { margin: 0; padding: 0; font: inherit; }
 .project-info .m, .project-info .ln { display: block; }
-.project-info-ko { font-size: 18px !important; line-height: 23.4px !important; }
-.project-info-ko .m + .m { margin-top: 6px; }
-.project-info-en { margin-top: 24px !important; color: #8a8a8a; letter-spacing: .01em; }
-.project-info-en .m + .m { margin-top: 4px; }
-.project-info-rows { margin-top: 64px !important; }
-.project-info-row { display: grid; grid-template-columns: 120px 1fr; padding: 10px 0 12px; border-top: 1px solid currentColor; white-space: nowrap; }
-.project-info-row:last-child { border-bottom: 1px solid currentColor; }
+.project-note { margin-bottom: 40px !important; color: #8a8a8a; }
+.project-note .m + .m { margin-top: 4px; }
+.project-info-row { display: grid; grid-template-columns: 120px 1fr; padding: 3px 0; white-space: nowrap; }
 .project-info-row dt { color: #8a8a8a; }
-.project-note-inline { display: none; }
-.project-info { opacity: 0; transform: translateY(10px); transition: opacity .9s ease .35s, transform 1.1s var(--ease-out) .35s; }
-.is-shown .project-info { opacity: 1; transform: none; }
-
-/* 왼쪽 코멘트: 로고(509) 아래, 화면에 고정 */
-.project-note-fixed { position: absolute; left: 24px; top: 640px; width: 260px; font-size: 15px; line-height: 19.5px; color: #8a8a8a; pointer-events: none;
-  opacity: 0; transition: opacity .8s ease .5s; }
-.project-note-fixed > span { display: block; }
-.project-note-head { margin-bottom: 10px; color: #111; font-weight: 500; letter-spacing: .04em; }
-.is-shown .project-note-fixed { opacity: 1; }
-.brand-stage.is-leaving .project-note-fixed { opacity: 0; transition: opacity .45s var(--fade-out); }
-
-/* 단순하게: 왼쪽 칸 = 번호 · 제목 → 소개 → 정보 표 → ALL WORK · NEXT (연도 · 분류는 정보 표에 있으므로 숨김) */
-.project-side .project-label { height: 21px; }
-.project-side .project-info { margin-top: 40px; }
-.project-side .project-meta { margin-top: 32px; }
-.project-side .project-meta .no, .project-side .project-meta .title { display: none; }
-.project-side .project-back { right: auto; left: 0; }
-.project-side .project-next { right: auto; left: 120px; }
-
-/* 로고 아래 (데스크톱): 코멘트 → 정보 표 (선 없이) — 화면 고정 */
-.project-side .project-meta { margin-top: 24px; }
-.project-under { position: absolute; left: 24px; top: 640px; width: 420px; pointer-events: auto; }
-.project-under .project-info { margin-top: 0; display: flex; flex-direction: column; }
-.project-under .project-note-inline { display: block; order: -1; margin-bottom: 40px; color: #8a8a8a; }
-.project-under .project-note-inline .m + .m { margin-top: 4px; }
-.project-under .project-info-rows { margin-top: 0 !important; }
-.project-info-row, .project-info-row:last-child { border: 0 !important; padding: 3px 0; }
+.stage.is-leaving .project-info, .brand-stage.is-leaving .project-info { opacity: 0; transition: opacity .45s var(--fade-out); }
