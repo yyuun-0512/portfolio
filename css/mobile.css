@@ -233,9 +233,8 @@
 
 /* 모바일 프로젝트 소개: 소제목은 위 한 줄, 정보 표는 112 | 값 · 왼쪽 고정 코멘트는 소개 아래 글로 */
 @media (max-width: 760px) {
-  .project-info { width: auto; }
-  .project-info-lead { grid-template-columns: 1fr; row-gap: 16px; }
-  .project-info-rows { margin-top: 48px !important; }
+  .project-info { position: relative; left: auto; top: auto; width: auto; margin: 56px var(--m-pad) 0; }
+  .project-info-head { margin-bottom: 16px !important; }
   .project-info-row { grid-template-columns: 112px 1fr; }
   .project-note-fixed { display: none; }
   .project-note-inline { display: block; margin-top: 40px !important; color: #8a8a8a; }
