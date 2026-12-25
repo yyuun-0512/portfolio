@@ -307,7 +307,7 @@
   const lab = document.querySelector('#project .project-label'), met = document.querySelector('#project .project-meta');
   function placeSide() {
     if (!hasMore || !lab || !met) return;
-    if (!mobileQ.matches) { if (!side.isConnected) brandStage.append(side); side.append(lab, met); if (info) side.append(info); }
+    if (!mobileQ.matches) { if (!side.isConnected) brandStage.append(side); side.append(lab); if (info) side.append(info); side.append(met); }
     else { const art = $('project'); art.prepend(lab); art.append(met); if (info) $('stage').append(info); side.remove(); }
   }
   placeSide();
