@@ -103,29 +103,3 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-fx .fx-swatch { position: absolute; overflow: hidden; }   /* 컬러 칩 모션 (works-data swatch) */
 .project-fx .fx-swatch > i { position: absolute; left: 0; width: 100%; display: block; }
 .project-fx img.fx-swtext { position: absolute; display: block; }
-
-/* ── 소개 (works-data info): 첫 화면 왼쪽 빈 곳 x480–880, 위는 프로젝트 제목(297)과 같은 높이 · 글자 18 / 15 ── */
-.project-info { position: absolute; left: 480px; top: 297px; width: 400px; font-size: 15px; line-height: 19.5px; }
-.project-info p, .project-info h2, .project-info dl, .project-info dd { margin: 0; padding: 0; font: inherit; }
-.project-info .m, .project-info .ln { display: block; }
-.project-info-head { margin-bottom: 35px !important; font-weight: 500 !important; letter-spacing: .04em; }
-.project-info-ko { font-size: 18px !important; line-height: 23.4px !important; }
-.project-info-ko .m + .m { margin-top: 6px; }
-.project-info-en { margin-top: 24px !important; color: #8a8a8a; letter-spacing: .01em; }
-.project-info-en .m + .m { margin-top: 4px; }
-.project-info-rows { margin-top: 48px !important; }
-.project-info-row { display: grid; grid-template-columns: 120px 1fr; padding: 10px 0 12px; border-top: 1px solid currentColor; white-space: nowrap; }
-.project-info-row:last-child { border-bottom: 1px solid currentColor; }
-.project-info-row dt { color: #8a8a8a; }
-.project-note-inline { display: none; }
-.project-info { opacity: 0; transform: translateY(12px); transition: opacity .9s ease .35s, transform 1.1s var(--ease-out) .35s; }
-.is-shown .project-info { opacity: 1; transform: none; }
-.stage.is-leaving .project-info { opacity: 0; transition: opacity .45s var(--fade-out); }
-
-/* 왼쪽 코멘트: 로고(509) 아래, 화면에 고정 */
-.project-note-fixed { position: absolute; left: 40px; top: 700px; width: 400px; font-size: 15px; line-height: 19.5px; color: #111; pointer-events: none; }
-.project-note-fixed > span { display: block; }
-.project-note-head { margin-bottom: 12px; font-weight: 500; letter-spacing: .04em; }
-.project-note-fixed { opacity: 0; transform: translateY(8px); transition: opacity .8s ease .5s, transform 1s var(--ease-out) .5s; }
-.is-ready .project-note-fixed { opacity: 1; transform: none; }
-.brand-stage.is-leaving .project-note-fixed { opacity: 0; transition: opacity .45s var(--fade-out); }
