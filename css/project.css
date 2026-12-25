@@ -47,7 +47,7 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-more[hidden] { display: none; }
 .project-more-inner {
   position: absolute; left: 50%; top: 0; width: 1920px;
-  padding: 120px 0 200px 970px;                       /* 첫 화면 아래 120 · 본문 x970 (WORK 목록과 같은 줄) */
+  padding: 0 0 200px 970px;                           /* 첫 화면 끝에서 바로 시작 · 본문 x970 (WORK 목록과 같은 줄) */
   transform: translateX(-50%) scale(var(--scale)); transform-origin: 50% 0;
   font-size: 16px; line-height: 21px; font-weight: 400;
 }
