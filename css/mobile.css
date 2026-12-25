@@ -151,7 +151,7 @@
   /* 맨 아래: 다음 프로젝트 줄이 화면 바닥 가까이에서 끝나게 (아래 빈 흰 공간 없이) */
   .project-more-inner { padding-bottom: 28px; }
   .project-content { gap: 64px; }
-  .project-upnext { padding-top: 24px; border-top: 1px solid currentColor; }
+  .project-upnext { margin-top: 0; padding-top: 24px; border-top: 1px solid currentColor; }
   .project-upnext .project-label .title { top: 24px; }
   /* 연락처: 줄과 © 2026 사이 간격, © 2026 줄은 화면 맨 아래 */
   .contact-list { margin-bottom: 64px; }
