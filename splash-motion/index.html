@@ -1,0 +1,74 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>emora — splash motion</title>
+<style>html,body{margin:0;height:100%;background:#e3faf7}body{display:flex;align-items:center;justify-content:center}canvas{max-width:100vw;max-height:100vh;width:auto;height:auto;display:block}#ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:14px sans-serif;color:#5aa}</style></head>
+<body><div id="ld">불러오는 중…</div><canvas id="c"></canvas>
+<script src="flow.js"></script><script>
+const load = s => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = s; });
+
+(async () => {
+  const qs = new URLSearchParams(location.search), SC = +(qs.get('s') || 2), REC = qs.has('rec');
+  const mock0 = await load('mock.png'), mock = new OffscreenCanvas(mock0.width * SC, mock0.height * SC); { const x = mock.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(mock0, 0, 0, mock.width, mock.height); } const FL = await buildFlow(); window.__total = FL.TOTAL; window.__info = FL.info;
+  const MW = mock.width, MH = mock.height, W = MW - (MW % 2), H = MH - (MH % 2);
+  /* 1) 목업에서 흰 화면 영역 찾기 (가운데에서 flood fill) */
+  const ac = new OffscreenCanvas(MW, MH), ax = ac.getContext('2d'); ax.drawImage(mock, 0, 0);
+  const px = ax.getImageData(0, 0, MW, MH).data;
+  const lum = i => Math.min(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]);
+  const inR = new Uint8Array(MW * MH), st = [Math.round(MH * .47) * MW + Math.round(MW * .49)];
+  while (st.length) { const p = st.pop(); if (inR[p] || lum(p) < 235) continue; inR[p] = 1; const x = p % MW; if (x > 0) st.push(p - 1); if (x < MW - 1) st.push(p + 1); if (p >= MW) st.push(p - MW); if (p < MW * (MH - 1)) st.push(p + MW); }
+  let y0 = MH, y1 = 0, x0 = MW, x1 = 0; for (let p = 0; p < inR.length; p++) if (inR[p]) { const x = p % MW, y = (p / MW) | 0; y0 = Math.min(y0, y); y1 = Math.max(y1, y); x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
+  /* 가장자리 직선 맞추기 (모서리 둥근 부분 제외) */
+  const fit = pts => { let n = pts.length, sx = 0, sy = 0, sxx = 0, sxy = 0; pts.forEach(([a, b]) => { sx += a; sy += b; sxx += a * a; sxy += a * b; }); const m = (n * sxy - sx * sy) / (n * sxx - sx * sx); return [m, (sy - m * sx) / n]; };
+  const L = [], R = [], T = [], B = [];
+  const hy = y1 - y0, wx = x1 - x0;
+  for (let y = Math.round(y0 + hy * .15); y < y0 + hy * .85; y++) { let a = -1, b = -1; for (let x = 0; x < MW; x++) if (inR[y * MW + x]) { if (a < 0) a = x; b = x; } if (a >= 0) { L.push([y, a - .5]); R.push([y, b + .5]); } }
+  for (let x = Math.round(x0 + wx * .25); x < x0 + wx * .75; x++) { let a = -1, b = -1; for (let y = 0; y < MH; y++) if (inR[y * MW + x]) { if (a < 0) a = y; b = y; } if (a >= 0) { T.push([x, a - .5]); B.push([x, b + .5]); } }
+  const [lm, lc] = fit(L), [rm, rc] = fit(R), [tm, tc] = fit(T), [bm, bc] = fit(B);   // x = m*y + c (L,R) ; y = m*x + c (T,B)
+  const X = (vm, vc, hm, hc) => { const y = (hm * vc + hc) / (1 - hm * vm); return [vm * y + vc, y]; };
+  /* 위쪽 가장자리는 다이내믹 아일랜드 때문에 끊기지 않게 양 끝 구간만 사용했으니 그대로, 화면 모서리 4개 */
+  const Q = [X(lm, lc, tm, tc), X(rm, rc, tm, tc), X(rm, rc, bm, bc), X(lm, lc, bm, bc)];
+  /* 2) 마스크: 화면 영역(1px 확장) 안에서는 밝기 = 화면 비율 */
+  const mk = new Uint8ClampedArray(MW * MH * 4);
+  for (let p = 0; p < inR.length; p++) { let near = inR[p]; if (!near) { const x = p % MW; for (let d = 1; d <= SC && !near; d++) near = (x >= d && inR[p - d]) || (x < MW - d && inR[p + d]) || (p >= MW * d && inR[p - MW * d]) || (p < MW * (MH - d) && inR[p + MW * d]); }
+    mk[p * 4 + 3] = 255; mk[p * 4] = near ? (inR[p] ? 255 : Math.max(0, Math.min(255, (lum(p) - 20) * 255 / 235))) : 0; }
+  window.__quad = { Q, box: [x0, y0, x1, y1], screenArea: inR.reduce((a, b) => a + b, 0) };
+
+  /* 3) 호모그래피: 화면 UV(0..1) → 목업 픽셀; 셰이더에서는 역변환 사용 */
+  const homog = (src, dst) => { const A = [], b = []; for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = dst[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); }
+    for (let i = 0; i < 8; i++) { let mx = i; for (let r = i + 1; r < 8; r++) if (Math.abs(A[r][i]) > Math.abs(A[mx][i])) mx = r; [A[i], A[mx]] = [A[mx], A[i]]; [b[i], b[mx]] = [b[mx], b[i]];
+      for (let r = 0; r < 8; r++) if (r !== i) { const f = A[r][i] / A[i][i]; for (let c = i; c < 8; c++) A[r][c] -= f * A[i][c]; b[r] -= f * b[i]; } }
+    const h = b.map((v, i) => v / A[i][i]); return [h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], 1]; };
+  const Hinv = homog(Q, [[0, 0], [1, 0], [1, 1], [0, 1]]);   // 목업 픽셀 → UV
+
+  /* 4) WebGL */
+  const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+  const gl = cv.getContext('webgl', { preserveDrawingBuffer: true, premultipliedAlpha: false });
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 q;void main(){q=(p*.5+.5);gl_Position=vec4(p,0,1);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 q;uniform sampler2D M,K,S;uniform mat3 Hi;uniform vec2 R;
+    void main(){vec2 px=vec2(q.x,1.-q.y)*R;vec2 t=px/R;vec4 m=texture2D(M,t);float a=texture2D(K,t).r;
+      vec3 h=Hi*vec3(px,1.);vec2 uv=h.xy/h.z;vec3 s=texture2D(S,clamp(uv,0.,1.)).rgb;
+      if(uv.x<-.002||uv.x>1.002||uv.y<-.002||uv.y>1.002)a=0.;vec3 c=m.rgb+(s-vec3(1.))*a; gl_FragColor=vec4(c,1.);}`));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+  const tex = (unit, src, w, h) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (w) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, src); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); return t; };
+  const mockC = new OffscreenCanvas(W, H); mockC.getContext('2d').drawImage(mock, 0, 0);
+  tex(0, mockC);
+  const kc = new Uint8Array(W * H * 4); for (let y = 0; y < H; y++) kc.set(mk.subarray(y * MW * 4, y * MW * 4 + W * 4), y * W * 4); tex(1, kc, W, H);
+  const SW = 804, SH = 1748, sc = new OffscreenCanvas(SW, SH), sx = sc.getContext('2d');
+  const sTex = tex(2, sc);
+  gl.uniform1i(gl.getUniformLocation(pr, 'M'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'K'), 1); gl.uniform1i(gl.getUniformLocation(pr, 'S'), 2);
+  gl.uniformMatrix3fv(gl.getUniformLocation(pr, 'Hi'), false, new Float32Array([Hinv[0], Hinv[3], Hinv[6], Hinv[1], Hinv[4], Hinv[7], Hinv[2], Hinv[5], Hinv[8]]));
+  gl.uniform2f(gl.getUniformLocation(pr, 'R'), W, H);
+
+  const paint = ms => FL.paint(ms, sx);  const cl = v => Math.max(0, Math.min(1, v));
+  window.__frame = ms => { paint(ms); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, sTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sc); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.finish(); };
+  window.__size = [W, H];
+  __frame(3000);
+  document.title = 'ready'; document.getElementById('ld').remove();
+  if (!REC) { const t0 = performance.now(); const loop = () => { __frame((performance.now() - t0) % window.__total); requestAnimationFrame(loop); }; loop(); }
+})().catch(e => { document.title = 'err ' + e; window.__err = String(e && e.stack || e); });
+</script></body></html>
