@@ -225,8 +225,8 @@
   .about-hist-group, .about-step { grid-template-columns: 1fr; row-gap: 10px; }
   .about-rows .about-row:not(.contact-row) { grid-template-columns: 1fr; row-gap: 4px; }
   .about-row:not(.contact-row) dt { margin-bottom: 6px; }
-  .about-hist-list li { grid-template-columns: 112px 1fr; }
-  /* 휴대폰 폭(350)에 가장 긴 글줄(408)이 들어오도록 페이지 전체를 같은 비율로 줄임
-     → 라벨 · 이름 16 : 본문 14 비율은 그대로, 실제 크기는 약 13.7 : 12 */
-  .about-board > .about-sec, .about-board > .about-foot { zoom: .857; }
+  .about-hist-list li { grid-template-columns: 88px 1fr; }
+  /* 휴대폰도 데스크톱과 같은 18 / 15 — 작업 방식 글은 휴대폰용 줄바꿈 문단으로 바꿔 화면 폭 안에 */
+  .about .d-only { display: none; }
+  .about .m-only { display: block; }
 }
