@@ -12,11 +12,6 @@ const TRACING = 'assets/work/tracing/';   // Figma "VERSO — Flower Carrier Die
 window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
     cover: MOA + 'cover.jpg',
-    // ↓ 임시 예시 (레이아웃 확인용) — 실제 내용으로 바꿔 주세요. 한 줄 = 화면의 한 줄
-    info: {
-      rows: [['Terms', 'MAR–JUN, 2026'], ['Type', 'UX/UI Service'], ['Tools', 'Figma, After Effects'], ['Format', 'Team Project (3)'], ['Contribution', 'UX Research, UI Design, App Icon']]
-    },
-    note: ['혼자서는 쉽게 멈추는 저축을', '누군가와 함께라면 이어 갈 수 있을까', '하는 질문에서 시작했습니다.'],
     detail: [
       [[MOA + 'm1.jpg', '데스크 리서치 — 2030 세대의 저축 경험 변화'], [MOA + 'm2.jpg', 'MOA 앱 아이콘'], [MOA + 'm3.jpg', 'MOA 로고와 컬러 시스템', 0, { draw: true }]],
       [[MOA + 'm4.jpg', '마음에 드는 적금은 스크랩'], [MOA + 'm5.jpg', '응원금을 통한 관계 기반 동기 부여'], [MOA + 'm6.jpg', '소셜 랭킹 · 소셜 적금 화면'], [MOA + 'm7.jpg', 'MOA 앱 화면 목업']]
@@ -41,6 +36,8 @@ window.WORKS = [
     ] },
   { no: '03', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA',
     cover: EMORA + 'cover.jpg',
+    // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE)
+    facts: [['TERMS', 'MAR–JUN, 2026'], ['TYPE', 'UI/UX'], ['TOOLS', 'Figma, After Effects, Midjourney'], ['ROLE', 'UI, Icon Design']],
     detail: [
       [[EMORA + 'e2.jpg', 'Overview — 복잡한 마음을 알아차리고, 감정과 행동 사이에 틈을 만듭니다'],
         [EMORA + 'e3.jpg', 'Background — 여러 감정이 함께하는 우리의 일상'],
