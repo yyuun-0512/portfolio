@@ -12,13 +12,6 @@ const TRACING = 'assets/work/tracing/';   // Figma "VERSO — Flower Carrier Die
 window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
     cover: MOA + 'cover.jpg',
-    // ↓ 임시 내용 (레이아웃 확인용) — 실제 내용으로 바꿔 주세요. 한 줄 = 화면의 한 줄
-    info: {
-      ko: ['MOA는 혼자 하던 적금을', '함께하는 경험으로 바꾸는', '소셜형 적금 서비스입니다.', '친구의 응원과 랭킹으로', '저축을 꾸준히 이어 가도록 돕습니다.'],
-      en: ['MOA turns solo saving into a shared', 'experience. With cheers and rankings', 'from friends, it helps you keep saving.'],
-      rows: [['Terms', 'MAR–JUN, 2026'], ['Type', 'UX/UI Service'], ['Tools', 'Figma, After Effects'], ['Format', 'Team Project (3)'], ['Contribution', 'UX Research, UI Design, App Icon']]
-    },
-    note: ['혼자서는 쉽게 멈추는 저축을', '누군가와 함께라면 이어 갈 수 있을까', '하는 질문에서 시작했습니다.'],
     detail: [
       [[MOA + 'm1.jpg', '데스크 리서치 — 2030 세대의 저축 경험 변화'], [MOA + 'm2.jpg', 'MOA 앱 아이콘'], [MOA + 'm3.jpg', 'MOA 로고와 컬러 시스템', 0, { draw: true }]],
       [[MOA + 'm4.jpg', '마음에 드는 적금은 스크랩'], [MOA + 'm5.jpg', '응원금을 통한 관계 기반 동기 부여'], [MOA + 'm6.jpg', '소셜 랭킹 · 소셜 적금 화면'], [MOA + 'm7.jpg', 'MOA 앱 화면 목업']]
