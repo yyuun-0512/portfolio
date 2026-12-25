@@ -10,7 +10,7 @@
 
 /* 로고: WORK1·LIST·ALL = x40 · WORK2 = x195 (안쪽으로 155px) */
 .work-page .brand {
-  left: 40px;
+  left: 24px;
   top: 509px;
   transition: transform var(--move) var(--gather);
 }
