@@ -37,9 +37,10 @@ window.WORKS = [
   { no: '03', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA',
     cover: EMORA + 'cover.jpg',
     // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE)
-    facts: [['TERMS', 'MAR–JUN, 2026'], ['TYPE', 'UI/UX'], ['TOOLS', 'Figma, After Effects, Midjourney'], ['ROLE', 'UI, Icon Design']],
+    facts: [['TERMS', 'JUN–NOV, 2026'], ['TYPE', 'UI/UX'], ['TOOLS', 'Figma, Claude, Midjourney'], ['ROLE', 'Planning, UI/UX Design']],
     detail: [
-      [[EMORA + 'e2.jpg', 'Overview — 복잡한 마음을 알아차리고, 감정과 행동 사이에 틈을 만듭니다'],
+      [[EMORA + 'e1.jpg', '복잡한 마음을 알아차리고, 감정과 행동 사이에 틈을 만듭니다 — emora 소개'],
+        [EMORA + 'e2.jpg', 'Overview — 복잡한 마음을 알아차리고, 감정과 행동 사이에 틈을 만듭니다'],
         [EMORA + 'e3.jpg', 'Background — 여러 감정이 함께하는 우리의 일상'],
         [EMORA + 'e4.jpg', '감정에 머무르지 않고 충동 행동으로 이어지는 순간'],
         [EMORA + 'e5.jpg', 'Persona — 윤서아'],
