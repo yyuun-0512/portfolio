@@ -96,16 +96,16 @@
     cam.setAttribute('transform', `translate(${W / 2} ${H / 2}) scale(${z.toFixed(4)}) translate(${(-fx).toFixed(3)} ${(-cy).toFixed(3)})`);
     gLines.setAttribute('stroke-width', (1 / z).toFixed(4));
     gOut.setAttribute('stroke-width', (1.4 / z).toFixed(4));
-    gPts.setAttribute('stroke-width', (1 / z).toFixed(4));
+    gPts.setAttribute('stroke-width', (.8 / z).toFixed(4));
     gHnd.setAttribute('stroke-width', (.8 / z).toFixed(4));
   };
   const drawPts = () => {
-    const s = 8 / curZ;
+    const s = 5 / curZ;
     rects.forEach(o => { const q = Math.max(0, s * o.k); o.r.setAttribute('x', (o.x - q / 2).toFixed(3)); o.r.setAttribute('y', (o.y - q / 2).toFixed(3)); o.r.setAttribute('width', q.toFixed(3)); o.r.setAttribute('height', q.toFixed(3)); });
     hnds.forEach(h => {
       const p = Math.max(0, h.k), ex = h.ax + (h.cx - h.ax) * p, ey = h.ay + (h.cy - h.ay) * p;
       h.l.setAttribute('x1', h.ax); h.l.setAttribute('y1', h.ay); h.l.setAttribute('x2', ex.toFixed(3)); h.l.setAttribute('y2', ey.toFixed(3));
-      h.c.setAttribute('cx', ex.toFixed(3)); h.c.setAttribute('cy', ey.toFixed(3)); h.c.setAttribute('r', (3 / curZ * Math.min(1, p)).toFixed(3));
+      h.c.setAttribute('cx', ex.toFixed(3)); h.c.setAttribute('cy', ey.toFixed(3)); h.c.setAttribute('r', (2 / curZ * Math.min(1, p)).toFixed(3));
       h.l.setAttribute('opacity', Math.min(1, p * 2).toFixed(3));
     });
   };
