@@ -231,7 +231,7 @@
         }
         img.classList.add('project-shot');
         img.width = 920; img.height = h || 532;
-        if (h) img.style.setProperty("--ar", `920 / ${h}`);   // 폭에 맞춰 같은 비율로 (데스크톱 1160 · 모바일 화면 폭)
+        if (h) img.style.setProperty("--ar", `920 / ${h}`);   // 폭에 맞춰 같은 비율로 (데스크톱 926 · 모바일 화면 폭)
         g.append(img);
       });
       content.append(g);
