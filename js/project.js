@@ -38,18 +38,18 @@
   nextLink.querySelector('.line').textContent = `NEXT  ${next.no}`;
   nextLink.setAttribute('aria-label', `다음 프로젝트: ${next.no} ${next.title}`);
 
-  // 코멘트 + 정보 표 (works-data note · info.rows) — 데스크톱은 로고 아래 고정, 휴대폰은 썸네일 아래
-  const lines = (cls, arr) => { const p = el('p', cls); arr.forEach(t => { const m = el('span', 'm'); m.append(el('span', 'ln', t)); p.append(m); }); return p; };
-  let info = null;
-  if (w.note || w.info?.rows) {
-    info = el('section', 'project-info');
-    info.setAttribute('aria-label', '프로젝트 정보');
-    if (w.note) info.append(lines('project-note', w.note));
-    if (w.info?.rows) {
-      const dl = el('dl', 'project-info-rows');
-      w.info.rows.forEach(([k, v]) => { const r = el('div', 'project-info-row'); r.append(el('dt', '', k), el('dd', '', v)); dl.append(r); });
-      info.append(dl);
-    }
+  // 썸네일 아래 정보: TERMS · TYPE · TOOLS · ROLE 네 칸 (works-data facts). 있으면 아래 연도 · 분류 줄 대신 보임
+  if (w.facts) {
+    const dl = el('dl', 'project-facts');
+    dl.setAttribute('aria-label', '프로젝트 정보');
+    w.facts.forEach(([k, v]) => {
+      const c = el('div', 'fact');
+      const dt = el('dt', 'mask'); dt.append(el('span', 'line', k));
+      const dd = el('dd', 'mask'); dd.append(el('span', 'line', v));
+      c.append(dt, dd); dl.append(c);
+    });
+    $('project').querySelector('.project-visual').after(dl);
+    $('project').classList.add('has-facts');
   }
 
   // ── 첫 화면 아래: 이미지 묶음 + 다음 프로젝트 (Figma "PROJECT · 01 MOA 상세") ──
@@ -292,12 +292,6 @@
     root.style.setProperty('--scale', scale);
     if (hasMore) more.style.height = Math.ceil(inner.offsetHeight * scale) + 'px';
   }
-  function placeInfo() {
-    if (!info) return;
-    if (!mobileQ.matches && hasMore) brandStage.append(info); else $('stage').append(info);
-  }
-  placeInfo();
-  mobileQ.addEventListener?.('change', placeInfo);
   fit();
   addEventListener('resize', fit);
   if (hasMore) new ResizeObserver(fit).observe(root);
