@@ -239,3 +239,8 @@
   .project-note-inline { display: block; margin-top: 40px !important; color: #8a8a8a; }
   .project-note-inline .m + .m { margin-top: 4px; }
 }
+@media (max-width: 760px) {
+  /* 휴대폰도 데스크톱처럼 코멘트 → 정보 표 순서 */
+  .project-info { display: flex; flex-direction: column; }
+  .project-note-inline { order: -1; margin: 0 0 32px !important; }
+}
