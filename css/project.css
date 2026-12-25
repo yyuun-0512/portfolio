@@ -107,7 +107,7 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 
 /* 썸네일 아래 정보 네 칸 (Figma 284:3842): 제목 y180 · 썸네일 236–771 · 항목 이름 y843 · 내용 y872
    칸 시작 x970 · 1215 · 1408 · 1774 (사진 칸 기준 0 · 245 · 438 · 804) */
-.project.has-facts { top: 180px; }
+.project.has-facts { top: 183.5px; }   /* 위아래 여백 183.5로 같게 (블록 713 = 제목 y183.5 ~ 내용 y896.5) */
 .project.has-facts .project-meta { display: none; }
 .project-facts { position: relative; height: 50px; margin: 72px 0 0; white-space: nowrap; }
 .project-facts .fact { position: absolute; top: 0; }
