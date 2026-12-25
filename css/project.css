@@ -105,17 +105,18 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-fx .fx-swatch > i { position: absolute; left: 0; width: 100%; display: block; }
 .project-fx img.fx-swtext { position: absolute; display: block; }
 
-/* 코멘트 + 정보 표 (선 없음): 데스크톱은 로고(509) 아래 x24에 고정 */
-.project-info { position: absolute; left: 24px; top: 640px; width: 420px; font-size: 15px; line-height: 19.5px; pointer-events: auto;
-  opacity: 0; transition: opacity .9s ease .35s; }
-.is-shown .project-info, .is-shown > .project-info { opacity: 1; }
-.brand-stage.is-shown .project-info { opacity: 1; }
-.project-info p, .project-info dl, .project-info dd { margin: 0; padding: 0; font: inherit; }
-.project-info .m, .project-info .ln { display: block; }
-.project-note { margin-bottom: 40px !important; color: #8a8a8a; }
-.project-note .m + .m { margin-top: 4px; }
-.project-info-row { display: grid; grid-template-columns: 120px 1fr; padding: 3px 0; white-space: nowrap; }
-.project-info-row dt { color: #8a8a8a; }
-.stage.is-leaving .project-info, .brand-stage.is-leaving .project-info { opacity: 0; transition: opacity .45s var(--fade-out); }
-/* 왼쪽 아래 코멘트 + 정보 표: 마지막 줄을 오른쪽 메타 줄(2026 · UI/UX … NEXT, y901–922)과 같은 높이에 맞춤 */
-.project-info { top: auto; bottom: 153px; }
+/* 썸네일 아래 정보 네 칸 (Figma 284:3842): 제목 y180 · 썸네일 236–771 · 항목 이름 y843 · 내용 y872
+   칸 시작 x970 · 1215 · 1408 · 1774 (사진 칸 기준 0 · 245 · 438 · 804) */
+.project.has-facts { top: 180px; }
+.project.has-facts .project-meta { display: none; }
+.project-facts { position: relative; height: 50px; margin: 72px 0 0; white-space: nowrap; }
+.project-facts .fact { position: absolute; top: 0; }
+.project-facts .fact:nth-child(1) { left: 0; }
+.project-facts .fact:nth-child(2) { left: 245px; }
+.project-facts .fact:nth-child(3) { left: 438px; }
+.project-facts .fact:nth-child(4) { left: 804px; }
+.project-facts dt, .project-facts dd { margin: 0; }
+.project-facts dd { margin-top: 8px; }
+.is-shown .project-facts .fact:nth-child(2) .line { transition-delay: .06s; }
+.is-shown .project-facts .fact:nth-child(3) .line { transition-delay: .12s; }
+.is-shown .project-facts .fact:nth-child(4) .line { transition-delay: .18s; }
