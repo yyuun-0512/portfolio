@@ -38,32 +38,33 @@
   nextLink.querySelector('.line').textContent = `NEXT  ${next.no}`;
   nextLink.setAttribute('aria-label', `다음 프로젝트: ${next.no} ${next.title}`);
 
+  // 소개: 한글 소개 · 영문 소개 · 정보 표 (works-data의 info) — 데스크톱은 첫 화면 왼쪽 빈 곳(x480), 휴대폰은 썸네일 아래
+  const lines = (cls, arr) => { const p = el('p', cls); arr.forEach(t => { const m = el('span', 'm'); m.append(el('span', 'ln', t)); p.append(m); }); return p; };
+  if (w.info) {
+    const box = el('section', 'project-info');
+    box.setAttribute('aria-label', '프로젝트 소개');
+    const lead = el('div', 'project-info-lead');
+    lead.append(el('h2', 'project-info-head', 'OVERVIEW'));
+    const txt = el('div', 'project-info-text');
+    if (w.info.ko) txt.append(lines('project-info-ko', w.info.ko));
+    if (w.info.en) txt.append(lines('project-info-en', w.info.en));
+    lead.append(txt);
+    box.append(lead);
+    if (w.info.rows) {
+      const dl = el('dl', 'project-info-rows');
+      w.info.rows.forEach(([k, v]) => { const r = el('div', 'project-info-row'); r.append(el('dt', '', k), el('dd', '', v)); dl.append(r); });
+      box.append(dl);
+    }
+    if (w.note) box.append(lines('project-note project-note-inline', w.note));
+    $('stage').append(box);
+  }
+
   // ── 첫 화면 아래: 이미지 묶음 + 다음 프로젝트 (Figma "PROJECT · 01 MOA 상세") ──
   const more = $('project-more'), inner = $('project-more-inner');
   if (hasMore) {
     document.body.classList.add('has-more');
     more.hidden = false;
     const content = $('project-content');
-    // 썸네일 아래 소개: 한글 소개 · 영문 소개 · 정보 표 (works-data의 info) — ABOUT과 같은 칸(200 | 나머지)
-    const lines = (cls, arr) => { const p = el('p', cls); arr.forEach(t => { const m = el('span', 'm'); m.append(el('span', 'ln', t)); p.append(m); }); return p; };
-    if (w.info) {
-      const box = el('section', 'project-info');
-      box.setAttribute('aria-label', '프로젝트 소개');
-      const lead = el('div', 'project-info-lead');
-      lead.append(el('h2', 'project-info-head', 'OVERVIEW'));
-      const txt = el('div', 'project-info-text');
-      if (w.info.ko) txt.append(lines('project-info-ko', w.info.ko));
-      if (w.info.en) txt.append(lines('project-info-en', w.info.en));
-      lead.append(txt);
-      box.append(lead);
-      if (w.info.rows) {
-        const dl = el('dl', 'project-info-rows');
-        w.info.rows.forEach(([k, v]) => { const r = el('div', 'project-info-row'); r.append(el('dt', '', k), el('dd', '', v)); dl.append(r); });
-        box.append(dl);
-      }
-      if (w.note) box.append(lines('project-note project-note-inline', w.note));
-      content.append(box);
-    }
     w.detail.forEach(group => {
       const g = el('div', 'project-group');
       group.forEach(([src, alt, h, opt]) => {   // h: 높이가 532가 아닌 이미지만 (예: 574) · opt.fx: 기능 설명 모션 레이어
