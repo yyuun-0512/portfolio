@@ -145,3 +145,12 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-side .project-meta .no, .project-side .project-meta .title { display: none; }
 .project-side .project-back { right: auto; left: 0; }
 .project-side .project-next { right: auto; left: 120px; }
+
+/* 로고 아래 (데스크톱): 코멘트 → 정보 표 (선 없이) — 화면 고정 */
+.project-side .project-meta { margin-top: 24px; }
+.project-under { position: absolute; left: 24px; top: 640px; width: 420px; pointer-events: auto; }
+.project-under .project-info { margin-top: 0; display: flex; flex-direction: column; }
+.project-under .project-note-inline { display: block; order: -1; margin-bottom: 40px; color: #8a8a8a; }
+.project-under .project-note-inline .m + .m { margin-top: 4px; }
+.project-under .project-info-rows { margin-top: 0 !important; }
+.project-info-row, .project-info-row:last-child { border: 0 !important; padding: 3px 0; }
