@@ -1,7 +1,8 @@
 /* ── 프로젝트 상세 (임시) ──
    카드(377×532, x960)에서 들어오면 사진이 오른쪽으로 넓어지며(920px) 이어지는 느낌 */
-.project-page .brand { left: 40px; top: 509px; }
-.project { position: absolute; left: 960px; top: 297px; width: 920px; font-size: 16px; line-height: 21px; }
+.project-page .brand { left: 24px; top: 509px; }
+/* 사진 칸: x480 ~ 1896 (오른쪽 마진 24) · 폭 1416 = 예전 920의 약 1.54배 · 첫 화면 안에 들어오게 위 100 */
+.project { position: absolute; left: 480px; top: 100px; width: 1416px; font-size: 16px; line-height: 21px; }
 .project .mask { display: block; overflow: hidden; height: 21px; }
 .project .line { display: block; transform: translateY(100%); transition: transform 1s cubic-bezier(.87, 0, .13, 1); }
 .is-shown .project .line { transform: none; }
@@ -12,8 +13,8 @@
 .project-label .title { position: absolute; left: 54px; top: 2px; margin: 0; font: inherit; }
 
 .project-visual {
-  position: relative; width: 920px; height: 532px; overflow: hidden; background: #d9d9d9;
-  clip-path: inset(0 543px 0 0);                  /* 처음엔 카드 폭(377px) */
+  position: relative; width: 1416px; height: 819px; overflow: hidden; background: #d9d9d9;
+  clip-path: inset(0 73.4% 0 0);                  /* 처음엔 카드 폭(377px)만 보이다가 넓어짐 */
   transition: clip-path 1.2s cubic-bezier(.87, 0, .13, 1) .1s;
 }
 .is-shown .project-visual { clip-path: inset(0 0 0 0); }
@@ -46,13 +47,13 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-more[hidden] { display: none; }
 .project-more-inner {
   position: absolute; left: 50%; top: 0; width: 1920px;
-  padding: 120px 0 200px 960px;                       /* 첫 화면 아래 120 · 본문 x960 */
+  padding: 120px 0 200px 480px;                       /* 첫 화면 아래 120 · 본문 x480 */
   transform: translateX(-50%) scale(var(--scale)); transform-origin: 50% 0;
   font-size: 16px; line-height: 21px; font-weight: 400;
 }
-.project-content { display: flex; flex-direction: column; gap: 160px; width: 920px; }   /* 묶음 사이 160 */
+.project-content { display: flex; flex-direction: column; gap: 160px; width: 1416px; }   /* 묶음 사이 160 */
 .project-group { display: flex; flex-direction: column; gap: 40px; }                     /* 묶음 안 40 */
-.project-shot { display: block; width: 920px; height: 532px; object-fit: cover; background: #d9d9d9; }
+.project-shot { display: block; width: 1416px; height: auto; aspect-ratio: var(--ar, 920 / 532); object-fit: cover; background: #d9d9d9; }   /* 원본 920 기준 비율 그대로 크게 */
 
 /* 다음 프로젝트: 라벨 · 카드 377×532 · 메타 줄 */
 .project-upnext { gap: 0; }
