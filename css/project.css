@@ -137,3 +137,11 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-note-head { margin-bottom: 10px; color: #111; font-weight: 500; letter-spacing: .04em; }
 .is-shown .project-note-fixed { opacity: 1; }
 .brand-stage.is-leaving .project-note-fixed { opacity: 0; transition: opacity .45s var(--fade-out); }
+
+/* 단순하게: 왼쪽 칸 = 번호 · 제목 → 소개 → 정보 표 → ALL WORK · NEXT (연도 · 분류는 정보 표에 있으므로 숨김) */
+.project-side .project-label { height: 21px; }
+.project-side .project-info { margin-top: 40px; }
+.project-side .project-meta { margin-top: 32px; }
+.project-side .project-meta .no, .project-side .project-meta .title { display: none; }
+.project-side .project-back { right: auto; left: 0; }
+.project-side .project-next { right: auto; left: 120px; }
