@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>emora — logo construction motion</title>
+<style>
+  html,body{margin:0;height:100%;background:#fff}
+  body{display:grid;place-items:center;overflow:hidden}
+  #m{width:min(100vw,calc(100vh*926/536));height:auto;display:block}
+</style>
+</head>
+<body>
+<svg id="m" viewBox="0 0 926 536" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <rect width="926" height="536" fill="#fff"/>
+  <g id="cam"></g>
+</svg>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const W = 926, H = 536;
+
+  /* 로고 (Figma 331:5822 기준 좌표, 334×103) — 왼쪽부터: 심볼 · e · m · o · r · a */
+  const GL = [
+    ['M34.405 34.8237C39.5996 29.6291 48.0217 29.6291 53.2163 34.8237L60.532 42.1392C65.7266 47.3338 65.7266 55.7561 60.532 60.9507L53.2163 68.2664C48.0217 73.4609 39.5996 73.4609 34.405 68.2664L27.0893 60.9507C21.8947 55.7561 21.8947 47.3338 27.0893 42.1392L34.405 34.8237ZM43.8436 33.8095C34.0485 33.8095 26.108 41.75 26.108 51.5451C26.108 61.3402 34.0485 69.2807 43.8436 69.2807C53.6387 69.2807 61.5792 61.3402 61.5792 51.5451C61.5792 41.75 53.6387 33.8095 43.8436 33.8095Z'],
+    ['M99.7284 68.57C90.4598 68.57 84.8555 62.1574 84.8555 51.1643C84.8555 40.2252 90.352 34.082 99.6206 34.082C108.674 34.082 114.224 39.6863 114.547 50.0327L88.5737 51.2721C88.6276 60.9179 92.6153 67.6269 99.7284 67.6269C103.716 67.6269 107.868 64.6631 109.105 61.4029C109.698 59.8402 110.129 58.4391 110.398 56.7147H114.009C112.446 64.5284 107.327 68.57 99.7284 68.57ZM110.721 47.9311C109.913 40.333 105.979 35.1598 99.6206 35.1598C95.6868 35.1598 91.6992 37.7194 90.2442 41.1952C89.2742 43.5123 88.7354 46.1528 88.6276 49.2244L110.721 47.9311Z'],
+    ['M127.957 68.8019C128.173 63.6287 128.28 57.4157 128.28 51.542C128.28 45.9916 128.173 40.3334 127.957 34.9986H131.783L131.064 44.7253V45.1295C135.437 38.663 138.196 34.2441 143.854 34.2441C149.728 34.2441 152.853 37.5852 153.122 44.5905V44.9948C156.14 37.9894 160.128 34.2441 165.786 34.2441C172.091 34.2441 175.378 38.124 175.378 45.9916C175.378 55.1525 175.378 61.4732 175.593 68.8019H171.767C171.983 61.4732 172.091 55.7991 172.091 46.9616C172.091 40.1718 169.396 37.3696 164.654 37.3696C159.481 37.3696 155.044 40.6838 153.392 47.7699C153.392 55.7452 153.446 61.9043 153.661 68.8019H149.835C150.051 61.4732 150.159 55.7991 150.159 46.9616C150.159 40.1718 147.464 37.3696 142.722 37.3696C137.549 37.3696 134.486 40.7106 131.468 47.7699C131.468 58.9246 131.567 63.4132 131.783 68.8019H127.957Z'],
+    ['M204.112 68.8394C193.531 68.8394 187.242 62.4268 187.242 51.4338C187.242 40.4946 193.531 34.082 204.112 34.082C214.633 34.082 220.922 40.4946 220.922 51.4338C220.922 62.4268 214.633 68.8394 204.112 68.8394ZM204.112 68.0311C208.647 68.0311 213.275 65.0673 214.996 61.5107C216.326 58.7625 216.871 55.4214 216.871 51.4338C216.871 41.8418 212.275 34.8903 204.112 34.8903C199.517 34.8903 194.952 37.9044 193.228 41.4646C191.898 44.2129 191.293 47.5 191.293 51.4338C191.293 61.1335 195.889 68.0311 204.112 68.0311Z'],
+    ['M234.393 68.4796C234.608 63.3064 234.716 57.0935 234.716 51.2197C234.716 45.6693 234.608 40.0111 234.393 34.6763H238.219L237.761 44.5915L238.003 44.1066C240.805 37.0473 244.577 33.9219 249.589 33.9219C255.516 33.9219 258.48 37.8018 258.804 45.7771L255.139 46.4238C254.816 39.6339 252.876 36.9935 248.511 36.9935C243.985 36.9935 240.644 40.065 237.895 47.4476C237.895 58.6023 238.003 63.0909 238.219 68.4796H234.393Z'],
+    ['M280.144 68.7315C273.947 68.7315 270.498 65.2288 270.498 59.7323C270.498 53.4814 274.27 50.1943 283.054 50.1943C287.041 50.1943 290.113 50.4637 293.885 50.787V47.6077C293.885 40.1712 291.245 34.8902 284.347 34.8902C280.952 34.8902 278.954 36.6416 277.503 38.1774C275.671 40.1173 274.593 42.8117 274.378 46.3144L270.66 45.7755C271.63 38.2313 276.318 33.8125 284.347 33.8125C293.239 33.8125 297.172 38.3929 297.172 46.8532V56.6607C297.172 60.4329 297.28 64.652 297.496 68.478H293.616L294.343 56.7146L293.939 57.6307C291.245 64.1511 287.095 68.7315 280.144 68.7315ZM280.952 65.6599C286.556 65.6599 289.951 62.75 293.724 55.6908C293.831 54.5591 293.885 53.5892 293.885 52.5653C290.005 52.4036 287.419 52.3498 283.485 52.3498C277.072 52.3498 274.055 54.6669 274.055 59.3012C274.055 63.2889 276.533 65.6599 280.952 65.6599Z']
+  ];
+  /* 가이드선 (Figma 설계 그리드 그대로) */
+  const HL = [30.9258, 34.0215, 46.3906, 49.998, 68.9922, 72.1602];
+  const VL = [23.1934, 64.4297, 84.998, 114.42, 128.043, 175.445, 187.432, 221.213, 234.289, 258.809, 270.25, 298.039];
+
+  const FILL = '#111', LINE = '#D9DCE2', STROKE = '#8B9099', PT = '#A1A7B1';
+  const cam = document.getElementById('cam');
+  const gLines = mk('g', { stroke: LINE }), gFill = mk('g', { fill: FILL }), gOut = mk('g', { stroke: STROKE, 'stroke-linejoin': 'round' });
+  const gHnd = mk('g', { stroke: PT, fill: '#fff' }), gPts = mk('g', { fill: '#fff', stroke: PT });
+  cam.append(gLines, gFill, gOut, gHnd, gPts);
+
+  /* 경로 파싱: 꼭짓점 + 베지어 핸들 */
+  const pts = [], HND = [];
+  const parse = (d, gi) => {
+    const t = d.match(/[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g); let i = 0, c = '', x = 0, y = 0, sx = 0, sy = 0; const n = () => parseFloat(t[i++]);
+    while (i < t.length) {
+      if (/[A-Za-z]/.test(t[i])) c = t[i++];
+      if (c === 'M') { x = n(); y = n(); sx = x; sy = y; pts.push([x, y, gi]); c = 'L'; }
+      else if (c === 'L') { x = n(); y = n(); pts.push([x, y, gi]); }
+      else if (c === 'H') { x = n(); pts.push([x, y, gi]); }
+      else if (c === 'V') { y = n(); pts.push([x, y, gi]); }
+      else if (c === 'C') { const x0 = x, y0 = y, c1x = n(), c1y = n(), c2x = n(), c2y = n(); x = n(); y = n(); pts.push([x, y, gi]); HND.push([x0, y0, c1x, c1y, gi], [x, y, c2x, c2y, gi]); }
+      else if (c === 'Z' || c === 'z') { x = sx; y = sy; }
+      else i++;
+    }
+  };
+  const fillP = [], outP = [];
+  GL.forEach((ds, gi) => ds.forEach(d => {
+    parse(d, gi);
+    const f = mk('path', { d }); gFill.append(f); fillP.push(f);
+    const o = mk('path', { d }); gOut.append(o); outP.push({ p: o, g: gi, n: 0 });
+  }));
+  outP.forEach(o => { o.n = o.p.getTotalLength(); o.p.style.strokeDasharray = o.n; });
+  const P = []; pts.forEach(p => { if (!P.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.6)) P.push(p); });
+  const rects = P.map(([x, y, g]) => { const r = mk('rect'); gPts.append(r); return { r, x, y, g, k: 0 }; });
+  const hnds = HND.filter(([ax, ay, cx, cy]) => Math.hypot(cx - ax, cy - ay) > 0.8).map(([ax, ay, cx, cy, g]) => {
+    const l = mk('line'), c = mk('circle'); gHnd.append(l, c); return { l, c, ax, ay, cx, cy, g, k: 0 };
+  });
+  const LN = [];
+  HL.forEach((y, i) => { const l = mk('line', { x1: -400, y1: y, x2: 734, y2: y }); gLines.append(l); LN.push({ l, n: 1134, i }); });
+  VL.forEach((x, i) => { const l = mk('line', { x1: x, y1: -300, x2: x, y2: 403 }); gLines.append(l); LN.push({ l, n: 703, i: i + 2 }); });
+
+  /* easing */
+  const cl = t => Math.max(0, Math.min(1, t)), L = (a, b, t) => a + (b - a) * t;
+  const EIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const E2 = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const E3 = t => 1 - Math.pow(1 - t, 3), Q5 = t => 1 - Math.pow(1 - t, 5), S3 = t => t * t * (3 - 2 * t);
+  const OBK = t => { const c = 1.1; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+
+  /* 카메라: 로고 좌표계의 (fx,cy)를 화면 가운데에, 배율 z */
+  const ZF = 1.72, CYF = 51.5, FXF = 160.5;     // 최종(전체 로고)
+  const ZD = ZF * 2.7, ZB = ZF * 3.0;            // 디테일 확대
+  const FX0 = 30, FXM = 118, FX1 = 288, CUT = 1150, HOLD = 380, PN = 2900;
+  const T_OUT = 1500, T_FILL0 = PN + 650, T_FILLD = 650, T_FADE = 7300, TOTAL = 7900;
+  const leg2 = t => cl((t - CUT - HOLD) / (PN - CUT - HOLD));
+  const fxAt = t => t < CUT ? L(FX0, FXM, E2(cl(t / CUT))) : t < CUT + HOLD ? FXM : L(FXM, FX1, E2(leg2(t)));
+  const gcx = GL.map(ds => { const p = mk('path', { d: ds[0] }); gLines.append(p); const b = p.getBBox(); p.remove(); return b.x + b.width / 2; });
+  const gStart = gcx.map(cx => { for (let t = 0; t <= PN; t += 10) if (fxAt(t) >= cx - 62) return t; return PN; });
+  const GDUR = 760;
+
+  let curZ = ZD;
+  const setCam = (fx, z, cy) => {
+    curZ = z;
+    cam.setAttribute('transform', `translate(${W / 2} ${H / 2}) scale(${z.toFixed(4)}) translate(${(-fx).toFixed(3)} ${(-cy).toFixed(3)})`);
+    gLines.setAttribute('stroke-width', (1 / z).toFixed(4));
+    gOut.setAttribute('stroke-width', (1.4 / z).toFixed(4));
+    gPts.setAttribute('stroke-width', (1 / z).toFixed(4));
+    gHnd.setAttribute('stroke-width', (.8 / z).toFixed(4));
+  };
+  const drawPts = () => {
+    const s = 8 / curZ;
+    rects.forEach(o => { const q = Math.max(0, s * o.k); o.r.setAttribute('x', (o.x - q / 2).toFixed(3)); o.r.setAttribute('y', (o.y - q / 2).toFixed(3)); o.r.setAttribute('width', q.toFixed(3)); o.r.setAttribute('height', q.toFixed(3)); });
+    hnds.forEach(h => {
+      const p = Math.max(0, h.k), ex = h.ax + (h.cx - h.ax) * p, ey = h.ay + (h.cy - h.ay) * p;
+      h.l.setAttribute('x1', h.ax); h.l.setAttribute('y1', h.ay); h.l.setAttribute('x2', ex.toFixed(3)); h.l.setAttribute('y2', ey.toFixed(3));
+      h.c.setAttribute('cx', ex.toFixed(3)); h.c.setAttribute('cy', ey.toFixed(3)); h.c.setAttribute('r', (3 / curZ * Math.min(1, p)).toFixed(3));
+      h.l.setAttribute('opacity', Math.min(1, p * 2).toFixed(3));
+    });
+  };
+
+  /* 한 프레임 (ms) — 컷 없이 이어지는 하나의 무브 */
+  const frame = ms => {
+    // 카메라: 확대된 채 심볼 → a 로 훑고(중간에 한 박자 멈춤), 부드럽게 물러나며 전체 로고에 안착
+    let fx = fxAt(ms), z = L(ZD, ZB, E2(leg2(ms))), cy = L(CYF, CYF + 2, E2(leg2(ms)));
+    if (ms > PN) { const q = Q5(cl((ms - PN) / T_OUT)); fx = L(FX1, FXF, q); z = L(ZB, ZF, q); cy = L(CYF + 2, CYF, q); }
+    setCam(fx, z, cy);
+    // 가이드선: 가운데에서 양쪽으로 뻗어 나옴
+    LN.forEach(o => { const k = E3(cl((ms - o.i * 45) / 1000)); o.l.style.strokeDasharray = `${(o.n * k).toFixed(1)} ${o.n}`; o.l.style.strokeDashoffset = (-(o.n / 2) * (1 - k)).toFixed(1); });
+    const clr = 1 - S3(cl((ms - PN - 250) / 700));            // 가이드·포인트·핸들 정리
+    const fl = S3(cl((ms - T_FILL0) / T_FILLD));                // 외곽선 → 채움
+    // 외곽선: 카메라가 닿는 글자부터 그려짐
+    outP.forEach(o => { const k = EIO(cl((ms - gStart[o.g]) / GDUR)); o.p.style.strokeDashoffset = (o.n * (1 - k)).toFixed(2); o.p.style.opacity = (1 - fl).toFixed(3); });
+    // 꼭짓점 네모: 톡 튀어나옴 / 핸들: 앵커에서 쭉 뻗었다가 살짝 넘치고 자리 잡음
+    rects.forEach(o => { const k = cl((ms - gStart[o.g] - GDUR * .3 - (o.x - gcx[o.g]) * 4) / 300); o.k = k <= 0 ? 0 : OBK(k); });
+    hnds.forEach(h => { const k = cl((ms - gStart[h.g] - GDUR * .45 - (h.ax - gcx[h.g]) * 4) / 480); h.k = k <= 0 ? 0 : OBK(k); });
+    gPts.setAttribute('opacity', clr.toFixed(3)); gHnd.setAttribute('opacity', clr.toFixed(3)); gLines.setAttribute('opacity', clr.toFixed(3));
+    gFill.setAttribute('opacity', fl.toFixed(3));
+    cam.setAttribute('opacity', (1 - S3(cl((ms - T_FADE) / 450))).toFixed(3));
+    drawPts();
+  };
+  window.__frame = frame; window.__total = TOTAL;
+
+  if (new URLSearchParams(location.search).has('rec')) { frame(0); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(PN + T_OUT + 200); return; }
+  const t0 = performance.now();
+  const loop = n => { frame((n - t0) % TOTAL); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
