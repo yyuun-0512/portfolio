@@ -78,11 +78,7 @@
   }
   .about .m { overflow-x: visible; overflow-y: clip; }   /* 긴 줄이 화면 폭보다 조금 넓어도 옆이 잘리지 않게 (위아래 마스크는 그대로) */
   .about-sec + .about-sec { margin-top: 140px; }
-  .about-approach { width: auto; }
-  .about-step + .about-step { margin-top: 64px; }
-  .about-rows { width: auto; }
-  .about-row { grid-template-columns: 56px 1fr; row-gap: 4px; }
-  .about-row dd:last-child { grid-column: 2; }
+  .about-intro, .about-approach, .about-hist, .about-rows { width: auto; }
   .about-foot { width: auto; margin-top: 140px; }
   .about-label { margin-bottom: 40px; }
 
@@ -221,9 +217,16 @@
   .work-page .hero-foot { left: 0; right: 0; bottom: 0; padding: 12px var(--m-pad) var(--m-pad); background: var(--background); }
 }
 
-/* 모바일 ABOUT 이력: 분류는 위 한 줄, 아래에 날짜 | 내용 (TRIANGLE 표와 같은 선) */
+/* 모바일 ABOUT: 모든 칸이 같은 모양 — 소제목은 위 한 줄, 아래에 짧은 말(112) | 본문 */
 @media (max-width: 760px) {
-  .about-hist { width: auto; }
-  .about-hist-group { grid-template-columns: 1fr; row-gap: 10px; }
-  .about-hist-list li { grid-template-columns: 92px 1fr; }
+  .about-intro { grid-template-columns: 1fr; }
+  .about-intro > * { grid-column: 1 !important; grid-row: auto !important; }
+  .about .about-name { margin-bottom: 24px; }
+  .about-hist-group, .about-step { grid-template-columns: 1fr; row-gap: 10px; }
+  .about-rows .about-row:not(.contact-row) { grid-template-columns: 1fr; row-gap: 4px; }
+  .about-row:not(.contact-row) dt { margin-bottom: 6px; }
+  .about-hist-list li { grid-template-columns: 112px 1fr; }
+  /* 휴대폰 폭(350)에 가장 긴 글줄(408)이 들어오도록 페이지 전체를 같은 비율로 줄임
+     → 라벨 · 이름 16 : 본문 14 비율은 그대로, 실제 크기는 약 13.7 : 12 */
+  .about-board > .about-sec, .about-board > .about-foot { zoom: .857; }
 }
