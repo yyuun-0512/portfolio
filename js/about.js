@@ -5,7 +5,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   // 블록 안의 줄이 차례로 올라오도록 순서 번호
-  document.querySelectorAll('.reveal').forEach(b => b.querySelectorAll('.ln').forEach((ln, i) => ln.style.setProperty('--d', Math.min(i, 20))));
+  document.querySelectorAll('.reveal').forEach(b => [...b.querySelectorAll('.ln')].filter(ln => ln.getClientRects().length).forEach((ln, i) => ln.style.setProperty('--d', Math.min(i, 20))));
 
   // ── 1920 × 1080 기준 축소/확대 · 보드 높이만큼 스크롤 ──
   const about = $('about'), board = $('about-board');
