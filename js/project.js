@@ -87,6 +87,20 @@
             img.append(p);
           });
           const at = (n, [x, y, bw, bh]) => Object.assign(n.style, { left: x / PW * 100 + '%', top: y / PH * 100 + '%', width: bw / PW * 100 + '%', height: bh / PH * 100 + '%' });
+          // slides: 같은 자리의 사진들이 차례로 겹쳐 바뀌며 끝없이 반복 (hold초 머묾 → fade초 전환). 스크롤·클릭 없이 시계로 계속 움직임.
+          // 다음 장을 맨 위에 올려 0 → 1로 서서히 나타나게 하고, 다 덮은 뒤에 이전 장을 내림 → 전환 중에 밝기가 꺼지거나 깜빡이지 않음 (03 → 01도 같은 방식)
+          (opt.page.slides || []).forEach(({ box, imgs, hold, fade }) => {
+            const sl = el('div', 'page-slides'); at(sl, box);
+            sl.style.setProperty('--fade', fade + 's');
+            const ps = imgs.map((file, i) => { const p = photo(dir + file, ''); p.decoding = 'async'; if (i === 0) p.classList.add('is-on'); sl.append(p); return p; });
+            let cur = 0, z = 1;
+            setInterval(() => {
+              const prev = ps[cur]; cur = (cur + 1) % ps.length;
+              const nx = ps[cur]; nx.style.zIndex = ++z; nx.classList.add('is-on');
+              setTimeout(() => prev.classList.remove('is-on'), fade * 1000 + 50);
+            }, (hold + fade) * 1000);
+            img.append(sl);
+          });
           // vids 여섯째 칸(선택): { r: 모서리, over: [파일, x, y, w, h] 영상 위 기기 테두리(투명 PNG),
           //   toggle: { box, knob: [x, y, w, h](box 안), imgs: [A 글자, B 글자], at: 초 } — 영상 재생 시간에 맞춰 바뀌는 일간/주간 토글 (at초부터 끝까지 B)
           vids.forEach(([name, x, y, vw, vh, o = {}]) => {
