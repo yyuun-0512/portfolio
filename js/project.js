@@ -73,6 +73,31 @@
           Object.assign(v.style, { left: x / 9.2 + '%', top: y / 5.32 + '%', width: w / 9.2 + '%', height: hh / 5.32 + '%', borderRadius: r + 'px' });
           return v;
         };
+        if (opt?.page) {
+          // 한 장으로 이어지는 상세 페이지 (예: 03 emora — Figma emora_최종 그대로): 잘라 둔 조각 이미지를 위→아래로 붙이고,
+          // Figma 안의 영상(같은 폴더 <이름>.mp4 · 첫 화면 <이름>.jpg)을 vids = [이름, x, y, w, h] 자리(page.w × page.h 기준)에 겹침
+          const { w: PW, h: PH, parts, vids = [] } = opt.page, dir = src.replace(/[^/]+$/, '');
+          img = el('div', 'project-page');
+          img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
+          img.style.setProperty('--ar', `${PW} / ${PH}`);
+          parts.forEach(([file, ph]) => {
+            const p = photo(dir + file, ''); p.loading = 'lazy'; p.decoding = 'async';
+            p.width = PW * 2; p.height = ph * 2;
+            p.style.aspectRatio = `${PW} / ${ph}`;
+            img.append(p);
+          });
+          vids.forEach(([name, x, y, vw, vh]) => {
+            const v = el('video', 'page-vid');
+            ['muted', 'loop', 'playsinline', 'autoplay'].forEach(a => v.setAttribute(a, ''));
+            v.muted = true; v.autoplay = true; v.preload = 'auto';
+            v.poster = av(dir + name + '.jpg'); v.src = av(dir + name + '.mp4');
+            Object.assign(v.style, { left: x / PW * 100 + '%', top: y / PH * 100 + '%', width: vw / PW * 100 + '%', height: vh / PH * 100 + '%' });
+            img.append(v);
+          });
+          img.classList.add('project-shot');
+          g.append(img);
+          return;
+        }
         if (opt?.toggle) {
           // 두 상태를 오가는 화면 모션 (예: 02 k11 메이크업 STEP 카드: 항목 → 설명 카드가 열리고 아래 항목이 내려감 → 다시 닫힘).
           // toggle.box = [x, y, w, h] (920×532 기준), parts = [파일, x, y, w, h, 종류, 내려가는 거리] (box 안 픽셀 기준, box 크기 = toggle.px).
