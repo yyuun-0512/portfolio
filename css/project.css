@@ -128,8 +128,12 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-page .page-over { position: absolute; display: block; pointer-events: none; }
 /* 영상과 함께 바뀌는 일간/주간 토글 (03 emora Archive): 회색 바 · 흰 손잡이가 옆으로 미끄러지고 글자 색이 바뀜 */
 .project-page .page-tg { position: absolute; background: #d9d9d9; border-radius: 999px; }
-.page-tg-knob { position: absolute; background: #fff; border-radius: 999px; transition: transform .16s cubic-bezier(.2, .7, .3, 1); }
+.page-tg-knob { position: absolute; background: #fff; border-radius: 999px; transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
 .page-tg.is-b .page-tg-knob { transform: translateX(100%); }
-.page-tg > img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .16s ease-out; }
+.page-tg > img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .6s cubic-bezier(.45, 0, .55, 1); }
 .page-tg-b, .page-tg.is-b .page-tg-a { opacity: 0; }
 .page-tg.is-b .page-tg-b { opacity: 1; }
+/* 03 emora 맨 위 01 → 02 → 03 사진 전환 */
+.project-page .page-slides { position: absolute; overflow: hidden; }
+.page-slides > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+.page-slides > img.is-on { opacity: 1; transition: opacity var(--fade, 1.4s) cubic-bezier(.45, 0, .55, 1); }
