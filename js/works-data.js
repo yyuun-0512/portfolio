@@ -43,10 +43,12 @@ window.WORKS = [
     detail: [
       [[EMORA + 'page/p1.jpg', 'emora — Planning · Identity · Watch Face · Check · Care · Archive · Exhibition', 0, { page: {
         w: 926, h: 7307, parts: [['p1.jpg', 795], ['p2.jpg', 795], ['p3.jpg', 898], ['p4.jpg', 795], ['p5.jpg', 795], ['p6.jpg', 795], ['p7.jpg', 1103], ['p8.jpg', 1331]],
+        // 맨 위 01 사진 칸: Figma 'emora 1' 섹션(434:36693)의 01 → 02 → 03 카드가 차례로 부드럽게 바뀌며 반복
+        slides: [{ box: [-1, 219, 463, 536], imgs: ['h1.jpg', 'h2.jpg', 'h3.jpg'], hold: 2.8, fade: 1.4 }],
         vids: [['va', 462, 219, 463, 538], ['vc', 0, 1590, 463, 538], ['vb', 0, 2168, 926, 280], ['vd', 462, 4297, 463, 536],
           // Archive: 원본 사이트(emora2026.github.io) 아카이브 화면 영상(assets/akive.mp4) → arc.mp4, 폰 화면 자리 + 기기 테두리 + 6.0초에 주간으로 바뀌는 왼쪽 토글
           ['arc', 535, 5168.79, 185, 402.21, { r: 20.37, over: ['arc-bezel.png', 527, 5157, 201, 427.24],
-            toggle: { box: [50, 5210, 227, 33], knob: [1.57, 1.57, 111.93, 29.74], imgs: ['arc-tgA.png', 'arc-tgB.png'], at: 6.0 } }]] } }]]
+            toggle: { box: [50, 5210, 227, 33], knob: [1.57, 1.57, 111.93, 29.74], imgs: ['arc-tgA.png', 'arc-tgB.png'], at: 5.75 } }]] } }]]
     ] },
   { no: '04', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing',
     cover: TRACING + 'cover.jpg',
