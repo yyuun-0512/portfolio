@@ -82,7 +82,7 @@
           img.style.setProperty('--ar', `${PW} / ${PH}`);
           parts.forEach(([file, ph]) => {
             const p = photo(dir + file, ''); p.loading = 'lazy'; p.decoding = 'async';
-            p.width = PW * 2; p.height = ph * 2;
+            p.width = PW * 3; p.height = ph * 3; // 3배 해상도 조각
             p.style.aspectRatio = `${PW} / ${ph}`;
             img.append(p);
           });
@@ -152,6 +152,25 @@
               setTimeout(() => { go(ims[cur], ims[n], kind, dur); cur = n; setTimeout(next, (dur + hold) * 1000); }, tp ? 220 : 0);
             };
             setTimeout(next, steps[0][3] * 1000);
+          });
+          // scrolls: 휴대폰 화면 안에서 긴 화면이 아래로 스크롤되며 아래 콘텐츠가 보였다가 다시 위로 (스크롤·클릭 없이 반복)
+          //   box: 화면 자리, img: 긴 화면 [파일, 원본 w, 원본 h], top: 위에 고정되는 상태 막대 [파일, 원본 높이], over: 기기 테두리, hold/down/up: 초
+          (opt.page.scrolls || []).forEach(({ box, img: [file, iw, ih], top, over, hold, down, up }) => {
+            const wrap = el("div", "page-scroll"); at(wrap, box);
+            const long = photo(dir + file, ""); long.className = "scroll-img"; long.decoding = "async"; wrap.append(long);
+            if (top) { const t = photo(dir + top[0], ""); t.className = "scroll-top"; t.style.height = (top[1] * box[2] / iw) / box[3] * 100 + "%"; wrap.append(t); }
+            img.append(wrap);
+            if (over) { const o = photo(dir + over[0], ""); o.className = "page-over"; at(o, over.slice(1)); img.append(o); }
+            const dist = (1 - box[3] / (ih * box[2] / iw)) * 100; // 긴 화면 높이 대비 이동 비율(%)
+            let downNow = false;
+            const step = () => {
+              downNow = !downNow;
+              const d = downNow ? down : up;
+              long.style.transition = `transform ${d}s cubic-bezier(.45, .05, .2, 1)`;
+              long.style.transform = downNow ? `translateY(-${dist}%)` : "none";
+              setTimeout(step, (d + hold) * 1000);
+            };
+            setTimeout(step, hold * 1000);
           });
           // vids 여섯째 칸(선택): { r: 모서리, over: [파일, x, y, w, h] 영상 위 기기 테두리(투명 PNG),
           //   toggle: { box, knob: [x, y, w, h](box 안), imgs: [A 글자, B 글자], at: 초 } — 영상 재생 시간에 맞춰 바뀌는 일간/주간 토글 (at초부터 끝까지 B)
