@@ -162,15 +162,14 @@
             img.append(wrap);
             if (over) { const o = photo(dir + over[0], ""); o.className = "page-over"; at(o, over.slice(1)); img.append(o); }
             const dist = (1 - box[3] / (ih * box[2] / iw)) * 100; // 긴 화면 높이 대비 이동 비율(%)
-            let downNow = false;
-            const step = () => {
-              downNow = !downNow;
-              const d = downNow ? down : up;
-              long.style.transition = `transform ${d}s cubic-bezier(.45, .05, .2, 1)`;
-              long.style.transform = downNow ? `translateY(-${dist}%)` : "none";
-              setTimeout(step, (d + hold) * 1000);
-            };
-            setTimeout(step, hold * 1000);
+            // CSS 애니메이션으로 반복 (사파리 포함 모든 브라우저에서 타이머 없이 계속 움직임): 위에서 hold초 → down초 동안 아래로 → hold초 → up초 동안 위로
+            const T = hold * 2 + down + up, pct = v => (v / T * 100).toFixed(2) + "%";
+            long.style.setProperty("--dist", "-" + dist + "%");
+            long.style.setProperty("--k1", pct(hold)); long.style.setProperty("--k2", pct(hold + down)); long.style.setProperty("--k3", pct(hold * 2 + down));
+            long.style.animation = `page-scroll-${Math.round(T * 10)} ${T}s infinite`;
+            const css = document.createElement("style");
+            css.textContent = `@keyframes page-scroll-${Math.round(T * 10)} { 0%, ${pct(hold)} { transform: translateY(0); animation-timing-function: cubic-bezier(.45, .05, .2, 1); } ${pct(hold + down)}, ${pct(hold * 2 + down)} { transform: translateY(-${dist}%); animation-timing-function: cubic-bezier(.45, .05, .2, 1); } 100% { transform: translateY(0); } }`;
+            document.head.append(css);
           });
           // vids 여섯째 칸(선택): { r: 모서리, over: [파일, x, y, w, h] 영상 위 기기 테두리(투명 PNG),
           //   toggle: { box, knob: [x, y, w, h](box 안), imgs: [A 글자, B 글자], at: 초 } — 영상 재생 시간에 맞춰 바뀌는 일간/주간 토글 (at초부터 끝까지 B)
