@@ -151,3 +151,7 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
   background: radial-gradient(circle, rgba(0, 0, 0, .16) 0, rgba(0, 0, 0, .08) 45%, rgba(0, 0, 0, 0) 70%); }
 .page-seq > .seq-tap.go { animation: seq-tap .6s cubic-bezier(.2, .7, .3, 1) forwards; }
 @keyframes seq-tap { 0% { opacity: 0; transform: scale(.35); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
+/* 03 emora Check 휴대폰: 결과 화면이 아래로 스크롤되며 추천케어까지 보임 */
+.project-page .page-scroll { position: absolute; overflow: hidden; background: #fff; isolation: isolate; }
+.page-scroll > .scroll-img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; will-change: transform; }
+.page-scroll > .scroll-top { position: absolute; left: 0; top: 0; width: 100%; display: block; z-index: 1; }
