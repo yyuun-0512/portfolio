@@ -38,24 +38,12 @@ window.WORKS = [
     cover: EMORA + 'cover.jpg',
     // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE)
     facts: [['TERMS', 'JUN–NOV, 2026'], ['TYPE', 'UI/UX'], ['TOOLS', 'Figma, Claude, Midjourney'], ['ROLE', 'Planning, UI/UX Design']],
+    // 상세: Figma "VERSO — Flower Carrier Dieline" 파일 emora_최종(434:36735, 926×7307)을 그대로 — 2배 이미지를 8조각(p1–p8)으로 잘라 이어 붙이고,
+    // Figma 안의 영상 4개(va–vd)를 원래 자리에 겹침. vids = [이름, x, y, w, h] (926×7307 기준). 이전 e1–e15 구성은 assets/work/emora/ 에 그대로 남아 있음
     detail: [
-      [[EMORA + 'e1.png', '복잡한 마음을 알아차리고, 감정과 행동 사이에 틈을 만듭니다 — emora 소개'],
-        [EMORA + 'e2.jpg', 'Overview — 복잡한 마음을 알아차리고, 감정과 행동 사이에 틈을 만듭니다'],
-        [EMORA + 'e3.jpg', 'Background — 여러 감정이 함께하는 우리의 일상'],
-        [EMORA + 'e4.jpg', '감정에 머무르지 않고 충동 행동으로 이어지는 순간'],
-        [EMORA + 'e5.jpg', 'Persona — 윤서아'],
-        [EMORA + 'e6.jpg', 'Features — 생체 신호의 변화를 감지하는 감지 단계', 0, { video: [44, 180, 841, 310, 0] }],
-        [EMORA + 'e7.jpg', 'Strategy — Watch · Mobile · User 흐름']],
-      [[EMORA + 'e8.jpg', 'Brand — emora 로고', 0, { video: [44, 184, 406, 303, 0] }],
-        [EMORA + 'e9.jpg', 'Color — emora 컬러 시스템', 0, { swatch: { text: [44, 184, 831, 26], boxes: [
-          { box: [44, 184, 406, 303], r: 17.17, solid: '#09d5c7', rows: [[184, 43.7, '#07a095'], [227.69, 42.98, '#07aa9f'], [270.67, 43.7, '#08c0b3'], [314.37, 42.26, '#09d5c7'], [356.63, 43.7, '#b3f2ee'], [400.24, 42.98, '#daf9f7'], [443.31, 43.7, '#e6fbf9']] },
-          { box: [469, 184, 406, 303], r: 17.17, solid: '#52f882', rows: [[184, 43.7, '#24d457'], [227.69, 42.98, '#2deb64'], [270.67, 43.7, '#52f882'], [314.37, 42.26, '#8cfbac'], [356.63, 43.7, '#bfffd1'], [400.24, 43.7, '#e0ffe9'], [443.62, 43.7, '#eafff0']] }] } }],
-        [EMORA + 'e10.jpg', 'Watch face — 생체신호로 구분되는 네 가지 감정 상태', 0, { video: [180, 244, 700, 247, 0] }],
-        [EMORA + 'e11.jpg', '마음을 알아채고, 나만의 회복으로'],
-        [EMORA + 'e12.jpg', 'Check — Sensing · Check · Result'],
-        [EMORA + 'e13.jpg', 'Care — 케어 화면'],
-        [EMORA + 'e14.jpg', 'Archive — 감정 기록 화면', 0, { video: [328, 45, 203.3, 442, 10] }],
-        [EMORA + 'e15.jpg', 'emora UI 컴포넌트']]
+      [[EMORA + 'page/p1.jpg', 'emora — Planning · Identity · Watch Face · Check · Care · Archive · Exhibition', 0, { page: {
+        w: 926, h: 7307, parts: [['p1.jpg', 795], ['p2.jpg', 795], ['p3.jpg', 898], ['p4.jpg', 795], ['p5.jpg', 795], ['p6.jpg', 795], ['p7.jpg', 1103], ['p8.jpg', 1331]],
+        vids: [['va', 462, 219, 463, 538], ['vc', 0, 1590, 463, 538], ['vb', 0, 2168, 926, 280], ['vd', 462, 4297, 463, 536]] } }]]
     ] },
   { no: '04', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing',
     cover: TRACING + 'cover.jpg',
