@@ -137,3 +137,10 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-page .page-slides { position: absolute; overflow: hidden; }
 .page-slides > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
 .page-slides > img.is-on { opacity: 1; transition: opacity var(--fade, 1.4s) cubic-bezier(.45, 0, .55, 1); }
+/* 03 emora Watch Face: 카테고리(기본·긴장 ↔ 유지·고조)와 시계 사진이 함께 바뀜 */
+.project-page .page-swap { position: absolute; inset: 0; pointer-events: none; }
+.page-swap > * { position: absolute; display: block; }
+.page-swap .swap-label { transition: left var(--move, 1s) cubic-bezier(.45, .05, .25, 1), opacity var(--move, 1s) cubic-bezier(.45, 0, .55, 1); will-change: left, opacity; }
+.page-swap .swap-dot { background: #fff; border-radius: 50%; transition: top var(--move, 1s) cubic-bezier(.45, .05, .25, 1); }
+.page-swap .swap-photo { opacity: 0; transition: opacity var(--move, 1s) cubic-bezier(.45, 0, .55, 1); }
+.page-swap.is-b .swap-photo { opacity: 1; }
