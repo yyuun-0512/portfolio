@@ -86,13 +86,34 @@
             p.style.aspectRatio = `${PW} / ${ph}`;
             img.append(p);
           });
-          vids.forEach(([name, x, y, vw, vh]) => {
+          const at = (n, [x, y, bw, bh]) => Object.assign(n.style, { left: x / PW * 100 + '%', top: y / PH * 100 + '%', width: bw / PW * 100 + '%', height: bh / PH * 100 + '%' });
+          // vids 여섯째 칸(선택): { r: 모서리, over: [파일, x, y, w, h] 영상 위 기기 테두리(투명 PNG),
+          //   toggle: { box, knob: [x, y, w, h](box 안), imgs: [A 글자, B 글자], at: 초 } — 영상 재생 시간에 맞춰 바뀌는 일간/주간 토글 (at초부터 끝까지 B)
+          vids.forEach(([name, x, y, vw, vh, o = {}]) => {
             const v = el('video', 'page-vid');
             ['muted', 'loop', 'playsinline', 'autoplay'].forEach(a => v.setAttribute(a, ''));
             v.muted = true; v.autoplay = true; v.preload = 'auto';
             v.poster = av(dir + name + '.jpg'); v.src = av(dir + name + '.mp4');
-            Object.assign(v.style, { left: x / PW * 100 + '%', top: y / PH * 100 + '%', width: vw / PW * 100 + '%', height: vh / PH * 100 + '%' });
+            at(v, [x, y, vw, vh]);
+            if (o.r) v.style.borderRadius = (o.r / vw * 100) + '% / ' + (o.r / vh * 100) + '%';
             img.append(v);
+            if (o.over) { const ov = photo(dir + o.over[0], ''); ov.className = 'page-over'; ov.decoding = 'async'; at(ov, o.over.slice(1)); img.append(ov); }
+            if (o.toggle) {
+              const { box, knob: [kx, ky, kw, kh], imgs: [ia, ib], at: t0 } = o.toggle, [, , bw, bh] = box;
+              const tg = el('div', 'page-tg'); at(tg, box);
+              const kn = el('i', 'page-tg-knob');
+              Object.assign(kn.style, { left: kx / bw * 100 + '%', top: ky / bh * 100 + '%', width: kw / bw * 100 + '%', height: kh / bh * 100 + '%' });
+              const ta = photo(dir + ia, ''), tb = photo(dir + ib, ''); ta.className = 'page-tg-a'; tb.className = 'page-tg-b';
+              tg.append(kn, ta, tb); img.append(tg);
+              // 영상의 현재 재생 시간으로 상태 결정 (Safari가 영상을 이미지로 바꿔 끼운 경우엔 시계 기준으로 같은 주기)
+              let dur = 0; v.addEventListener('loadedmetadata', () => { dur = v.duration; });
+              const tick = () => {
+                const t = v.isConnected ? v.currentTime : (dur ? performance.now() / 1000 % dur : 0);
+                tg.classList.toggle('is-b', t >= t0);
+                requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+            }
           });
           img.classList.add('project-shot');
           g.append(img);
