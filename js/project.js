@@ -101,6 +101,31 @@
             }, (hold + fade) * 1000);
             img.append(sl);
           });
+          // swaps: 두 상태(A ↔ B)를 오가는 카테고리 + 사진 (예: Watch Face — 기본·긴장 ↔ 유지·고조).
+          // bg: 글자 없는 배경 [파일, x, y, w, h] 으로 원래 글자를 덮고, labels: [파일, w, y, A일 때 x, B일 때 x, A에서 강조?, B에서 강조?]
+          // 강조된 항목은 오른쪽으로 들어가며 또렷해지고(점이 따라 이동), 아닌 항목은 왼쪽으로 나오며 흐려짐. photo: B 상태 사진 [파일, x, y, w, h] 이 같이 겹쳐 바뀜
+          (opt.page.swaps || []).forEach(({ bg, photo: ph, labels, dot, hold, move }) => {
+            const wrap = el('div', 'page-swap'); wrap.style.setProperty('--move', move + 's');
+            const b = photo(dir + bg[0], ''); b.className = 'swap-bg'; at(b, bg.slice(1)); wrap.append(b);
+            const pb = photo(dir + ph[0], ''); pb.className = 'swap-photo'; pb.decoding = 'async'; at(pb, ph.slice(1)); wrap.append(pb);
+            const items = labels.map(([file, lw, y, xa, xb, ha, hb]) => {
+              const l = photo(dir + file, ''); l.className = 'swap-label'; at(l, [xa, y, lw, 32]);
+              l.dataset.xa = xa / PW * 100; l.dataset.xb = xb / PW * 100; l.dataset.ha = ha ? 1 : .5; l.dataset.hb = hb ? 1 : .5;
+              l.style.opacity = l.dataset.ha; wrap.append(l); return l;
+            });
+            const dots = dot.ya.map((ya, k) => {
+              const d = el('i', 'swap-dot'); at(d, [dot.x, ya, dot.d, dot.d]);
+              d.dataset.ya = ya / PH * 100; d.dataset.yb = dot.yb[k] / PH * 100; wrap.append(d); return d;
+            });
+            img.append(wrap);
+            let on = false;
+            setInterval(() => {
+              on = !on;
+              wrap.classList.toggle('is-b', on);
+              items.forEach(l => { l.style.left = (on ? l.dataset.xb : l.dataset.xa) + '%'; l.style.opacity = on ? l.dataset.hb : l.dataset.ha; });
+              dots.forEach(d => { d.style.top = (on ? d.dataset.yb : d.dataset.ya) + '%'; });
+            }, (hold + move) * 1000);
+          });
           // vids 여섯째 칸(선택): { r: 모서리, over: [파일, x, y, w, h] 영상 위 기기 테두리(투명 PNG),
           //   toggle: { box, knob: [x, y, w, h](box 안), imgs: [A 글자, B 글자], at: 초 } — 영상 재생 시간에 맞춰 바뀌는 일간/주간 토글 (at초부터 끝까지 B)
           vids.forEach(([name, x, y, vw, vh, o = {}]) => {
