@@ -120,3 +120,8 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .is-shown .project-facts .fact:nth-child(2) .line { transition-delay: .06s; }
 .is-shown .project-facts .fact:nth-child(3) .line { transition-delay: .12s; }
 .is-shown .project-facts .fact:nth-child(4) .line { transition-delay: .18s; }
+
+/* 한 장으로 이어지는 상세 페이지 (03 emora — Figma emora_최종 그대로): 조각 이미지를 틈 없이 쌓고 영상을 제자리에 겹침 */
+.project-page { position: relative; background: #fff; overflow: hidden; }
+.project-page > img { display: block; width: 100%; height: auto; }
+.project-page .page-vid { position: absolute; display: block; object-fit: cover; background: transparent; }
