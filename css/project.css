@@ -144,3 +144,10 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .page-swap .swap-dot { background: #fff; border-radius: 50%; transition: top var(--move, 1s) cubic-bezier(.45, .05, .25, 1); }
 .page-swap .swap-photo { opacity: 0; transition: opacity var(--move, 1s) cubic-bezier(.45, 0, .55, 1); }
 .page-swap.is-b .swap-photo { opacity: 1; }
+/* 03 emora Check 워치: 화면이 실제 사용 흐름대로 바뀜 (선택은 제자리에서 부드럽게, 다음 화면은 옆으로 넘어감, 누르는 곳에 살짝 퍼지는 터치) */
+.project-page .page-seq { position: absolute; overflow: hidden; isolation: isolate; background: #fff; }
+.page-seq > .seq-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: opacity, transform; }
+.page-seq > .seq-tap { position: absolute; width: 24%; aspect-ratio: 1; margin: -12% 0 0 -12%; border-radius: 50%; pointer-events: none; z-index: 2147483000; opacity: 0;
+  background: radial-gradient(circle, rgba(0, 0, 0, .16) 0, rgba(0, 0, 0, .08) 45%, rgba(0, 0, 0, 0) 70%); }
+.page-seq > .seq-tap.go { animation: seq-tap .6s cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes seq-tap { 0% { opacity: 0; transform: scale(.35); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
