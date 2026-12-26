@@ -126,6 +126,33 @@
               dots.forEach(d => { d.style.top = (on ? d.dataset.yb : d.dataset.ya) + '%'; });
             }, (hold + move) * 1000);
           });
+          // seqs: 워치 화면 흐름. steps[k] = [화면, 'f'(제자리 전환) | 'p'(옆으로 넘김), 전환 초, 머무는 초, 누르는 곳[x, y]?]
+          // 누르는 곳이 있으면 먼저 터치가 퍼지고 0.22초 뒤 화면이 바뀜. 'f'는 새 화면을 위에 겹쳐 서서히 드러내 바뀐 부분(선택 테두리·버튼 색)만 변하는 것처럼 보임
+          (opt.page.seqs || []).forEach(({ box, r, over, imgs, steps }) => {
+            const wrap = el('div', 'page-seq'); at(wrap, box);
+            wrap.style.borderRadius = `${r / box[2] * 100}% / ${r / box[3] * 100}%`;
+            const ims = imgs.map((file, i) => { const p = photo(dir + file, ''); p.className = 'seq-img'; p.decoding = 'async'; p.loading = 'eager'; p.style.opacity = i === steps[0][0] ? 1 : 0; wrap.append(p); return p; });
+            const dot = el('i', 'seq-tap'); wrap.append(dot);
+            img.append(wrap);
+            if (over) { const o = photo(dir + over[0], ''); o.className = 'page-over'; at(o, over.slice(1)); img.append(o); }
+            let cur = steps[0][0], k = 0, z = 1;
+            const go = (a, b, kind, dur) => {
+              const ease = kind === 'p' ? 'cubic-bezier(.32, .72, 0, 1)' : 'cubic-bezier(.45, 0, .55, 1)';
+              b.style.transition = 'none'; b.style.zIndex = ++z; b.style.opacity = 0; b.style.transform = kind === 'p' ? 'translateX(18%)' : 'none';
+              void b.offsetWidth;
+              const tr = `opacity ${dur}s ${ease}, transform ${dur}s ${ease}`;
+              b.style.transition = tr; b.style.opacity = 1; b.style.transform = 'none';
+              if (kind === 'p') { a.style.transition = tr; a.style.opacity = 0; a.style.transform = 'translateX(-14%)'; }
+              setTimeout(() => { if (a === b) return; a.style.transition = 'none'; a.style.opacity = 0; a.style.transform = 'none'; }, dur * 1000 + 60);
+            };
+            const next = () => {
+              k = (k + 1) % steps.length;
+              const [n, kind, dur, hold, tp] = steps[k];
+              if (tp) { dot.style.left = tp[0] * 100 + '%'; dot.style.top = tp[1] * 100 + '%'; dot.classList.remove('go'); void dot.offsetWidth; dot.classList.add('go'); }
+              setTimeout(() => { go(ims[cur], ims[n], kind, dur); cur = n; setTimeout(next, (dur + hold) * 1000); }, tp ? 220 : 0);
+            };
+            setTimeout(next, steps[0][3] * 1000);
+          });
           // vids 여섯째 칸(선택): { r: 모서리, over: [파일, x, y, w, h] 영상 위 기기 테두리(투명 PNG),
           //   toggle: { box, knob: [x, y, w, h](box 안), imgs: [A 글자, B 글자], at: 초 } — 영상 재생 시간에 맞춰 바뀌는 일간/주간 토글 (at초부터 끝까지 B)
           vids.forEach(([name, x, y, vw, vh, o = {}]) => {
