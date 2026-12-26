@@ -43,7 +43,7 @@ async function buildFlow() {
       const t = (x - LX0) / (LX1 - LX0), i = (y * SW + x) * 4;
       for (let k = 0; k < 3; k++) {
         const bgv = d[a + k] * (1 - t) + d[b + k] * t;
-        if (k === 0) { const al = cl((Math.min(d[i], d[i + 1], d[i + 2]) - Math.min(d[a], d[a + 1], d[a + 2]) * (1 - t) - Math.min(d[b], d[b + 1], d[b + 2]) * t) / 60); logoA[i] = logoA[i + 1] = logoA[i + 2] = 255; logoA[i + 3] = Math.round(Math.pow(al, .9) * 255); }
+        if (k === 0) { /* 흰 로고를 원래 밝기 그대로 분리: 배경 + a·(255 − 배경) = 원래 픽셀 */ let al = 0; for (let c = 0; c < 3; c++) { const bg = d[a + c] * (1 - t) + d[b + c] * t; al = Math.max(al, (d[i + c] - bg) / Math.max(1, 255 - bg)); } al = cl(al); logoA[i] = logoA[i + 1] = logoA[i + 2] = 255; logoA[i + 3] = Math.round(al * 255); }
         d[i + k] = bgv;
       }
     }
