@@ -184,8 +184,9 @@
             document.head.append(css);
           });
           // dials: 원형 시간 다이얼 — 작은 시간 숫자들이 원을 따라 한 칸씩 돌고, 가운데 큰 시간이 10분씩 바뀌며 반복
+          //   range: [lo, hi] 시작 시간 기준 10분 칸 수 — 이 범위 안에서만 앞으로 갔다가 되돌아옴 (예: [-2, 3] = 07:50 ~ 08:40)
           //   box: Figma 숫자 프레임 자리, c: 원 중심(box 안), r: 반지름, a: 칸당 위치 각도, t: 칸당 글자 회전, time: 시작 시간, big: 큰 시간 왼쪽 위(box 안)
-          (opt.page.dials || []).forEach(({ box, c: [cx, cy], r, a, t: ta, time, big: [bx, by], hold = 1.5, move = 0.9 }) => {
+          (opt.page.dials || []).forEach(({ box, c: [cx, cy], r, a, t: ta, time, big: [bx, by], range = [-3, 3], hold = 1.5, move = 0.9 }) => {
             const NS = 'http://www.w3.org/2000/svg', mk = (n, at = {}) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); return e; };
             const wrap = el('div', 'page-dial'); at(wrap, box);
             const svg = mk('svg', { viewBox: `0 0 ${box[2]} ${box[3]}`, preserveAspectRatio: 'none' });
@@ -209,17 +210,18 @@
             wrap.append(svg); img.append(wrap);
             const setTxt = (o, str, size) => { if (o.txt === str) return; o.txt = str; o.inner.replaceChildren(); word(o.inner, str); o.w = wid(str, size); };
             const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+            const [lo, hi] = range, P = 2 * (hi - lo), off = n => { const m = (((n - lo) % P) + P) % P; return lo + (m <= hi - lo ? m : P - m); };
             const T = hold + move; let t0 = performance.now(), on = true;
             new IntersectionObserver(es => es.forEach(en => { on = en.isIntersecting; if (on) requestAnimationFrame(tick); })).observe(wrap);
             const tick = now => {
               if (!on) return;
-              const t = (now - t0) / 1000, n = Math.floor(t / T), p = ease(Math.min(1, Math.max(0, (t - n * T - hold) / move)));
-              small.forEach(s => { const u = s.k - p, [x, y, rot] = pos(u); setTxt(s, fmt(base + (n + s.k) * 10), 12.5);
+              const t = (now - t0) / 1000, n = Math.floor(t / T), p = ease(Math.min(1, Math.max(0, (t - n * T - hold) / move))), o = off(n), d = off(n + 1) - o;
+              small.forEach(s => { const u = s.k - d * p, [x, y, rot] = pos(u); setTxt(s, fmt(base + (o + s.k) * 10), 12.5);
                 const au = Math.abs(u), op = Math.min(1, Math.max(0, (au - .45) / .55));
                 s.inner.setAttribute('transform', `translate(${-s.w / 2} 4.5) scale(${12.5 / 1000})`);
                 s.o.setAttribute('transform', `translate(${x} ${y}) rotate(${rot})`); s.o.setAttribute('opacity', op); });
-              bigs.forEach((b, i) => { setTxt(b, fmt(base + (n + i) * 10), 26); const v = i ? p : 1 - p;
-                b.g.setAttribute('transform', `translate(${bx} ${by + 26 + (i ? (1 - p) * 10 : -p * 10)})`); b.g.setAttribute('opacity', v); });
+              bigs.forEach((b, i) => { setTxt(b, fmt(base + (o + i * d) * 10), 26); const v = i ? p : 1 - p;
+                b.g.setAttribute('transform', `translate(${bx} ${by + 26 + d * (i ? (1 - p) * 10 : -p * 10)})`); b.g.setAttribute('opacity', v); });
               requestAnimationFrame(tick);
             };
             requestAnimationFrame(tick);
