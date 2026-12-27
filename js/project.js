@@ -237,6 +237,102 @@
               setTimeout(() => { if (n === N) { n = 0; strip.style.transition = 'none'; strip.style.transform = 'none'; } setTimeout(step, hold * 1000); }, move * 1000 + 30); };
             setTimeout(step, hold * 1000);
           });
+          // mirrors: 거울 화면 모션 (04 Trac:ing) — 원본 사이트 yflora0512.github.io/tracing 의 화면 모션을 같은 레이어 이미지·타이밍으로 옮김
+          //   kind: 'home'(08:10 홈 — 홈 버튼 눌림 → 알림 · 그래프 · 막대) | 'change'(21:53 피부 변화 — 전체·이마·볼·턱 탭이 바뀌며 그래프가 움직임) | 'guide'(블러셔 진행 바)
+          //   box: 화면 자리. 레이어 좌표는 원본과 같은 1151×653(guide는 638×130) 기준, --k = 화면 폭 / 기준 폭
+          if ((opt.page.mirrors || []).length && !document.getElementById('pretendard-css')) {
+            const l = document.createElement('link'); l.id = 'pretendard-css'; l.rel = 'stylesheet';
+            l.href = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'; document.head.append(l);
+          }
+          (opt.page.mirrors || []).forEach(({ kind, box, r }) => {
+            const wrap = el('div', 'page-mir'); at(wrap, box);
+            wrap.style.borderRadius = `${r / box[2] * 100}% / ${r / box[3] * 100}%`;
+            const K = v => `calc(${v} * var(--k))`;
+            const pos = (n, [x, y, w, h]) => Object.assign(n.style, { left: K(x), top: K(y), width: K(w), height: K(h) });
+            const im = (file, cls) => { const p = photo(dir + file, ''); p.decoding = 'async'; if (cls) p.className = cls; return p; };
+            const NS = 'http://www.w3.org/2000/svg', mk = (n, a = {}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+            let seen = false; new IntersectionObserver(es => es.forEach(en => { seen = en.isIntersecting; }), { rootMargin: '0px 0px -10% 0px' }).observe(wrap);
+            const loop = (fn, first) => { const run = () => { const ms = seen ? fn() : 300; setTimeout(run, ms); }; setTimeout(run, first); };
+            if (kind === 'home') {
+              const P = { home: [1063, 100.9, 41.6, 41.6], ftitle: [746.5, 186.5, 262.2, 32], farea: [755.3, 255.4, 244.7, 43], fline: [755.2, 254.6, 244.8, 26.3], ftoday: [999.5, 280, .8, 18.4], fdot: [995.2, 275.2, 9.6, 9.6], ftip: [943.3, 228.1, 77.4, 58.4],
+                b1: [744.1, 478.9, 32.6, 113.8], b2: [783.2, 485.4, 32.7, 107.3], b3: [822.2, 475.6, 32.7, 117], b4: [861.3, 495.1, 32.7, 97.5], b5: [900.3, 508.1, 32.7, 84.5], b6: [939.4, 521.1, 32.7, 71.5], b7: [978.4, 540.6, 32.7, 52], bdot: [990.7, 536.7, 8, 7.9], btip: [933, 425.3, 89.2, 69.2] };
+              const x = el('div', 'x-hm'); x.style.setProperty('--base', 1151);
+              x.append(im('hm-bg.jpg', 'x-hm__bg'));
+              const ring = el('i', 'x-hm__ring'); pos(ring, P.home); x.append(ring);
+              const hb = im('hm-home.png', 'x-hm__home'); pos(hb, P.home); x.append(hb);
+              const al = el('div', 'x-hm__alert'); pos(al, [725.7, 89, 303.7, 43.2]);
+              al.append(im('hm-bar.png'));
+              const at1 = im('hm-alert.png', 'x-hm__atxt'); pos(at1, [740.1 - 725.7, 101.7 - 89, 176.6, 17.6]);
+              const at2 = im('hm-arr.png', 'x-hm__atxt'); pos(at2, [1010.1 - 725.7, 102.5 - 89, 5, 16]);
+              al.append(at1, at2); x.append(al);
+              const L = (n, cls, d) => { const p = im(`hm-${n}.png`, `x-hm__l ${cls}`); pos(p, P[n]); p.style.setProperty('--d', d + 's'); x.append(p); };
+              L('ftitle', 'x-hm__up', .4); L('farea', 'x-hm__wipe', .5); L('fline', 'x-hm__wipe', .4); L('ftoday', 'x-hm__up', 1.2); L('fdot', 'x-hm__pop', 1.2); L('ftip', 'x-hm__up', 1.3);
+              ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7'].forEach((n, i) => L(n, 'x-hm__bar', .4 + i * .06)); L('bdot', 'x-hm__pop', 1.15); L('btip', 'x-hm__up', 1.25);
+              wrap.append(x);
+              loop(() => { const on = !x.classList.contains('is-on'); x.classList.toggle('is-on', on); return on ? 4200 : 1000; }, 1100);
+            }
+            if (kind === 'change') {
+              const U = [[84.4,0,[.09,.33,.36,.3,.07],[269.1,269.1,330.6,310.1]],[107.4,0,[.06,.18,.46,.26,.16],[269.1,269.1,310.1,310.1]],[130.3,0,[.17,.26,.41,.17],[289.6,289.6,310.1,310.1]],[153.2,0,[.11,.26,.33,.3,.09],[289.6,289.6,289.6,310.1]],[176.2,0,[.23,.35,.27,.2],[310.1,310.1,289.6,310.1]],[199.1,0,[.09,.34,.44,.2,.1],[310.1,330.6,269.1,289.6]],[222.1,0,[.17,.46,.34,.13],[330.6,351.1,269.1,289.6]],[245,0,[.14,.26,.51,.24,.05],[330.6,330.6,269.1,289.6]],[268,0,[.05,.27,.36,.37,.12],[330.6,330.6,248.6,248.6]],[290.9,0,[.15,.42,.29,.2],[351.1,351.1,289.6,269.1]],[313.9,0,[.18,.27,.39,.16],[351.1,330.6,310.1,269.1]],[336.8,0,[.23,.36,.26,.2],[351.1,330.6,310.1,248.6]],[359.7,0,[.18,.47,.33,.12],[351.1,310.1,330.6,269.1]],[382.7,0,[.05,.27,.36,.37,.12],[330.6,289.6,330.6,269.1]],[405.6,0,[.12,.22,.46,.21,.08],[330.6,289.6,330.6,289.6]],[428.5,0,[.24,.37,.26,.19],[330.6,310.1,330.6,310.1]],[451.5,0,[.11,.24,.55,.26,.07],[310.1,310.1,310.1,310.1]],[474.5,0,[.14,.4,.31,.23],[310.1,330.6,289.6,310.1]],[497.4,0,[.11,.26,.33,.3,.09],[289.6,330.6,269.1,310.1]],[520.3,1,[.12,.25,.53,.25,.06],[269.1,330.6,269.1,310.1]],[543.3,1,[.13,.39,.31,.23],[269.1,351.1,269.1,310.1]],[566.3,1,[.23,.3,.34,.11],[269.1,351.1,289.6,310.1]],[589.2,1,[.34,.44,.2,.1],[269.1,371.7,310.1,310.1]],[612.1,1,[.25,.52,.24,.05],[269.1,371.7,310.1,289.6]],[635.1,1,[.33,.36,.3,.07],[269.1,371.7,330.6,289.6]],[658,1,[.2,.49,.23,.11],[269.1,371.7,330.6,269.1]]];
+              const Y = [{g:[317.4,323.9,332.1,341.4,351.1,360.9,370.3,378.4,384.9,389.4,391.9,391.9,389.4,384.9,378.4,370.3,360.9,351.1,341.4],b:[318.6,310.5,303.9,299.4,297,297,299.4]},{g:[327.1,333.1,340.1,349.1,360.1,372.1,381.1,387.1,389.1,385.1,376.1,365.1,355.1,348.1,345.1,347.1,353.1,362.1,372.1],b:[381.2,388.2,392.2,394.2,395.2,396.2,397.2]},{g:[382.1,375.1,362.1,346.1,330.1,317.1,309.1,307.1,312.1,325.1,342.1,360.1,375.1,383.1,382.1,373.1,358.1,340.1,325.1],b:[316.2,315.2,322.2,334.2,347.2,359.2,367.2]},{g:[362.1,365.1,367.1,365.1,358.1,347.1,334.1,322.1,311.1,304.1,301.1,303.1,309.1,319.1,331.1,343.1,353.1,359.1,361.1],b:[358.2,351.2,341.2,330.2,320.2,312.2,307.2]}];
+              const H2 = [95.8,118.8,141.8,164.8,187.7,210.6,233.6,256.6,279.4,302.4,325.4,348.3,371.3,394.1,417.1,440.1,463.1,485.9,508.9], H3 = [531.8,554.8,577.7,600.7,623.6,646.5,669.5];
+              const CX = [57.5, 215, 372.5, 529.9], V = [['68', '31', '+18%'], ['55', '25', '+09%'], ['76', '30', '+30%'], ['76', '55', '+24%']], TABS = [['전체', 497.9, 48.8], ['이마', 548.3, 48.8], ['볼', 598.6, 38.8], ['턱', 639, 38.8]];
+              const x = el('div', 'x-chg'); x.style.setProperty('--base', 1151);
+              x.append(im('change-bg.jpg', 'x-chg__bg'));
+              const pill = el('i', 'x-chg__pill'); x.append(pill);
+              const tabs = TABS.map(([t, l, w]) => { const s = el('span', 'x-chg__tab'); s.textContent = t; s.style.left = K(l); s.style.width = K(w); x.append(s); return s; });
+              [['최고', 57.5], ['최저', 111.1], ['최근 4주 변화', 165.7]].forEach(([t, l]) => { const s = el('span', 'x-chg__lab'); s.textContent = t; s.style.left = K(l); x.append(s); });
+              const vals = [57.5, 111.1, 165.7].map((l, i) => { const s = el('span', 'x-chg__val' + (i === 2 ? ' is-blue' : '')); s.style.left = K(l); x.append(s); return s; });
+              const svg = mk('svg', { class: 'x-chg__svg', viewBox: '0 0 1151 653' }), cid = 'xc' + Math.random().toString(36).slice(2, 7);
+              const defs = mk('defs'), cp = mk('clipPath', { id: cid }); cp.append(mk('rect', { x: 84, y: 269.1, width: 597, height: 164 })); defs.append(cp); svg.append(defs);
+              const gg = mk('g', { 'clip-path': `url(#${cid})` }); svg.append(gg);
+              const cols = U.map(([cx0, blue, ops, ys], A) => { const g = mk('g', { class: 'x-chg__col' }); g.style.transitionDelay = A * 18 + 'ms';
+                ops.forEach((o, q) => g.append(mk('rect', { x: cx0, y: ys[0] + 20.5 * q, width: 21.48, height: 19.02, rx: 2.24, fill: blue ? '#3e8ede' : '#9e9e9e', 'fill-opacity': o }))); gg.append(g); return [g, ys]; });
+              const gl = mk('polyline', { class: 'x-chg__gline' }), bl = mk('polyline', { class: 'x-chg__bline' }); svg.append(gl, bl);
+              const gd = H2.map(cx0 => { const c = mk('circle', { cx: cx0, r: 2.24, fill: '#9e9e9e' }); svg.append(c); return c; });
+              const bd = H3.map(cx0 => { const c = mk('circle', { cx: cx0, r: 2.98, fill: '#222' }); svg.append(c); return c; });
+              x.append(svg);
+              const card = el('i', 'x-chg__card'); x.append(card); x.append(im('change-cards.png', 'x-chg__cards'));
+              wrap.append(x);
+              const M = { g: [...Y[0].g], b: [...Y[0].b] };
+              const draw = () => { gl.setAttribute('points', H2.map((v, i) => `${v},${M.g[i]}`).join(' ')); bl.setAttribute('points', [`${H2[18]},${M.g[18]}`, ...H3.map((v, i) => `${v},${M.b[i]}`)].join(' '));
+                M.g.forEach((v, i) => gd[i].setAttribute('cy', v)); M.b.forEach((v, i) => bd[i].setAttribute('cy', v)); };
+              const ez = l => l < .5 ? 4 * l * l * l : 1 - Math.pow(-2 * l + 2, 3) / 2;
+              let c = 0, raf = 0;
+              const set = (n, first) => { c = n; const [l, w] = [TABS[c][1], TABS[c][2]]; pill.style.left = K(l); pill.style.width = K(w);
+                tabs.forEach((t, i) => t.classList.toggle('is-on', i === c));
+                vals.forEach((s, i) => { const b = document.createElement('b'); b.textContent = V[c][i]; s.replaceChildren(b); });
+                cols.forEach(([g, ys]) => { g.style.transform = `translateY(${ys[c] - ys[0]}px)`; });
+                card.style.left = K(CX[c]);
+                if (first) { draw(); return; }
+                const from = { g: [...M.g], b: [...M.b] }, to = Y[c]; let t0; cancelAnimationFrame(raf);
+                const step = now => { t0 ??= now; const dt = now - t0; let done = true;
+                  const m = (a, b2, k) => { const z = Math.min(1, Math.max(0, (dt - k * 14) / 650)); if (z < 1) done = false; return a + (b2 - a) * ez(z); };
+                  M.g = from.g.map((v, i) => m(v, to.g[i], i)); M.b = from.b.map((v, i) => m(v, to.b[i], i + 19)); draw(); if (!done) raf = requestAnimationFrame(step); };
+                raf = requestAnimationFrame(step); };
+              set(0, true);
+              loop(() => { set((c + 1) % 4); return 1500; }, 1500);
+            }
+            if (kind === 'guide') {
+              const G = [{ a: '광대 위쪽에 ', b: '두드려요', step: '블러셔 3/4', left: '4분' }, { a: '남은 색을 ', b: '블렌딩해요', step: '블러셔 4/4', left: '2분' }];
+              const SEG = [[128, 114.3], [246.4, 76.2], [326.7, 114.3], [445, 76.2]], DL = 1300, EC = [150, 450];
+              const x = el('div', 'x-guide'); x.style.setProperty('--base', 638);
+              x.append(im('m4-bg.jpg'));
+              const sets = G.map(g => { const d = el('div', 'x-guide__set');
+                const msg = el('p', 'x-guide__msg'); msg.append(g.a); const em = document.createElement('em'); em.textContent = '가볍게'; msg.append(em, ' ' + g.b);
+                const st = el('p', 'x-guide__step'); st.textContent = g.step;
+                const lf = el('p', 'x-guide__left'); const bb = document.createElement('b'); bb.textContent = g.left; lf.append(bb, ' 남음');
+                d.append(msg, st, lf); x.append(d); return d; });
+              const segs = SEG.map(([l, w]) => { const i = el('i', 'x-guide__seg'); i.style.left = K(l); i.style.width = K(w); const b = document.createElement('b'); i.append(b); x.append(i); return [i, b]; });
+              wrap.append(x);
+              let c = 0, f = false;
+              const paint = () => { const g = 2 + c; sets.forEach((s, i) => s.classList.toggle('is-on', i === c));
+                segs.forEach(([i, b], k) => { const done = k < g, on = (k === g && f) || done; i.classList.toggle('is-done', done);
+                  b.style.transitionDuration = k === g && f ? `${DL}ms, 0.4s` : '0s, 0.4s'; b.style.transform = `scaleX(${on ? 1 : 0})`; }); };
+              paint();
+              loop(() => { if (!f) { f = true; paint(); return DL + EC[c]; } f = false; c = 1 - c; paint(); return 80; }, 400);
+            }
+            img.append(wrap);
+          });
           // vids 여섯째 칸(선택): { r: 모서리, over: [파일, x, y, w, h] 영상 위 기기 테두리(투명 PNG),
           //   toggle: { box, knob: [x, y, w, h](box 안), imgs: [A 글자, B 글자], at: 초 } — 영상 재생 시간에 맞춰 바뀌는 일간/주간 토글 (at초부터 끝까지 B)
           vids.forEach(([name, x, y, vw, vh, o = {}]) => {
