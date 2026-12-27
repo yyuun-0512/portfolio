@@ -169,9 +169,7 @@ div.project-page { aspect-ratio: var(--ar); }
 .project-page .page-dots { position: absolute; inset: 0; pointer-events: none; }
 .page-dots > .dot-cell { position: absolute; border-radius: 50%; }
 .dot-cell > .dot-off { position: absolute; inset: 12.5%; border-radius: 50%; }
-.dot-cell > .dot-fill { position: absolute; inset: 12.5%; border-radius: 50%; opacity: 0; transform: scale(.4);
-  transition: opacity .25s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1); }
-.dot-cell > .dot-fill.on { opacity: 1; transform: none; }
+.dot-cell > .dot-fill { position: absolute; inset: 12.5%; border-radius: 50%; opacity: 0; will-change: clip-path; }
 /* 03 emora Check 휴대폰: 결과 화면이 아래로 스크롤되며 추천케어까지 보임 */
 .project-page .page-scroll { position: absolute; overflow: hidden; background: #fff; isolation: isolate; }
 .page-scroll > .scroll-img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; will-change: transform; }
