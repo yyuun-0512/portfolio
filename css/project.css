@@ -155,3 +155,28 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-page .page-scroll { position: absolute; overflow: hidden; background: #fff; isolation: isolate; }
 .page-scroll > .scroll-img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; will-change: transform; }
 .page-scroll > .scroll-top { position: absolute; left: 0; top: 0; width: 100%; display: block; z-index: 1; }
+
+/* 원형 시간 다이얼 (04 Trac:ing): 숫자들이 원을 따라 돌고 가운데 시간이 바뀜 — js/project.js dials */
+.project-page .page-dial { position: absolute; overflow: hidden; pointer-events: none; }
+.page-dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* 카드 캐러셀 — js/project.js cars */
+.project-page .page-car { position: absolute; overflow: hidden; pointer-events: none; }
+.page-car-strip { position: absolute; inset: 0; will-change: transform; }
+.page-car-strip > img { position: absolute; display: block; }
+/* 스캔 화면: 얼굴 위로 지나가는 스캔선 (seqs의 's' 단계) */
+.page-seq > .seq-scan { position: absolute; overflow: hidden; pointer-events: none; z-index: 2147482000; opacity: 0; }
+.seq-scan > .seq-scan-line { position: absolute; left: 0; right: 0; top: 0; height: 26%; transform: translateY(-100%);
+  background: linear-gradient(to bottom, rgba(62, 142, 222, 0), rgba(62, 142, 222, .16) 82%, rgba(255, 255, 255, .95) 97%, rgba(62, 142, 222, .7) 100%); }
+.page-seq > .seq-scan.go { animation: seq-scan-fade var(--d, 2s) ease forwards; }
+.seq-scan.go > .seq-scan-line { animation: seq-scan-move var(--d, 2s) cubic-bezier(.45, 0, .55, 1) forwards; }
+@keyframes seq-scan-fade { 0% { opacity: 0; } 10%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes seq-scan-move { 0% { transform: translateY(-100%); } 100% { transform: translateY(385%); } }
+/* 화면 밖 버튼이 같은 타이밍에 눌림 (예: 왼쪽 큰 메뉴 막대의 피부 버튼) */
+.project-page .page-press { position: absolute; border-radius: 50%; pointer-events: none; }
+.page-press::before, .page-press::after { content: ''; position: absolute; inset: 0; border-radius: 50%; opacity: 0; }
+.page-press::before { background: rgba(62, 142, 222, .18); }
+.page-press::after { border: 1.5px solid rgba(62, 142, 222, .55); }
+.page-press.go::before { animation: page-press-fill .7s cubic-bezier(.2, .7, .3, 1); }
+.page-press.go::after { animation: page-press-ring .8s cubic-bezier(.2, .7, .3, 1); }
+@keyframes page-press-fill { 0% { opacity: 0; transform: scale(.7); } 30% { opacity: 1; transform: scale(.92); } 100% { opacity: 0; transform: scale(1); } }
+@keyframes page-press-ring { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.6); } }
