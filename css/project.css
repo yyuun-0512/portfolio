@@ -124,6 +124,8 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 /* 한 장으로 이어지는 상세 페이지 (03 emora — Figma emora_최종 그대로): 조각 이미지를 틈 없이 쌓고 영상을 제자리에 겹침 */
 .project-page { position: relative; background: #fff; overflow: hidden; }
 .project-page > img { display: block; width: 100%; height: auto; }
+div.project-page { aspect-ratio: var(--ar); }
+.project-page > img.page-part { position: absolute; left: 0; width: 100%; }
 .project-page .page-vid { position: absolute; display: block; object-fit: cover; background: transparent; }
 .project-page .page-over { position: absolute; display: block; pointer-events: none; }
 /* 영상과 함께 바뀌는 일간/주간 토글 (03 emora Archive): 회색 바 · 흰 손잡이가 옆으로 미끄러지고 글자 색이 바뀜 */
