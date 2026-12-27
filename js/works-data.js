@@ -68,25 +68,23 @@ window.WORKS = [
     ] },
   { no: '04', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing',
     cover: TRACING + 'cover.jpg',
+    // 상세: Figma "VERSO — Flower Carrier Dieline" 파일 Tracing 최종(465:5171, 926×10486)을 그대로 — 3배 이미지 10조각(p1–p10) + Figma 영상·모션.
+    // 이전 e1–e18 구성은 assets/work/tracing/ 에 그대로 남아 있음
     detail: [
-      [[TRACING + 'e1.jpg', 'PROJECT APPROACH — 출근 준비 시간과 피부 관리'],
-        [TRACING + 'e2.jpg', '출근 준비 시간에 맞춘 화장 단계'],
-        [TRACING + 'e3.jpg', '페르소나 — 한지우, 34세'],
-        [TRACING + 'e4.jpg', 'Trac:ing 로고', 0, { draw: true }],
-        [TRACING + 'e5.jpg', 'DESIGN MOTIF — 겹쳐지는 순간, 피부의 변화'],
-        [TRACING + 'e6.jpg', 'COLOR SYSTEM — 맑고 선명한 블루'],
-        [TRACING + 'e7.jpg', 'EVERY DAY EFFORTLESSLY YOU']],
-      [[TRACING + 'e8.jpg', '아침 루틴 — 미러 화면', 0, { fx: ['bg', 'dial', 'title', 'ui', 'side'], video: [70, 241, 465, 263.5, 7] }],
-        [TRACING + 'e9.jpg', '관심 지표 — 수분 · 유분', 0, { fx: ['bg', 'ui', 'side'] }],
-        [TRACING + 'e10.jpg', '메이크업 기록', 0, { fx: ['ui', 'side'], bg: '#f3f7fc' }],
-        [TRACING + 'e11.jpg', '시간대별 피부 기록', 0, { fx: ['dial', 'title', 'ui', 'side'], bg: '#f3f7fc' }],
-        [TRACING + 'e12.jpg', 'Product Insight — 내 피부에 맞춰가는 제품 관리', 0, { fx: ['ui', 'side'], bg: '#f3f7fc' }],
-        [TRACING + 'e13.jpg', 'Scan Ready — 하루의 끝, 피부를 살피는 시간', 0, { fx: ['dial', 'title', 'ui', 'side'], video: [70, 241, 465, 263.5, 7], bg: '#EEF4FB' }],
-        [TRACING + 'e14.jpg', 'Personalized Care — 내 피부에 맞춘 관리 루틴', 0, { fx: ['bg', 'ui', 'side'], video: [385, 241, 465, 263.5, 7] }],
-        [TRACING + 'e15.jpg', 'Skin Tracking — 기록으로 알아가는 나의 피부', 0, { fx: ['bg', 'ui', 'side'], video: [70, 175, 465, 263.5, 7] }],
-        [TRACING + 'e16.jpg', 'Connected Routine — 나의 일상에 맞춰가는 뷰티 루틴', 0, { fx: ['bg', 'ui', 'side'] }],
-        [TRACING + 'e17.jpg', '미러와 모바일 연동', 0, { video: [589, 181, 201.5, 189, 12] }],
-        [TRACING + 'e18.jpg', '부위별 피부 고민 단계', 0, { video: [537, 370, 305.5, 62, 15] }]]
+      [[TRACING + 'page/p1.jpg', 'Trac:ing — Background · Imagery · Logo Type · Motif · Identity · Morning · Make-up · Lunch · Night · Skin Tracking · Connected Routine', 0, { page: {
+        w: 926, h: 10486, parts: [['p1.jpg', 1049], ['p2.jpg', 1049], ['p3.jpg', 1049], ['p4.jpg', 1049], ['p5.jpg', 1049], ['p6.jpg', 1049], ['p7.jpg', 1049], ['p8.jpg', 1049], ['p9.jpg', 1049], ['p10.jpg', 1045]],
+        // Night Check 거울 화면: 스캔 준비 → 스캔 시작 누름 → 얼굴 위로 스캔선 → 스캔 결과(21:52, Figma 471:11262) → 닫기 누름 → 처음으로, 반복
+        //   (원본 사이트 yflora0512.github.io/tracing 의 Scan Ready 흐름 참고) · 화면 안을 누를 때 왼쪽 큰 메뉴 막대의 피부 버튼도 같은 타이밍에 눌림
+        seqs: [{ box: [394, 7924, 463, 262.69], r: 9, tw: 0.09, imgs: ['sc-a.jpg', 'sc-b.jpg'],
+          scan: [13 / 463, 35 / 262.69, 271 / 463, 216 / 262.69], press: [[163, 7962.2, 33.1]],
+          steps: [[0, 'f', 0, 2.2], [0, 's', 0, 2.3, [0.7624, 0.918]], [1, 'f', 0.8, 3.4], [0, 'f', 0.8, 0.1, [0.68, 0.927]]] }],
+        // 원형 시간 다이얼 2개 (Morning 08:10 · Night 21:40): 숫자가 원을 따라 한 칸씩 돌고 가운데 시간이 10분씩 바뀜
+        dials: [{ box: [635.5, 5081, 180, 268], c: [-34.714, 134.219], r: 161.665, a: 7.385, t: 6.4545, time: '08:10', big: [90.5, 117] },
+          { box: [634.5, 8582, 180, 268], c: [-34.714, 134.219], r: 161.665, a: 7.385, t: 6.4545, time: '21:40', big: [93.5, 117] }],
+        // Lunch Check 수분 그래프 캐러셀(Figma 512:23953): 카드 41 · 38 · 40이 한 칸씩 왼쪽으로 넘어가며 반복
+        cars: [{ box: [463, 7261, 463, 268], bg: '#f5f5f5', imgs: ['cr1.png', 'cr2.png', 'cr3.png'], x0: -163.5, y: 49.722, w: 230, h: 168.556, gap: 280 }],
+        // Figma 안의 영상: Identity 줄 플로우 다이어그램(fl, Figma 키프레임 모션 그대로) · Logo Type 드로잉(lg) · 가로 배너(bn)
+        vids: [['fl', 463, 1012, 463, 536], ['lg', 463, 1807, 463, 536], ['bn', 0, 2381, 926, 279]] } }]]
     ] },
   { no: '05', year: '2026', cat: 'BRANDING', title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
   { no: '06', year: '2026', cat: 'BRANDING', title: 'SAY IT WITHOUT WORDS, VERSO',
