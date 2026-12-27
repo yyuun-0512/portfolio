@@ -12,9 +12,14 @@ const TRACING = 'assets/work/tracing/';   // Figma "VERSO — Flower Carrier Die
 window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
     cover: MOA + 'cover.jpg',
+    // 상세: Figma "VERSO — Flower Carrier Dieline" 파일 moa_최종(613:28007, 926×8256)을 그대로 — 4배 이미지 8조각(p1–p8) + Figma 안의 영상 원본.
+    // 영상 원본(바탕화면 Kaywon/2026/moa, Figma 영상과 SHA-1 일치): 인터뷰 타이핑(it) · 리스트 선택(ls) · 목표 진행(gp) · 바텀시트 스크롤(bs) · 스크랩 스위치(sc) · 응원 메시지(cm) · 응원 카드 슬라이딩(cc)
+    // 이전 m1–m7 구성은 assets/work/moa/ 에 그대로 남아 있음
     detail: [
-      [[MOA + 'm1.jpg', '데스크 리서치 — 2030 세대의 저축 경험 변화'], [MOA + 'm2.jpg', 'MOA 앱 아이콘'], [MOA + 'm3.jpg', 'MOA 로고와 컬러 시스템', 0, { draw: true }]],
-      [[MOA + 'm4.jpg', '마음에 드는 적금은 스크랩'], [MOA + 'm5.jpg', '응원금을 통한 관계 기반 동기 부여'], [MOA + 'm6.jpg', '소셜 랭킹 · 소셜 적금 화면'], [MOA + 'm7.jpg', 'MOA 앱 화면 목업']]
+      [[MOA + 'page/p1.jpg', 'MOA — Background · Desk Research · In-Depth Interview · Design Strategy · Tutorial · Home · Scrap · Cheer · 앱 화면 목업', 0, { page: {
+        w: 926, h: 8256, parts: [['p1.jpg', 1032], ['p2.jpg', 1032], ['p3.jpg', 1032], ['p4.jpg', 1032], ['p5.jpg', 1032], ['p6.jpg', 1032], ['p7.jpg', 1032], ['p8.jpg', 1032]],
+        vids: [['it', 0, 1012, 925, 358], ['ls', 0, 4456, 329, 536], ['gp', 329, 4456, 597, 536], ['bs', 463, 5031, 463, 269], ['sc', 0, 6352, 597, 535],
+          ['cm', 0, 7146, 463.5, 536], ['cc', 0, 7721, 926, 535]] } }]]
     ] },
   { no: '02', year: '2026', cat: 'UI/UX',    title: '매일을 나답게 더 좋은 취향의 발견, 뷰티 컬리',
     cover: KURLY + 'cover.jpg',
