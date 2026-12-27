@@ -196,6 +196,28 @@
             };
             setTimeout(flip, hold * 1000);
           });
+          // dots: 통계 카드의 점 지표가 왼쪽부터 하나씩 채워짐 (04 Trac:ing 67.1% · 32분 · 57.2%). 화면에 들어오면 시작해 반복
+          //   x0, y: 첫 점 왼쪽 위, d: 지름, step: 점 간격, n: 점 개수, v: 채워질 값(6.71 → 6개 + 7번째 71%), c: [채움 색, 빈 색]
+          const dotSets = (opt.page.dots || []).map(({ x0, y, d = 12, step = 19, n = 10, v, c: [on, off], bg }) => {
+            const row = el('div', 'page-dots');
+            const ds = Array.from({ length: n }, (_, i) => {
+              const cell = el('i', 'dot-cell'); at(cell, [x0 + step * i - 2, y - 2, d + 4, d + 4]); cell.style.background = bg; // 원래 그려진 점을 카드 바탕색으로 넉넉히 덮고
+              const o = el('i', 'dot-off'); o.style.background = off; cell.append(o); // 그 위에 빈 점
+              const f = el('i', 'dot-fill'); f.style.background = on;
+              const k = Math.max(0, Math.min(1, v - i)); if (k > 0 && k < 1) f.style.clipPath = `inset(0 ${(1 - k) * 100}% 0 0)`;
+              cell.append(f); row.append(cell); return k > 0 ? f : null;
+            }).filter(Boolean);
+            img.append(row); return ds;
+          });
+          if (dotSets.length) {
+            const run = () => {
+              dotSets.forEach(ds => ds.forEach(f => f.classList.remove('on')));
+              setTimeout(() => dotSets.forEach(ds => ds.forEach((f, i) => setTimeout(() => f.classList.add('on'), i * 140))), 500);
+            };
+            let started = false;
+            new IntersectionObserver((es, ob) => { if (!started && es.some(e => e.isIntersecting)) { started = true; ob.disconnect(); run(); setInterval(run, 4800); } }, { threshold: 0.4 })
+              .observe(img.querySelector('.dot-cell'));
+          }
           // scrolls: 휴대폰 화면 안에서 긴 화면이 아래로 스크롤되며 아래 콘텐츠가 보였다가 다시 위로 (스크롤·클릭 없이 반복)
           //   box: 화면 자리, img: 긴 화면 [파일, 원본 w, 원본 h], top: 위에 고정되는 상태 막대 [파일, 원본 높이], over: 기기 테두리, hold/down/up: 초
           (opt.page.scrolls || []).forEach(({ box, img: [file, iw, ih], top, over, hold, down, up }) => {
