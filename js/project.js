@@ -314,6 +314,21 @@
             wrap.append(svg); img.append(wrap);
             new IntersectionObserver(es => es.forEach(en => wrap.classList.toggle('is-on', en.isIntersecting))).observe(wrap);
           });
+          // floats: 사진 위 라벨(점 + 글자)이 살짝 떠다님 (01 MOA — No Reference Point · Hard Alone · Low Achivement)
+          //   bg: 라벨 없는 사진 [파일, x, y, w, h] 으로 원래 라벨을 덮고, items: [라벨 이미지, x, y, w, h, 점 중심 x, 점 중심 y, 점 색]
+          //   라벨마다 위아래로 천천히 오르내리고(엇갈린 박자), 점에서는 옅은 원이 퍼져 나감
+          (opt.page.floats || []).forEach(({ bg, items }) => {
+            const wrap = el('div', 'page-floats');
+            const b = photo(dir + bg[0], ''); b.className = 'floats-bg'; b.decoding = 'async'; at(b, bg.slice(1)); wrap.append(b);
+            items.forEach(([file, x, y, w, h, dx, dy, c], i) => {
+              const it = el('div', 'float-item'); at(it, [x, y, w, h]); it.style.setProperty('--i', i);
+              const l = photo(dir + file, ''); l.className = 'float-label'; l.decoding = 'async'; it.append(l);
+              const p = el('i', 'float-pulse'); Object.assign(p.style, { left: dx / w * 100 + '%', top: dy / h * 100 + '%', color: c }); it.append(p);
+              wrap.append(it);
+            });
+            img.append(wrap);
+            new IntersectionObserver(es => es.forEach(en => wrap.classList.toggle('is-on', en.isIntersecting))).observe(b);
+          });
           // mirrors: 거울 화면 모션 (04 Trac:ing) — 원본 사이트 yflora0512.github.io/tracing 의 화면 모션을 같은 레이어 이미지·타이밍으로 옮김
           //   kind: 'home'(08:10 홈 — 홈 버튼 눌림 → 알림 · 그래프 · 막대) | 'change'(21:53 피부 변화 — 전체·이마·볼·턱 탭이 바뀌며 그래프가 움직임) | 'guide'(블러셔 진행 바)
           //   box: 화면 자리. 레이어 좌표는 원본과 같은 1151×653(guide는 638×130) 기준, --k = 화면 폭 / 기준 폭
