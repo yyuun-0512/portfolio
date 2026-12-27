@@ -82,11 +82,14 @@
           img = el('div', 'project-page');
           img.setAttribute('role', 'img'); img.setAttribute('aria-label', alt || '');
           img.style.setProperty('--ar', `${PW} / ${PH}`);
-          parts.forEach(([file, ph]) => {
+          // 조각을 정확한 자리에 겹쳐 놓고, 마지막 조각이 아니면 아래로 1.5px(기준) 더 늘려 다음 조각 밑에 깔리게 함 → 조각 경계에 흰 선이 생기지 않음
+          let py = 0;
+          parts.forEach(([file, ph], i) => {
             const p = photo(dir + file, ''); p.loading = 'lazy'; p.decoding = 'async';
             p.width = PW * 4; p.height = ph * 4; // 고해상도 조각
-            p.style.aspectRatio = `${PW} / ${ph}`;
-            img.append(p);
+            p.className = 'page-part';
+            Object.assign(p.style, { top: py / PH * 100 + '%', height: (ph + (i < parts.length - 1 ? 1.5 : 0)) / PH * 100 + '%' });
+            py += ph; img.append(p);
           });
           const at = (n, [x, y, bw, bh]) => Object.assign(n.style, { left: x / PW * 100 + '%', top: y / PH * 100 + '%', width: bw / PW * 100 + '%', height: bh / PH * 100 + '%' });
           // slides: 같은 자리의 사진들이 차례로 겹쳐 바뀌며 끝없이 반복 (hold초 머묾 → fade초 전환). 스크롤·클릭 없이 시계로 계속 움직임.
