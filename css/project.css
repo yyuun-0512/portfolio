@@ -279,3 +279,16 @@ div.project-page { aspect-ratio: var(--ar); }
 @keyframes x-seed { 0%, to { transform: scale(1); } 50% { transform: scale(.94); } }
 @keyframes x-ov { 0%, to { transform: translate(0); } 50% { transform: translate(var(--dx), var(--dy)); } }
 @keyframes x-int { 0%, to { fill-opacity: var(--a); transform: scale(1); } 50% { fill-opacity: calc(var(--a) * .25); transform: scale(.94); } }
+
+/* floats: 사진 위 라벨이 살짝 떠다님 (01 MOA) — 라벨마다 박자를 엇갈려 위아래로 천천히 오르내리고, 점에서 옅은 원이 퍼짐 */
+.project-page .page-floats > * { position: absolute; }
+.page-floats .floats-bg { display: block; object-fit: cover; }
+.page-floats .float-item { pointer-events: none; will-change: transform; mix-blend-mode: multiply; }
+.page-floats .float-label { position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: multiply; }   /* 흰 바탕 라벨을 곱하기로 → 글자·점만 사진 위에 남음 */
+.page-floats .float-pulse { position: absolute; width: 3.36%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.page-floats .float-pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: currentColor; opacity: 0; }
+.page-floats.is-on .float-item { animation: float-bob 4.2s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: calc(var(--i) * -1.4s); }
+.page-floats.is-on .float-pulse::after { animation: float-pulse 2.8s cubic-bezier(.2, .7, .3, 1) infinite; animation-delay: calc(var(--i) * .9s); }
+@keyframes float-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14%); } }
+@keyframes float-pulse { 0% { opacity: .45; transform: scale(1); } 100% { opacity: 0; transform: scale(4.2); } }
+@media (prefers-reduced-motion: reduce) { .page-floats .float-item, .page-floats .float-pulse::after { animation: none !important; } }
