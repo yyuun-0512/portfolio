@@ -24,15 +24,15 @@ window.WORKS = [
       [[KURLY + 'page/p1.jpg', '뷰티 컬리 — Background · Beauty Trend · Problem · Pain point · Icon Design · Unified Curation · Light Personalization · Brand/Item Archive · 앱 화면 목업', 0, { page: {
         w: 926, h: 9222, parts: [['p1.jpg', 981], ['p2.jpg', 981], ['p3.jpg', 981], ['p4.jpg', 981], ['p5.jpg', 981], ['p6.jpg', 981], ['p7.jpg', 981], ['p8.jpg', 981], ['p9.jpg', 981], ['p10.jpg', 393]],
         // Figma 안의 영상 원본(바탕화면 Kaywon/2026/kurly): 타이포 모션(ty) · 컬리 모티프(mo) · 뷰티 셀렉션(bs) · 타이포 모션 02(ty2) · SK-II 슬라이딩(sk)
-        // 폰 목업(8237): 원래 사이트와 같은 홈 화면 녹화(ui = fx/k12-ui.mp4) 위에 Figma 아이폰 테두리(phone.png)
+        // 폰 목업(8237): 원래 사이트와 같은 홈 화면 녹화(ui = fx/k12-ui.mp4) 위에 Figma 아이폰 테두리(phone-full.png, 잘리지 않은 원본)
         // Problem 카드 슬라이딩: 01 FRAGMENTATION · 02 FRICTION · 03 INCONSISTENCY가 한 칸씩 왼쪽으로 넘어가며 반복
         cars: [{ box: [1, 1012, 925, 534], bg: '#f6f6f6', imgs: ['cd1.jpg', 'cd2.jpg', 'cd3.jpg'], x0: 84, y: 92, w: 308, h: 350, gap: 376 }],
         // Brand/Item Archive 좋아요 화면: 상품(100) ↔ 브랜드(10) 탭을 눌러 오감 (Figma 533:18174 like_01 → like_02)
-        tabs: [{ box: [564.33, 6464.96, 126.31, 273.5], r: 15.44, over: ['phone.png', 558, 6461, 140.23, 283.45], split: 192 / 1094,
+        tabs: [{ box: [564.33, 6464.96, 126.31, 273.5], r: 15.44, over: ['phone-full.png', 555.01, 6456.94, 146.21, 291.56], split: 192 / 1094,
           heads: ['lk-ha.png', 'lk-hb.png'], bodies: ['lk-ba.jpg', 'lk-bb.jpg'], bar: { y: 188 / 1094, h: 2 / 1094, x: [0, 252 / 506], w: 253 / 506, c: '#701996' },
           taps: [[0.27, 0.146], [0.73, 0.146]] }],
         vids: [['ty', 0, 2600, 329, 268], ['mo', 0, 3393, 926, 536], ['bs', 463, 4761, 463, 536], ['ty2', 0, 6349, 330, 184], ['sk', 594, 6925, 332, 352],
-          ['ui', 399.9, 8242.42, 125.5, 273.21, { r: 15.69, over: ['phone.png', 393, 8237.41, 140.23, 283.28] }]] } }]]
+          ['ui', 399.9, 8242.42, 125.5, 273.21, { r: 15.69, over: ['phone-full.png', 390.01, 8233.36, 146.21, 291.39] }]] } }]]
     ] },
   { no: '03', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA',
     cover: EMORA + 'cover.jpg',
