@@ -84,7 +84,7 @@
           img.style.setProperty('--ar', `${PW} / ${PH}`);
           parts.forEach(([file, ph]) => {
             const p = photo(dir + file, ''); p.loading = 'lazy'; p.decoding = 'async';
-            p.width = PW * 3; p.height = ph * 3; // 3배 해상도 조각
+            p.width = PW * 4; p.height = ph * 4; // 고해상도 조각
             p.style.aspectRatio = `${PW} / ${ph}`;
             img.append(p);
           });
