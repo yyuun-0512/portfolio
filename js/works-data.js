@@ -18,21 +18,15 @@ window.WORKS = [
     ] },
   { no: '02', year: '2026', cat: 'UI/UX',    title: '매일을 나답게 더 좋은 취향의 발견, 뷰티 컬리',
     cover: KURLY + 'cover.jpg',
+    // 상세: Figma "VERSO — Flower Carrier Dieline" 파일 Kurly_최종(512:27053, 926×8829)을 그대로 — 4배 이미지 9조각(p1–p9) + Figma 안의 영상 원본.
+    // 이전 k2–k13 구성은 assets/work/kurly/ 에 그대로 남아 있음
     detail: [
-      [[KURLY + 'k2.jpg', '뷰티 컬리 소개 — Every day, more you'],
-        [KURLY + 'k3.jpg', '뷰티 시장 배경 — 70개 · 2.3조 · 6.6조'],
-        [KURLY + 'k4.jpg', 'Problem — 복잡하고 분산된 큐레이션'],
-        [KURLY + 'k5.jpg', 'Design Keywords — For me · Unified · Simple'],
-        [KURLY + 'k6.jpg', 'Persona — 이다연'],
-        [KURLY + 'k7.jpg', 'Color · Typography — Beauty Kurly Purple, Pretendard'],
-        [KURLY + 'k8.jpg', '아이콘 시스템', 0, { seq: { box: [91.5, 131.5, 291, 291], n: 7, hold: .1, fade: 1.022, bg: '#701996' } }],
-        [KURLY + 'k8b.jpg', 'UI 컴포넌트 — 상품 카드 · 큐레이션 · 탭 바']],
-      [[KURLY + 'k9.jpg', '와이어프레임'],
-        [KURLY + 'k10.jpg', 'FOR ME 화면 목업'],
-        [KURLY + 'k11.jpg', '데일리 메이크업 STEP', 0, { toggle: { box: [147.586, 253.02, 165, 162], px: [330, 324], radius: '0 0 2.9% 2.9% / 0 0 2.96% 2.96%', a: 1.5, ab: 1.022, b: 1.5, ba: 1.022,
-          parts: [['k11-patch.png', 0, 0, 330, 324, 'still'], ['k11-move.png', 58, 69, 272, 194, 'move', 57.5], ['k11-out.png', 58, 0, 272, 69, 'out'], ['k11-in.png', 0, 0, 330, 129, 'in']] } }],
-        [KURLY + 'k12.jpg', '뷰티 컬리 홈 화면', 0, { video: [362.35, 56.69, 192.32, 418.66, 24], over: [351.78, 49, 214.89, 434.1] }],
-        [KURLY + 'k13.jpg', '뷰티 컬리 앱 화면 목업']]
+      [[KURLY + 'page/p1.jpg', '뷰티 컬리 — Background · Beauty Trend · Problem · Pain point · Icon Design · Unified Curation · Light Personalization · 앱 화면 목업', 0, { page: {
+        w: 926, h: 8829, parts: [['p1.jpg', 981], ['p2.jpg', 981], ['p3.jpg', 981], ['p4.jpg', 981], ['p5.jpg', 981], ['p6.jpg', 981], ['p7.jpg', 981], ['p8.jpg', 981], ['p9.jpg', 981]],
+        // Figma 안의 영상 원본(바탕화면 Kaywon/2026/kurly): 타이포 모션(ty) · 컬리 모티프(mo) · 뷰티 셀렉션(bs) · 타이포 모션 02(ty2) · SK-II 슬라이딩(sk)
+        // 맨 아래 폰 목업: 원래 사이트와 같은 홈 화면 녹화(ui = fx/k12-ui.mp4) 위에 Figma 아이폰 테두리(phone.png)
+        vids: [['ty', 0, 2600, 329, 268], ['mo', 0, 3393, 926, 536], ['bs', 463, 4761, 463, 536], ['ty2', 0, 6349, 330, 184], ['sk', 0, 6533, 332, 352],
+          ['ui', 399.9, 7850.42, 125.5, 273.21, { r: 15.69, over: ['phone.png', 393, 7845.41, 140.23, 283.28] }]] } }]]
     ] },
   { no: '03', year: '2026', cat: 'UI/UX',    title: '마음을 알아채는 순간, EMORA',
     cover: EMORA + 'cover.jpg',
