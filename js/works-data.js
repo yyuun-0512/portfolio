@@ -18,6 +18,8 @@ window.WORKS = [
     detail: [
       [[MOA + 'page/p1.jpg', 'MOA — Background · Desk Research · In-Depth Interview · Design Strategy · Tutorial · Home · Scrap · Cheer · 앱 화면 목업', 0, { page: {
         w: 926, h: 8256, parts: [['p1.jpg', 1032], ['p2.jpg', 1032], ['p3.jpg', 1032], ['p4.jpg', 1032], ['p5.jpg', 1032], ['p6.jpg', 1032], ['p7.jpg', 1032], ['p8.jpg', 1032]],
+        // Design Strategy 사진 라벨: 라벨 없는 사진(lbg)으로 덮고 점+글자(lab0–2)를 따로 올려 살짝 떠다니게 함
+        floats: [{ bg: ['lbg.jpg', 0, 1805, 463, 536], items: [['lab0.png', 73, 1890, 149, 28, 74.5, 2.5, '#111'], ['lab1.png', 266, 1994, 149, 28, 74.5, 2.5, '#e8736f'], ['lab2.png', 30, 2234, 149, 28, 74.5, 2.5, '#111']] }],
         vids: [['it', 0, 1012, 925, 358], ['ls', 0, 4456, 329, 536], ['gp', 329, 4456, 597, 536], ['bs', 463, 5031, 463, 269], ['sc', 0, 6352, 597, 535],
           ['cm', 0, 7146, 463.5, 536], ['cc', 0, 7721, 926, 535]] } }]]
     ] },
