@@ -196,26 +196,34 @@
             };
             setTimeout(flip, hold * 1000);
           });
-          // dots: 통계 카드의 점 지표가 왼쪽부터 하나씩 채워짐 (04 Trac:ing 67.1% · 32분 · 57.2%). 화면에 들어오면 시작해 반복
-          //   x0, y: 첫 점 왼쪽 위, d: 지름, step: 점 간격, n: 점 개수, v: 채워질 값(6.71 → 6개 + 7번째 71%), c: [채움 색, 빈 색]
+          // dots: 통계 카드의 점 지표가 왼쪽부터 차오름 (04 Trac:ing 67.1% · 32분 · 57.2%). 화면에 들어오면 시작해 반복
+          //   x0, y: 첫 점 왼쪽 위, d: 지름, step: 점 간격, n: 점 개수, v: 채워질 값(6.71 → 6개 + 7번째 71%), c: [채움 색, 빈 색], bg: 카드 바탕색
+          //   점 하나하나가 왼쪽에서 오른쪽으로 쓸리듯 차오르고, 다 차면 바로 다음 점이 이어서 차오름 → 전체가 한 줄기로 흐르듯 채워짐
+          //   전체 속도는 천천히 시작해 가운데서 빠르고 끝에서 다시 느려짐(ease-in-out). 다 찬 뒤 머물렀다 서서히 사라지고 다시 처음부터
+          const DT = 1.9, DHOLD = 2.6, DOUT = 0.6;
+          const tAt = x => Math.acos(1 - 2 * Math.min(1, Math.max(0, x))) / Math.PI * DT; // ease-in-out 곡선에서 진행 x에 닿는 시각
           const dotSets = (opt.page.dots || []).map(({ x0, y, d = 12, step = 19, n = 10, v, c: [on, off], bg }) => {
             const row = el('div', 'page-dots');
-            const ds = Array.from({ length: n }, (_, i) => {
+            const ds = [];
+            for (let i = 0; i < n; i++) {
               const cell = el('i', 'dot-cell'); at(cell, [x0 + step * i - 2, y - 2, d + 4, d + 4]); cell.style.background = bg; // 원래 그려진 점을 카드 바탕색으로 넉넉히 덮고
               const o = el('i', 'dot-off'); o.style.background = off; cell.append(o); // 그 위에 빈 점
-              const f = el('i', 'dot-fill'); f.style.background = on;
-              const k = Math.max(0, Math.min(1, v - i)); if (k > 0 && k < 1) f.style.clipPath = `inset(0 ${(1 - k) * 100}% 0 0)`;
-              cell.append(f); row.append(cell); return k > 0 ? f : null;
-            }).filter(Boolean);
+              const k = Math.max(0, Math.min(1, v - i));
+              if (k > 0) { const f = el('i', 'dot-fill'); f.style.background = on; cell.append(f); const s = tAt(i / v); ds.push({ f, k, s, dur: tAt((i + k) / v) - s }); }
+              row.append(cell);
+            }
             img.append(row); return ds;
           });
           if (dotSets.length) {
-            const run = () => {
-              dotSets.forEach(ds => ds.forEach(f => f.classList.remove('on')));
-              setTimeout(() => dotSets.forEach(ds => ds.forEach((f, i) => setTimeout(() => f.classList.add('on'), i * 140))), 500);
+            const all = dotSets.flat();
+            const fill = () => {
+              all.forEach(({ f }) => { f.style.transition = 'none'; f.style.opacity = 1; f.style.clipPath = 'inset(-1px 100% -1px -1px)'; });
+              void img.offsetWidth;
+              all.forEach(({ f, k, s, dur }) => { f.style.transition = `clip-path ${dur}s linear ${s}s`; f.style.clipPath = `inset(-1px ${(1 - k) * 100}% -1px -1px)`; });
+              setTimeout(() => all.forEach(({ f }) => { f.style.transition = `opacity ${DOUT}s ease`; f.style.opacity = 0; }), (DT + DHOLD) * 1000);
             };
             let started = false;
-            new IntersectionObserver((es, ob) => { if (!started && es.some(e => e.isIntersecting)) { started = true; ob.disconnect(); run(); setInterval(run, 4800); } }, { threshold: 0.4 })
+            new IntersectionObserver((es, ob) => { if (!started && es.some(e => e.isIntersecting)) { started = true; ob.disconnect(); fill(); setInterval(fill, (DT + DHOLD + DOUT + 0.35) * 1000); } }, { threshold: 0.4 })
               .observe(img.querySelector('.dot-cell'));
           }
           // scrolls: 휴대폰 화면 안에서 긴 화면이 아래로 스크롤되며 아래 콘텐츠가 보였다가 다시 위로 (스크롤·클릭 없이 반복)
