@@ -240,6 +240,19 @@
               setTimeout(() => { if (n === N) { n = 0; strip.style.transition = 'none'; strip.style.transform = 'none'; } setTimeout(step, hold * 1000); }, move * 1000 + 30); };
             setTimeout(step, hold * 1000);
           });
+          // motifs: 아이덴티티 원 모션 (04 Trac:ing) — 원본 사이트의 Scale · Overlap · Intensity 원 움직임
+          //   kind: scale(작은 원은 살짝 숨쉬고 큰 원이 커졌다 작아짐) | overlap(세 원이 벌어졌다 겹침) | intensity(원 진하기가 차례로 옅어졌다 진해짐)
+          //   cover: 원래 그림의 원을 덮는 자리(페이지 좌표), bg: 바탕색, c: [cx, cy, r, 진하기, (dx, dy)]
+          (opt.page.motifs || []).forEach(({ kind, cover, bg = '#f5f5f5', c }) => {
+            const NS = 'http://www.w3.org/2000/svg', mk = (n, a = {}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+            const wrap = el('div', 'page-motif is-' + kind); at(wrap, cover);
+            const svg = mk('svg', { viewBox: cover.join(' '), preserveAspectRatio: 'none' });
+            svg.append(mk('rect', { x: cover[0], y: cover[1], width: cover[2], height: cover[3], fill: bg }));
+            c.forEach(([cx, cy, r, a, dx = 0, dy = 0], i) => { const ci = mk('circle', { class: 'x-mc', cx, cy, r, fill: '#3988d5', 'fill-opacity': a, stroke: '#3e8ede', 'stroke-width': .4, 'stroke-dasharray': '.8 .8' });
+              ci.style.setProperty('--i', i); ci.style.setProperty('--a', a); ci.style.setProperty('--dx', dx + 'px'); ci.style.setProperty('--dy', dy + 'px'); svg.append(ci); });
+            wrap.append(svg); img.append(wrap);
+            new IntersectionObserver(es => es.forEach(en => wrap.classList.toggle('is-on', en.isIntersecting))).observe(wrap);
+          });
           // mirrors: 거울 화면 모션 (04 Trac:ing) — 원본 사이트 yflora0512.github.io/tracing 의 화면 모션을 같은 레이어 이미지·타이밍으로 옮김
           //   kind: 'home'(08:10 홈 — 홈 버튼 눌림 → 알림 · 그래프 · 막대) | 'change'(21:53 피부 변화 — 전체·이마·볼·턱 탭이 바뀌며 그래프가 움직임) | 'guide'(블러셔 진행 바)
           //   box: 화면 자리. 레이어 좌표는 원본과 같은 1151×653(guide는 638×130) 기준, --k = 화면 폭 / 기준 폭
