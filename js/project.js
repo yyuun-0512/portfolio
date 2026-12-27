@@ -168,6 +168,34 @@
             };
             setTimeout(next, steps[0][3] * 1000);
           });
+          // tabs: 휴대폰 화면 안 탭 전환 (02 컬리 좋아요 — 상품 ↔ 브랜드). 탭을 누르면 터치가 퍼지고, 밑줄이 옆 탭으로 미끄러지며
+          //   위 머리(제목·탭 글자)는 제자리에서 바뀌고 아래 목록은 옆으로 밀려 넘어감. 잠시 뒤 다른 탭을 눌러 되돌아오며 반복
+          //   heads/bodies: 두 상태의 머리(split 위)·목록(split 아래) 이미지, bar: 밑줄 {y, h, x: [A일 때, B일 때], w, c}(화면 비율), taps: 누르는 곳 [A 탭, B 탭]
+          (opt.page.tabs || []).forEach(({ box, r, over, split, heads, bodies, bar, taps, hold = 2.6, move = 0.6 }) => {
+            const wrap = el('div', 'page-tabs'); at(wrap, box);
+            wrap.style.borderRadius = `${r / box[2] * 100}% / ${r / box[3] * 100}%`;
+            const body = el('div', 'tabs-body'); body.style.top = split * 100 + '%'; wrap.append(body);
+            const bs = bodies.map((file, i) => { const p = photo(dir + file, ''); p.className = 'tabs-list'; p.decoding = 'async'; p.loading = 'eager'; p.style.transform = `translateX(${i * 100}%)`; body.append(p); return p; });
+            const hs = heads.map((file, i) => { const p = photo(dir + file, ''); p.className = 'tabs-head'; p.decoding = 'async'; p.loading = 'eager'; p.style.height = split * 100 + '%'; p.style.opacity = i ? 0 : 1; wrap.append(p); return p; });
+            const ln = el('i', 'tabs-bar'); Object.assign(ln.style, { top: bar.y * 100 + '%', height: bar.h * 100 + '%', left: bar.x[0] * 100 + '%', width: bar.w * 100 + '%', background: bar.c }); wrap.append(ln);
+            const dot = el('i', 'seq-tap'); wrap.append(dot);
+            img.append(wrap);
+            if (over) { const o = photo(dir + over[0], ''); o.className = 'page-over'; at(o, over.slice(1)); img.append(o); }
+            wrap.style.setProperty('--move', move + 's');
+            let on = 0;
+            const flip = () => {
+              const n = 1 - on, [tx, ty] = taps[n];
+              dot.style.left = tx * 100 + '%'; dot.style.top = ty * 100 + '%';
+              dot.classList.remove('go'); void dot.offsetWidth; dot.classList.add('go');
+              setTimeout(() => {
+                ln.style.transform = `translateX(${(bar.x[n] - bar.x[0]) / bar.w * 100}%)`;
+                hs[1].style.opacity = n; // 아래 A 머리는 그대로 두고 위 B 머리만 나타났다 사라짐 → 바뀌는 중에 글자가 옅어지지 않음
+                bs.forEach((p, i) => { p.style.transform = `translateX(${(i - n) * 100}%)`; });
+                on = n; setTimeout(flip, (move + hold) * 1000);
+              }, 220);
+            };
+            setTimeout(flip, hold * 1000);
+          });
           // scrolls: 휴대폰 화면 안에서 긴 화면이 아래로 스크롤되며 아래 콘텐츠가 보였다가 다시 위로 (스크롤·클릭 없이 반복)
           //   box: 화면 자리, img: 긴 화면 [파일, 원본 w, 원본 h], top: 위에 고정되는 상태 막대 [파일, 원본 높이], over: 기기 테두리, hold/down/up: 초
           (opt.page.scrolls || []).forEach(({ box, img: [file, iw, ih], top, over, hold, down, up }) => {
