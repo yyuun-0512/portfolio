@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  // 다이얼 숫자용 AG 최정호 민부리 Regular 글자 외곽선 (0–9, :) — [글자 폭, SVG 경로] (1000 단위)
+  const DIAL_GLYPHS = {"0":[682,"M341-676C169-676 70-527 70-302C70-77 169 72 341 72C513 72 612-77 612-302C612-527 513-676 341-676ZM341-616C470-616 540-491 540-302C540-113 470 12 341 12C212 12 142-113 142-302C142-491 212-616 341-616Z"],"1":[403,"M220 60L292 60L292-666L220-666C154-624 93-588 18-548L56-494C118-529 169-561 220-595Z"],"2":[518,"M37-643L47-576C94-603 157-618 219-618C316-618 378-575 378-477C378-342 296-263 23-12L23 60L469 60L469-1L101 2C365-243 451-328 451-477C451-604 358-678 221-678C159-678 92-665 37-643Z"],"3":[526,"M27-643L38-577C89-606 152-618 210-618C319-618 383-575 383-482C383-396 309-337 198-337L125-337L125-275L198-275C313-275 388-224 388-136C388-32 317 12 209 12C150 12 88 1 32-31L21 36C78 58 144 72 210 72C360 72 461-3 461-136C461-221 404-280 319-307C402-337 455-399 455-482C455-609 359-678 211-678C147-678 82-665 27-643Z"],"4":[597,"M454-159L454-666L337-666L25-156L25-101L384-101L384 60L454 60L454-101L564-101L564-159ZM384-158L100-157L386-626Z"],"5":[541,"M164-607L473-607L473-666L98-666L73-290C123-312 179-322 232-322C346-322 419-270 419-157C419-44 346 12 232 12C175 12 114-3 61-31L50 35C103 59 168 72 234 72C382 72 491-11 491-157C491-303 382-384 234-384C205-384 177-381 149-377Z"],"6":[606,"M498-579L517-643C474-667 416-678 361-678C173-678 66-522 66-273C66-59 133 72 319 72C454 72 553-18 553-155C553-292 462-384 322-384C254-384 189-362 141-325C152-507 228-618 361-618C411-618 459-607 498-579ZM139-243C179-293 249-325 316-325C416-325 480-256 480-155C480-54 416 12 316 12C182 12 143-83 139-243Z"],"7":[529,"M147 60L510-608L510-666L24-666L24-605L434-608L71 60Z"],"8":[643,"M321-678C171-678 90-600 90-491C90-414 133-353 212-324C120-295 70-226 70-136C70-15 158 72 321 72C485 72 573-15 573-136C573-226 523-295 431-324C510-353 552-414 552-491C552-600 472-678 321-678ZM321-619C428-619 480-563 480-486C480-410 428-352 321-352C215-352 163-410 163-486C163-563 215-619 321-619ZM321 13C201 13 143-52 143-140C143-229 201-292 321-292C442-292 500-229 500-140C500-52 442 13 321 13Z"],"9":[610,"M287-678C152-678 53-588 53-451C53-315 144-223 285-223C353-223 417-244 466-281C454-99 378 12 245 12C195 12 148 0 108-28L89 37C132 60 190 72 245 72C434 72 540-84 540-333C540-547 473-678 287-678ZM467-364C428-313 357-282 290-282C190-282 126-350 126-451C126-552 190-618 290-618C424-618 463-524 467-364Z"],":":[293,"M100-422L193-422L193-536L100-536ZM100 0L193 0L193-114L100-114Z"]};
   const root = document.documentElement;
   const $ = s => document.getElementById(s);
   let scale = 1;
@@ -128,12 +130,18 @@
           });
           // seqs: 워치 화면 흐름. steps[k] = [화면, 'f'(제자리 전환) | 'p'(옆으로 넘김), 전환 초, 머무는 초, 누르는 곳[x, y]?]
           // 누르는 곳이 있으면 먼저 터치가 퍼지고 0.22초 뒤 화면이 바뀜. 'f'는 새 화면을 위에 겹쳐 서서히 드러내 바뀐 부분(선택 테두리·버튼 색)만 변하는 것처럼 보임
-          (opt.page.seqs || []).forEach(({ box, r, over, imgs, steps }) => {
+          (opt.page.seqs || []).forEach(({ box, r, over, imgs, steps, tw, scan, press = [] }) => {
             const wrap = el('div', 'page-seq'); at(wrap, box);
             wrap.style.borderRadius = `${r / box[2] * 100}% / ${r / box[3] * 100}%`;
             const ims = imgs.map((file, i) => { const p = photo(dir + file, ''); p.className = 'seq-img'; p.decoding = 'async'; p.loading = 'eager'; p.style.opacity = i === steps[0][0] ? 1 : 0; wrap.append(p); return p; });
             const dot = el('i', 'seq-tap'); wrap.append(dot);
-            img.append(wrap);
+            if (tw) { dot.style.width = tw * 100 + '%'; dot.style.margin = '-' + tw * 50 + '% 0 0 -' + tw * 50 + '%'; }
+            // scan: [x, y, w, h](화면 안 비율) — 's' 단계 동안 얼굴 위로 스캔선이 위→아래로 지나감
+            let sc = null;
+            if (scan) { sc = el('div', 'seq-scan'); Object.assign(sc.style, { left: scan[0] * 100 + '%', top: scan[1] * 100 + '%', width: scan[2] * 100 + '%', height: scan[3] * 100 + '%' }); sc.append(el('i', 'seq-scan-line')); wrap.append(sc); }
+            // press: 화면 밖(페이지 기준) 버튼 [x, y, 지름] — 화면 안을 누를 때 같은 타이밍에 같이 눌림
+            const presses = press.map(([px, py, pd]) => { const p = el('i', 'page-press'); at(p, [px - pd / 2, py - pd / 2, pd, pd]); return p; });
+            img.append(wrap); presses.forEach(p => img.append(p));
             if (over) { const o = photo(dir + over[0], ''); o.className = 'page-over'; at(o, over.slice(1)); img.append(o); }
             let cur = steps[0][0], k = 0, z = 1;
             const go = (a, b, kind, dur) => {
@@ -148,8 +156,12 @@
             const next = () => {
               k = (k + 1) % steps.length;
               const [n, kind, dur, hold, tp] = steps[k];
-              if (tp) { dot.style.left = tp[0] * 100 + '%'; dot.style.top = tp[1] * 100 + '%'; dot.classList.remove('go'); void dot.offsetWidth; dot.classList.add('go'); }
-              setTimeout(() => { go(ims[cur], ims[n], kind, dur); cur = n; setTimeout(next, (dur + hold) * 1000); }, tp ? 220 : 0);
+              if (tp) { dot.style.left = tp[0] * 100 + '%'; dot.style.top = tp[1] * 100 + '%'; [dot, ...presses].forEach(e => { e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); }); }
+              setTimeout(() => {
+                if (kind === 's' && sc) { sc.style.setProperty('--d', hold + 's'); sc.classList.remove('go'); void sc.offsetWidth; sc.classList.add('go'); }
+                if (n !== cur) go(ims[cur], ims[n], kind === 's' ? 'f' : kind, dur);
+                cur = n; setTimeout(next, (dur + hold) * 1000);
+              }, tp ? 220 : 0);
             };
             setTimeout(next, steps[0][3] * 1000);
           });
@@ -170,6 +182,60 @@
             const css = document.createElement("style");
             css.textContent = `@keyframes page-scroll-${Math.round(T * 10)} { 0%, ${pct(hold)} { transform: translateY(0); animation-timing-function: cubic-bezier(.45, .05, .2, 1); } ${pct(hold + down)}, ${pct(hold * 2 + down)} { transform: translateY(-${dist}%); animation-timing-function: cubic-bezier(.45, .05, .2, 1); } 100% { transform: translateY(0); } }`;
             document.head.append(css);
+          });
+          // dials: 원형 시간 다이얼 — 작은 시간 숫자들이 원을 따라 한 칸씩 돌고, 가운데 큰 시간이 10분씩 바뀌며 반복
+          //   box: Figma 숫자 프레임 자리, c: 원 중심(box 안), r: 반지름, a: 칸당 위치 각도, t: 칸당 글자 회전, time: 시작 시간, big: 큰 시간 왼쪽 위(box 안)
+          (opt.page.dials || []).forEach(({ box, c: [cx, cy], r, a, t: ta, time, big: [bx, by], hold = 1.5, move = 0.9 }) => {
+            const NS = 'http://www.w3.org/2000/svg', mk = (n, at = {}) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); return e; };
+            const wrap = el('div', 'page-dial'); at(wrap, box);
+            const svg = mk('svg', { viewBox: `0 0 ${box[2]} ${box[3]}`, preserveAspectRatio: 'none' });
+            const defs = mk('defs'); svg.append(defs);
+            const uid = 'dg' + Math.random().toString(36).slice(2, 7);
+            Object.entries(DIAL_GLYPHS).forEach(([ch, [, d]]) => defs.append(mk('path', { id: uid + (ch === ':' ? 'c' : ch), d })));
+            const wid = (str, size) => [...str].reduce((s, ch) => s + DIAL_GLYPHS[ch][0], 0) * size / 1000;
+            const word = (g, str) => { let x = 0; [...str].forEach(ch => { g.append(mk('use', { href: '#' + uid + (ch === ':' ? 'c' : ch), x })); x += DIAL_GLYPHS[ch][0]; }); };
+            const fmt = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+            const base = +time.slice(0, 2) * 60 + +time.slice(3);
+            const pos = u => { const al = -a * u * Math.PI / 180; return [cx + r * Math.cos(al), cy - r * Math.sin(al), ta * u]; };
+            // 원래 그림의 숫자 가리개 (흰 바탕)
+            const cover = mk('g', { fill: '#fff' }); svg.append(cover);
+            for (let k = -8; k <= 8; k++) { if (!k) continue; const [x, y, rot] = pos(k), w = wid(fmt(base + k * 10), 12.5) + 6;
+              cover.append(mk('rect', { x: -w / 2, y: -9.5, width: w, height: 19, transform: `translate(${x} ${y}) rotate(${rot})` })); }
+            cover.append(mk('rect', { x: bx - 2, y: by - 1, width: wid(time, 26) + 5, height: 36 }));
+            // 작은 숫자 17개 + 큰 숫자 2개(지금/다음)
+            const small = [], ring = mk('g', { fill: '#99a3ab' }); svg.append(ring);
+            for (let k = -8; k <= 8; k++) { const o = mk('g'), inner = mk('g'); o.append(inner); ring.append(o); small.push({ k, o, inner, txt: '' }); }
+            const bigs = [0, 1].map(() => { const g = mk('g', { fill: '#3e8ede' }), inner = mk('g', { transform: `scale(${26 / 1000})` }); g.append(inner); svg.append(g); return { g, inner, txt: '' }; });
+            wrap.append(svg); img.append(wrap);
+            const setTxt = (o, str, size) => { if (o.txt === str) return; o.txt = str; o.inner.replaceChildren(); word(o.inner, str); o.w = wid(str, size); };
+            const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+            const T = hold + move; let t0 = performance.now(), on = true;
+            new IntersectionObserver(es => es.forEach(en => { on = en.isIntersecting; if (on) requestAnimationFrame(tick); })).observe(wrap);
+            const tick = now => {
+              if (!on) return;
+              const t = (now - t0) / 1000, n = Math.floor(t / T), p = ease(Math.min(1, Math.max(0, (t - n * T - hold) / move)));
+              small.forEach(s => { const u = s.k - p, [x, y, rot] = pos(u); setTxt(s, fmt(base + (n + s.k) * 10), 12.5);
+                const au = Math.abs(u), op = Math.min(1, Math.max(0, (au - .45) / .55));
+                s.inner.setAttribute('transform', `translate(${-s.w / 2} 4.5) scale(${12.5 / 1000})`);
+                s.o.setAttribute('transform', `translate(${x} ${y}) rotate(${rot})`); s.o.setAttribute('opacity', op); });
+              bigs.forEach((b, i) => { setTxt(b, fmt(base + (n + i) * 10), 26); const v = i ? p : 1 - p;
+                b.g.setAttribute('transform', `translate(${bx} ${by + 26 + (i ? (1 - p) * 10 : -p * 10)})`); b.g.setAttribute('opacity', v); });
+              requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+          // cars: 카드 캐러셀 — 카드들이 한 칸씩 왼쪽으로 넘어가며 끝없이 반복 (box: 보이는 칸, x0: 첫 카드 x(box 안), y: 카드 y, w/h: 카드 크기, gap: 카드 간격)
+          (opt.page.cars || []).forEach(({ box, bg, imgs, x0, y, w: cw, h: ch, gap, hold = 2.4, move = 0.9 }) => {
+            const wrap = el('div', 'page-car'); at(wrap, box); wrap.style.background = bg;
+            const strip = el('div', 'page-car-strip'); wrap.append(strip);
+            const N = imgs.length;
+            for (let j = 0; j < N * 2; j++) { const p = photo(dir + imgs[j % N], ''); p.decoding = 'async';
+              Object.assign(p.style, { left: (x0 + j * gap) / box[2] * 100 + '%', top: y / box[3] * 100 + '%', width: cw / box[2] * 100 + '%', height: ch / box[3] * 100 + '%' }); strip.append(p); }
+            img.append(wrap);
+            let n = 0;
+            const step = () => { n++; strip.style.transition = `transform ${move}s cubic-bezier(.65, 0, .35, 1)`; strip.style.transform = `translateX(${-n * gap / box[2] * 100}%)`;
+              setTimeout(() => { if (n === N) { n = 0; strip.style.transition = 'none'; strip.style.transform = 'none'; } setTimeout(step, hold * 1000); }, move * 1000 + 30); };
+            setTimeout(step, hold * 1000);
           });
           // vids 여섯째 칸(선택): { r: 모서리, over: [파일, x, y, w, h] 영상 위 기기 테두리(투명 PNG),
           //   toggle: { box, knob: [x, y, w, h](box 안), imgs: [A 글자, B 글자], at: 초 } — 영상 재생 시간에 맞춰 바뀌는 일간/주간 토글 (at초부터 끝까지 B)
