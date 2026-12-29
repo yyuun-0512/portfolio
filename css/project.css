@@ -106,15 +106,11 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-fx img.fx-swtext { position: absolute; display: block; }
 
 /* 썸네일 아래 정보 네 칸 (Figma 284:3842): 제목 y180 · 썸네일 236–771 · 항목 이름 y843 · 내용 y872
-   칸 간격을 일정하게: 사진 칸(926)을 4등분 → 0 · 231.5 · 463 · 694.5 (463 = 설명 카드 반 칸 선과 같은 줄) */
+   네 칸을 사진 폭에 맞춰 벌리지 않고, 글자 끝에서 다음 칸까지 같은 간격(64)으로 붙여 놓음 */
 .project.has-facts { top: 183.5px; }   /* 위아래 여백 183.5로 같게 (블록 713 = 제목 y183.5 ~ 내용 y896.5) */
 .project.has-facts .project-meta { display: none; }
-.project-facts { position: relative; height: 50px; margin: 72px 0 0; white-space: nowrap; }
-.project-facts .fact { position: absolute; top: 0; }
-.project-facts .fact:nth-child(1) { left: 0; }
-.project-facts .fact:nth-child(2) { left: 231.5px; }
-.project-facts .fact:nth-child(3) { left: 463px; }
-.project-facts .fact:nth-child(4) { left: 694.5px; }
+.project-facts { position: relative; display: flex; column-gap: 64px; height: 50px; margin: 72px 0 0; white-space: nowrap; }
+.project-facts .fact { position: static; }
 .project-facts dt, .project-facts dd { margin: 0; }
 .project-facts dd { margin-top: 8px; }
 .is-shown .project-facts .fact:nth-child(2) .line { transition-delay: .06s; }
