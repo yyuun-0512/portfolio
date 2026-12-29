@@ -649,12 +649,12 @@
     h2.append(nextTitle);
     label.append(el('span', 'no', next.no), h2);
     const meta = el('footer', 'project-meta');
-    const back = el('a', 'project-back', 'ALL WORK'); back.href = 'work.html#all';
+    // ALL WORK 링크는 뺌 (NEXT만 남김)
     // 아래 NEXT도 위 제목과 같은 다음 프로젝트로 (한 칸 건너뛰지 않게)
     const nn = el('a', 'project-next', `NEXT  ${next.no}`); nn.href = 'project.html?id=' + next.no;
     nn.dataset.cursor = 'detail-dark';
     nn.setAttribute('aria-label', `다음 프로젝트: ${next.no} ${next.title}`);
-    meta.append(el('span', 'no', next.year), el('span', 'title', next.cat), back, nn);
+    meta.append(el('span', 'no', next.year), el('span', 'title', next.cat), nn);
     up.append(label, meta);
     content.append(up);
   }
