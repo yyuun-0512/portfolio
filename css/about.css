@@ -60,13 +60,9 @@ body:not(.is-ready) .about-board { visibility: hidden; }
 .about-hist.is-in .about-hist-group:nth-child(2), .about-rows.is-in .about-row:nth-child(2) { transition-delay: .12s; }
 .about-hist.is-in .about-hist-group:nth-child(3), .about-rows.is-in .about-row:nth-child(3) { transition-delay: .24s; }
 
-/* ── 01 소개: 이름 | 소개 글 ── */
-.about-intro { display: grid; grid-template-columns: 200px 1fr; align-items: start; }
-.about-intro > .about-label { grid-column: 1 / -1; }
-.about-intro > .about-name { grid-column: 1; grid-row: 2 / span 3; }
-.about-intro > .about-caps:not(.about-field) { grid-column: 2; grid-row: 2; }
-.about-intro > .about-text { grid-column: 2; grid-row: 3; }
-.about-intro > .about-field { grid-column: 2; grid-row: 4; }
+/* ── 01 소개: 이름 아래로 줄을 바꿔 소개 글 (CONTACT와 같은 배치) ── */
+.about-intro { display: block; }
+.about .about-name + .about-caps { margin-top: 24px; }   /* 이름 ↔ 소개 글 사이 여백 (CONTACT도 같음) */
 .about .about-name { font-size: 18px; line-height: 23.4px; }
 .about-name .m:first-child { font-weight: 500; }
 .about .about-field { margin-top: 40px; }
