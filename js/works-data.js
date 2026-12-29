@@ -25,6 +25,8 @@ window.WORKS = [
     ] },
   { no: '02', year: '2026', cat: 'UI/UX',    title: '매일을 나답게 더 좋은 취향의 발견, 뷰티 컬리',
     cover: KURLY + 'cover.jpg',
+    // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE) — Figma Section 23(645:9279)
+    facts: [['TERMS', 'APR–MAY, 2026'], ['TYPE', 'UI/UX'], ['TOOLS', 'Figma, Illustrator'], ['ROLE', 'All, Personal Project']],
     // 상세: Figma "VERSO — Flower Carrier Dieline" 파일 Kurly_최종(512:27053, 926×9222)을 그대로 — 4배 이미지 10조각(p1–p10) + Figma 안의 영상 원본.
     // 이전 k2–k13 구성은 assets/work/kurly/ 에 그대로 남아 있음
     detail: [
@@ -75,6 +77,8 @@ window.WORKS = [
     ] },
   { no: '04', year: '2026', cat: 'UI/UX',    title: '매일을 쉽게 나답게, Trac:ing',
     cover: TRACING + 'cover.jpg',
+    // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE) — Figma Section 23(645:9279)
+    facts: [['TERMS', 'JUN–NOV, 2026'], ['TYPE', 'UI/UX'], ['TOOLS', 'Figma, Claude, Midjourney'], ['ROLE', 'All, Personal Project']],
     // 상세: Figma "VERSO — Flower Carrier Dieline" 파일 Tracing 최종(465:5171, 926×10486)을 그대로 — 3배 이미지 10조각(p1–p10) + Figma 영상·모션.
     // 이전 e1–e18 구성은 assets/work/tracing/ 에 그대로 남아 있음
     detail: [
@@ -105,18 +109,24 @@ window.WORKS = [
   { no: '05', year: '2026', cat: 'BRANDING', title: '차와 제주가 선사하는 삶의 아름다움, 오셜록' },
   { no: '06', year: '2026', cat: 'BRANDING', title: 'SAY IT WITHOUT WORDS, VERSO',
     cover: VERSO + 'cover.jpg',
+    // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE) — Figma Section 23(645:9279)
+    facts: [['TERMS', 'NOV–DEC, 2026'], ['TYPE', 'BRANDING'], ['TOOLS', 'Figma, Claude, Midjourney'], ['ROLE', 'All, Personal Project']],
     detail: [
       [[VERSO + 'v1.jpg', 'VERSO 브랜드 소개 — 꽃이 지닌 말 없는 언어'], [VERSO + 'v2.jpg', '브랜드 핵심 가치 — MEANING · CURATION · EXPRESSION'], [VERSO + 'v3.jpg', '디자인 확장 — Duality · Unspoken · Expression', 0, { draw: true }], [VERSO + 'v4.jpg', 'SAY IT WITHOUT WORDS 로고']],
       [[VERSO + 'v5.jpg', 'VERSO 심볼과 로고타입 그리드'], [VERSO + 'v6.jpg', '심볼 패턴', 574], [VERSO + 'v7.jpg', '컬러 시스템 #A79BC8 · #EEE3A5 · #F8F7F4'], [VERSO + 'v8.jpg', '명함과 포장지 목업'], [VERSO + 'v9.jpg', '쇼핑백 패키지'], [VERSO + 'v10.jpg', '쇼핑백 거리 목업']]
     ] },
   { no: '07', year: '2026', cat: 'GRAPHIC',  title: '안상수체 2012, 네모틀 밖의 이야기',
     cover: TYPE + 'cover.jpg',
+    // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE) — Figma Section 23(645:9279)
+    facts: [['TERMS', 'NOV–DEC, 2026'], ['TYPE', 'GRAPHIC'], ['TOOLS', 'Figma, Claude, Midjourney'], ['ROLE', 'All, Personal Project']],
     detail: [
       [[TYPE + 'h1.jpg', 'Beyond the Square — 안상수체 2012 타이포그래피 에세이'], [TYPE + 'an2.jpg', '안상수체 2012 — AGAhnSangSoo2012']],
       [[TYPE + 'an3.jpg', '굵기 변화 — 틀을 벗어나, 글자 본연의 모습으로'], [TYPE + 'an4.jpg', '자소의 구조와 비례 — 서로 다른 형태, 하나의 리듬'], [TYPE + 'an5.jpg', '탈네모틀 — 자간 행간 사이사이']]
     ] },
   { no: '08', year: '2026', cat: 'GRAPHIC',  title: 'HAND DRIP COFFEE 아이콘 디자인',
     cover: COFFEE + 'cover.jpg',
+    // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE) — Figma Section 23(645:9279)
+    facts: [['TERMS', 'APR–MAY, 2026'], ['TYPE', 'GRAPHIC'], ['TOOLS', 'Figma, Illustrator'], ['ROLE', 'All, Personal Project']],
     detail: [
       [[COFFEE + 'h1.jpg', '핸드드립 커피가 한 방울씩 떨어지는 순간에서 받은 영감'], [COFFEE + 'h2.jpg', 'VISUAL TRANSLATION — 추출의 간격과 리듬을 선과 여백으로'], [COFFEE + 'h3.jpg', '아이콘 규칙 — Corner & line gap · Line interval']],
       [[COFFEE + 'h4.jpg', 'Grinder · Dripper · Kettle 아이콘', 0, { draw: true }], [COFFEE + 'h5.jpg', '핸드드립 도구 아이콘 세트'], [COFFEE + 'h6.mp4', 'How to make drip coffee — Scoop · Grind · Transfer → Pour · Brew · Serve', 0, { steps: { steps: ['h6-overlay.png', 'h7-overlay.png'], hold: 2.6, fade: 0.9, keep: [70, 34] } }]]
