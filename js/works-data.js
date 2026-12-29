@@ -111,24 +111,35 @@ window.WORKS = [
     cover: VERSO + 'cover.jpg',
     // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE) — Figma Section 23(645:9279)
     facts: [['TERMS', 'NOV–DEC, 2026'], ['TYPE', 'BRANDING'], ['TOOLS', 'Figma, Claude, Midjourney'], ['ROLE', 'All, Personal Project']],
-    detail: [
-      [[VERSO + 'v1.jpg', 'VERSO 브랜드 소개 — 꽃이 지닌 말 없는 언어'], [VERSO + 'v2.jpg', '브랜드 핵심 가치 — MEANING · CURATION · EXPRESSION'], [VERSO + 'v3.jpg', '디자인 확장 — Duality · Unspoken · Expression', 0, { draw: true }], [VERSO + 'v4.jpg', 'SAY IT WITHOUT WORDS 로고']],
-      [[VERSO + 'v5.jpg', 'VERSO 심볼과 로고타입 그리드'], [VERSO + 'v6.jpg', '심볼 패턴', 574], [VERSO + 'v7.jpg', '컬러 시스템 #A79BC8 · #EEE3A5 · #F8F7F4'], [VERSO + 'v8.jpg', '명함과 포장지 목업'], [VERSO + 'v9.jpg', '쇼핑백 패키지'], [VERSO + 'v10.jpg', '쇼핑백 거리 목업']]
-    ] },
+    // 상세: Tracing·MOA(Figma _최종)처럼 섹션마다 회색 설명 카드(463×179, 오른쪽/왼쪽 번갈아) → 이미지. 글만 있던 v1은 첫 카드로 옮김
+    detail: [[
+      [VERSO + 'card-bg.jpg', "Background — VERSO는 꽃이 지닌 말 없는 언어에서 영감을 받아, 꽃 한 송이에 담긴 숨은 의미를 전하는 플라워 브랜드입니다. 꽃말을 이해하고 메시지를 발견하는 Meaning, 메시지를 가장 잘 전달하는 꽃을 선별하는 Curation, 선택한 꽃을 통해 말하지 않고 마음을 전달하는 Expression을 핵심 가치로, 말로 다 전하지 못한 마음을 표현합니다.", 0, { card: 'r' }], [VERSO + 'v2.jpg', '브랜드 핵심 가치 — MEANING · CURATION · EXPRESSION'],
+      [VERSO + 'card-de.jpg', "Design Expansion — 브랜드의 핵심 가치를 세 가지 형태로 확장했습니다. 두 곡선이 엇갈려 하나를 이루듯 꽃 너머에 존재하는 또 다른 마음을 담은 Duality, 직접적으로 전하지 못한 마음을 괄호 속 여백으로 담아낸 Unspoken, 마음을 대신 전하는 꽃을 형상화한 Expression이 VERSO의 그래픽 언어가 됩니다.", 0, { card: 'l' }], [VERSO + 'v3.jpg', '디자인 확장 — Duality · Unspoken · Expression', 0, { draw: true }],
+      [VERSO + 'card-logo.jpg', "Logo — Design Expansion의 곡선에서 출발한 심볼과 가늘고 섬세한 로고타입을 그리드 위에서 다듬어, 꽃의 우아함과 말 없는 여백을 담았습니다. ‘SAY IT WITHOUT WORDS’ 슬로건과 함께 쓰여 말로 다 하지 못한 마음을 조용히 전하는 브랜드의 인상을 완성합니다.", 0, { card: 'r' }], [VERSO + 'v4.jpg', 'SAY IT WITHOUT WORDS 로고'], [VERSO + 'v5.jpg', 'VERSO 심볼과 로고타입 그리드'],
+      [VERSO + 'card-pat.jpg', "Pattern — 심볼을 일정한 간격으로 반복해 브랜드 패턴을 만들었습니다. 라벤더와 아이보리 두 가지 바탕으로 포장지와 패키지 곳곳에 쓰여, 꽃을 감싸는 모든 면에서 VERSO를 알아볼 수 있게 합니다.", 0, { card: 'l' }], [VERSO + 'v6.jpg', '심볼 패턴', 574],
+      [VERSO + 'card-col.jpg', "Color — 꽃의 은은한 빛을 담은 라벤더 #A79BC8을 메인 컬러로, 부드러운 옐로 #EEE3A5와 따뜻한 아이보리 #F8F7F4를 보조 컬러로 사용해 차분하면서도 다정한 브랜드의 톤을 표현했습니다.", 0, { card: 'r' }], [VERSO + 'v7.jpg', '컬러 시스템 #A79BC8 · #EEE3A5 · #F8F7F4'],
+      [VERSO + 'card-app.jpg', "Application — 명함과 포장지, 플라워 캐리어 쇼핑백에 아이덴티티를 적용했습니다. 꽃을 감싸 손에 드는 순간부터 받는 사람에게 건네기까지, 말 대신 꽃으로 마음을 전하는 VERSO의 경험이 자연스럽게 이어지도록 디자인했습니다.", 0, { card: 'l' }], [VERSO + 'v8.jpg', '명함과 포장지 목업'], [VERSO + 'v9.jpg', '쇼핑백 패키지'], [VERSO + 'v10.jpg', '쇼핑백 거리 목업']
+    ]] },
   { no: '07', year: '2026', cat: 'GRAPHIC',  title: '안상수체 2012, 네모틀 밖의 이야기',
     cover: TYPE + 'cover.jpg',
     // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE) — Figma Section 23(645:9279)
     facts: [['TERMS', 'NOV–DEC, 2026'], ['TYPE', 'GRAPHIC'], ['TOOLS', 'Figma, Claude, Midjourney'], ['ROLE', 'All, Personal Project']],
-    detail: [
-      [[TYPE + 'h1.jpg', 'Beyond the Square — 안상수체 2012 타이포그래피 에세이'], [TYPE + 'an2.jpg', '안상수체 2012 — AGAhnSangSoo2012']],
-      [[TYPE + 'an3.jpg', '굵기 변화 — 틀을 벗어나, 글자 본연의 모습으로'], [TYPE + 'an4.jpg', '자소의 구조와 비례 — 서로 다른 형태, 하나의 리듬'], [TYPE + 'an5.jpg', '탈네모틀 — 자간 행간 사이사이']]
-    ] },
+    // 상세: Tracing처럼 설명 카드 → 이미지. 글만 있던 h1은 첫 카드로 옮김
+    detail: [[
+      [TYPE + 'card-bg.jpg', "Background — 한글의 정형화된 네모틀에서 벗어난 안상수체 2012의 조형적 특성에 주목하여, 자소의 형태와 비례, 글자 사이의 여백을 탐구합니다. 한글의 구조적 자유로움과 비정형적 리듬을 타이포그래피 에세이로 재해석하여 글자가 지닌 시각적 표현 가능성을 확장합니다.", 0, { card: 'r' }], [TYPE + 'an2.jpg', '안상수체 2012 — AGAhnSangSoo2012'],
+      [TYPE + 'card-wt.jpg', "Weight — 같은 문장을 여러 굵기로 반복해 안상수체 2012의 굵기 변화를 보여 줍니다. 틀을 벗어나 글자 본연의 모습으로 돌아간 형태가 굵기에 따라 어떻게 달라지는지 한눈에 비교할 수 있도록 구성했습니다.", 0, { card: 'l' }], [TYPE + 'an3.jpg', '굵기 변화 — 틀을 벗어나, 글자 본연의 모습으로'],
+      [TYPE + 'card-st.jpg', "Structure — ‘라’와 같은 글자를 크게 펼쳐 자소의 구조와 비례를 분석했습니다. 서로 다른 형태의 자소가 네모틀 없이 모여 하나의 리듬을 이루는 방식을 기준선과 함께 보여 줍니다.", 0, { card: 'r' }], [TYPE + 'an4.jpg', '자소의 구조와 비례 — 서로 다른 형태, 하나의 리듬'],
+      [TYPE + 'card-bs.jpg', "Beyond the Square — 탈네모틀 글자가 만들어 내는 자간과 행간 사이사이의 여백을 지면 위에 배치했습니다. 고르지 않은 여백이 오히려 글을 읽는 리듬이 되어, 네모틀 밖에서 확장되는 한글의 표현 가능성을 보여 줍니다.", 0, { card: 'l' }], [TYPE + 'an5.jpg', '탈네모틀 — 자간 행간 사이사이']
+    ]] },
   { no: '08', year: '2026', cat: 'GRAPHIC',  title: 'HAND DRIP COFFEE 아이콘 디자인',
     cover: COFFEE + 'cover.jpg',
     // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE) — Figma Section 23(645:9279)
     facts: [['TERMS', 'APR–MAY, 2026'], ['TYPE', 'GRAPHIC'], ['TOOLS', 'Figma, Illustrator'], ['ROLE', 'All, Personal Project']],
-    detail: [
-      [[COFFEE + 'h1.jpg', '핸드드립 커피가 한 방울씩 떨어지는 순간에서 받은 영감'], [COFFEE + 'h2.jpg', 'VISUAL TRANSLATION — 추출의 간격과 리듬을 선과 여백으로'], [COFFEE + 'h3.jpg', '아이콘 규칙 — Corner & line gap · Line interval']],
-      [[COFFEE + 'h4.jpg', 'Grinder · Dripper · Kettle 아이콘', 0, { draw: true }], [COFFEE + 'h5.jpg', '핸드드립 도구 아이콘 세트'], [COFFEE + 'h6.mp4', 'How to make drip coffee — Scoop · Grind · Transfer → Pour · Brew · Serve', 0, { steps: { steps: ['h6-overlay.png', 'h7-overlay.png'], hold: 2.6, fade: 0.9, keep: [70, 34] } }]]
-    ] }
+    // 상세: Tracing처럼 설명 카드 → 이미지. 글만 있던 h1은 첫 카드로 옮김
+    detail: [[
+      [COFFEE + 'card-bg.jpg', "Background — 핸드드립 커피가 한 방울씩 떨어지는 순간에서 영감을 받아, 방울 사이의 간격을 선과 여백의 조형적 언어로 풀어냈습니다. 추출 과정에서 느껴지는 여유와 리듬을 담아 핸드드립 도구를 간결하고 일관된 아이콘으로 표현합니다.", 0, { card: 'r' }], [COFFEE + 'h2.jpg', 'VISUAL TRANSLATION — 추출의 간격과 리듬을 선과 여백으로'],
+      [COFFEE + 'card-rule.jpg', "Icon Rule — 모든 아이콘은 같은 규칙으로 그렸습니다. 모서리는 5px과 10px 두 가지 라운드로 맞추고, 선의 끝을 의도적으로 끊어 낸 Line gap과 김이 오르는 선의 간격인 Line interval을 일정하게 유지해 세트 전체에 같은 리듬이 흐르도록 했습니다.", 0, { card: 'l' }], [COFFEE + 'h3.jpg', '아이콘 규칙 — Corner & line gap · Line interval'],
+      [COFFEE + 'card-set.jpg', "Icon Set — Grinder, Dripper, Kettle을 시작으로 Scales, Filter, Server, Tamper, Beans까지 핸드드립에 쓰이는 도구를 같은 그리드 위에서 그려, 간결하고 일관된 아이콘 세트로 완성했습니다.", 0, { card: 'r' }], [COFFEE + 'h4.jpg', 'Grinder · Dripper · Kettle 아이콘', 0, { draw: true }], [COFFEE + 'h5.jpg', '핸드드립 도구 아이콘 세트'],
+      [COFFEE + 'card-how.jpg', "How to Make — 완성한 아이콘으로 핸드드립 커피를 내리는 과정을 Scoop, Grind, Transfer, Pour, Brew, Serve 여섯 단계로 정리했습니다. 추출 영상 위에 단계별 아이콘과 설명이 차례로 나타나도록 구성했습니다.", 0, { card: 'l' }], [COFFEE + 'h6.mp4', 'How to make drip coffee — Scoop · Grind · Transfer → Pour · Brew · Serve', 0, { steps: { steps: ['h6-overlay.png', 'h7-overlay.png'], hold: 2.6, fade: 0.9, keep: [70, 34] } }]
+    ]] }
 ];
