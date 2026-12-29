@@ -77,7 +77,7 @@
     transform: none;
   }
   .about .m { overflow-x: visible; overflow-y: clip; }   /* 긴 줄이 화면 폭보다 조금 넓어도 옆이 잘리지 않게 (위아래 마스크는 그대로) */
-  .about-sec + .about-sec { margin-top: 140px; }
+  .about-sec + .about-sec { margin-top: 96px; }   /* CONTACT와 같은 간격 */
   .about-intro, .about-approach, .about-hist, .about-rows { width: auto; }
   .about-foot { width: auto; margin-top: 140px; }
   .about-label { margin-bottom: 40px; }
