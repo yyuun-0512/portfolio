@@ -47,7 +47,7 @@ body:not(.is-ready) .about-board { visibility: hidden; }
 
 /* ── 공통 칸: 폭 1166 = 250(소제목) | 200(날짜 · 짧은 말) | 나머지(본문) — 프로젝트 사진 칸(1166)과 같은 폭 ── */
 .about-intro, .about-approach, .about-hist, .about-rows { width: 1166px; }   /* 오른쪽 마진 24 */
-.about-sec + .about-sec { margin-top: 320px; }
+.about-sec + .about-sec { margin-top: 160px; }   /* CONTACT와 같은 간격 */
 
 /* 칸마다 위 1px 선이 왼쪽에서 그려지며 나타남 (이력 · 작업 방식 · 컨셉 모두 같은 줄 모양) */
 .about-hist-group, .about-step, .about-rows .about-row {
@@ -90,7 +90,7 @@ body:not(.is-ready) .about-board { visibility: hidden; }
 .about-row::before { content: none; }
 
 /* ── 바닥 ── */
-.about-foot { position: relative; width: 1166px; height: 20px; margin-top: 240px; font-size: 15px; line-height: 19.5px; letter-spacing: .04em; }
+.about-foot { position: relative; width: 1166px; height: 20px; margin-top: 160px; font-size: 15px; line-height: 19.5px; letter-spacing: .04em; }
 .about-foot > * { position: absolute; top: 0; }
 .about-top { right: 0; color: inherit; text-decoration: none; }
 .about-top:hover .ln, .about-top:focus-visible .ln { text-decoration: underline; text-underline-offset: 3px; }
