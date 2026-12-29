@@ -220,7 +220,7 @@ body:not(.is-ready) .stage { visibility: hidden; }
 
 /* ── 삼각형 톤 컨트롤 ── */
 .tone {
-  position: absolute; left: 1824px; top: 23px; width: 56px; height: 56px;
+  position: absolute; left: 1840px; top: 23px; width: 56px; height: 56px;   /* 오른쪽 여백 24 = 왼쪽 ©2026 여백과 같음 */
   transform-origin: 100% 0;              /* 오른쪽 위 꼭짓점 기준으로 커짐 */
   transition: transform 400ms var(--ease-out);
 }
