@@ -52,11 +52,11 @@ body:not(.is-ready) .about-board { visibility: hidden; }
 /* 칸마다 위 1px 선이 왼쪽에서 그려지며 나타남 (이력 · 작업 방식 · 컨셉 모두 같은 줄 모양) */
 .about-hist-group, .about-step, .about-rows .about-row {
   display: grid; align-items: start; padding: 14px 0 16px; font-size: 15px; line-height: 19.5px;
-  background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 0;
+  background-image: linear-gradient(currentColor, currentColor); background-size: 0 var(--hair, 1px); background-repeat: no-repeat; background-position: 0 var(--hy, 0px);   /* 굵기 · 위치는 js/hairline.js가 화면 1px에 맞춤 */
   transition: background-size 1.2s cubic-bezier(.65, .05, .36, 1);
 }
 .about-hist-group + .about-hist-group, .about-step + .about-step, .about-row + .about-row { margin-top: 12px; }
-.about-hist.is-in .about-hist-group, .about-step.is-in, .about-rows.is-in .about-row { background-size: 100% 1px; }
+.about-hist.is-in .about-hist-group, .about-step.is-in, .about-rows.is-in .about-row { background-size: 100% var(--hair, 1px); }
 .about-hist.is-in .about-hist-group:nth-child(2), .about-rows.is-in .about-row:nth-child(2) { transition-delay: .12s; }
 .about-hist.is-in .about-hist-group:nth-child(3), .about-rows.is-in .about-row:nth-child(3) { transition-delay: .24s; }
 
