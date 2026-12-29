@@ -1,8 +1,8 @@
 /* ── 프로젝트 상세 (임시) ──
    카드(377×532, x960)에서 들어오면 사진이 오른쪽으로 넓어지며(920px) 이어지는 느낌 */
 .project-page .brand { left: 24px; top: 509px; }
-/* 사진 칸: WORK 목록과 같은 x970에서 시작 ~ 1896 (오른쪽 마진 24) · 폭 926 */
-.project { position: absolute; left: 970px; top: 297px; width: 926px; font-size: 16px; line-height: 21px; }
+/* 사진 칸: x730 ~ 1896 (오른쪽 마진 24) · 폭 1166 (2026-12-29 · 이전 926/x970 → backup/2026-12-29-926-final) */
+.project { position: absolute; left: 730px; top: 227.5px; width: 1166px; font-size: 16px; line-height: 21px; }
 .project .mask { display: block; overflow: hidden; height: 21px; }
 .project .line { display: block; transform: translateY(100%); transition: transform 1s cubic-bezier(.87, 0, .13, 1); }
 .is-shown .project .line { transform: none; }
@@ -13,7 +13,7 @@
 .project-label .title { position: absolute; left: 54px; top: 2px; margin: 0; font: inherit; }
 
 .project-visual {
-  position: relative; width: 926px; height: 535px; overflow: hidden; background: #d9d9d9;
+  position: relative; width: 1166px; height: 674px; overflow: hidden; background: #d9d9d9;
   clip-path: inset(0 59.3% 0 0);                  /* 처음엔 카드 폭(377px)만 보이다가 넓어짐 */
   transition: clip-path 1.2s cubic-bezier(.87, 0, .13, 1) .1s;
 }
@@ -47,11 +47,11 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 .project-more[hidden] { display: none; }
 .project-more-inner {
   position: absolute; left: 50%; top: 0; width: 1920px;
-  padding: 0 0 200px 970px;                           /* 첫 화면 끝에서 바로 시작 · 본문 x970 (WORK 목록과 같은 줄) */
+  padding: 0 0 200px 730px;                           /* 첫 화면 끝에서 바로 시작 · 본문 x730 (사진 칸과 같은 줄) */
   transform: translateX(-50%) scale(var(--scale)); transform-origin: 50% 0;
   font-size: 16px; line-height: 21px; font-weight: 400;
 }
-.project-content { display: flex; flex-direction: column; gap: 40px; width: 926px; }   /* 묶음 사이도 40 — 01–04(Figma _최종 한 장)처럼 끊김 없이 같은 간격으로 이어짐 */
+.project-content { display: flex; flex-direction: column; gap: 40px; width: 1166px; }   /* 묶음 사이도 40 — 01–04(Figma _최종 한 장)처럼 끊김 없이 같은 간격으로 이어짐 */
 .project-group { display: flex; flex-direction: column; gap: 40px; }                     /* 묶음 안 40 */
 .project-shot { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 920 / 532); object-fit: cover; background: #d9d9d9; }   /* 원본 920 기준 비율 그대로 크게 */
 
@@ -107,7 +107,7 @@ body.project-page.has-more { overflow-x: hidden; overflow-y: auto; height: auto;
 
 /* 썸네일 아래 정보 네 칸 (Figma 284:3842): 제목 y180 · 썸네일 236–771 · 항목 이름 y843 · 내용 y872
    네 칸: 첫 칸은 사진 왼쪽 끝, 마지막 칸 글자 끝은 사진 오른쪽 끝에 맞추고 칸 사이(글자 끝 ~ 다음 칸)는 모두 같은 간격 */
-.project.has-facts { top: 183.5px; }   /* 위아래 여백 183.5로 같게 (블록 713 = 제목 y183.5 ~ 내용 y896.5) */
+.project.has-facts { top: 114px; }   /* 위아래 여백을 같게 (블록 852 = 제목 y114 ~ 내용 y966) */
 .project.has-facts .project-meta { display: none; }
 .project-facts { position: relative; display: flex; justify-content: space-between; height: 50px; margin: 72px 0 0; white-space: nowrap; }
 .project-facts .fact { position: static; }
