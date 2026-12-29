@@ -12,6 +12,8 @@ const TRACING = 'assets/work/tracing/';   // Figma "VERSO — Flower Carrier Die
 window.WORKS = [
   { no: '01', year: '2026', cat: 'UI/UX',    title: '새로운 소설형 적금의 시작, MOA',
     cover: MOA + 'cover.jpg',
+    // 썸네일 아래 정보 (TERMS · TYPE · TOOLS · ROLE) — Figma Section 25(681:7103)
+    facts: [['TERMS', 'JUN–NOV, 2026'], ['TYPE', 'UI/UX'], ['TOOLS', 'Figma, Claude, Midjourney'], ['ROLE', 'Icon, UI/UX Design']],
     // 상세: Figma "VERSO — Flower Carrier Dieline" 파일 moa_최종(613:28007, 926×8256)을 그대로 — 4배 이미지 8조각(p1–p8) + Figma 안의 영상 원본.
     // 영상 원본(바탕화면 Kaywon/2026/moa, Figma 영상과 SHA-1 일치): 인터뷰 타이핑(it) · 리스트 선택(ls) · 목표 진행(gp) · 바텀시트 스크롤(bs) · 스크랩 스위치(sc) · 응원 메시지(cm) · 응원 카드 슬라이딩(cc)
     // 이전 m1–m7 구성은 assets/work/moa/ 에 그대로 남아 있음
