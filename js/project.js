@@ -631,6 +631,8 @@
         img.classList.add('project-shot');
         img.width = 920; img.height = h || 532;
         if (h) img.style.setProperty("--ar", `920 / ${h}`);   // 폭에 맞춰 같은 비율로 (데스크톱 926 · 모바일 화면 폭)
+        // card: 'l' | 'r' — Tracing·MOA(Figma _최종)처럼 섹션 앞에 놓는 회색 설명 카드(463×179, 4배 이미지). 칸 절반 폭으로 왼쪽/오른쪽에 붙음
+        if (opt?.card) { img.classList.add('project-note', 'is-' + opt.card); img.width = 463; img.height = 179; img.style.setProperty('--ar', '463 / 179'); }
         g.append(img);
       });
       content.append(g);
