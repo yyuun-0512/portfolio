@@ -152,7 +152,6 @@
   .project-more-inner { padding-bottom: 28px; }
   .project-content { gap: 64px; }
   .project-upnext { padding-top: 24px; border-top: 1px solid currentColor; }
-  .project-group.project-upnext { width: auto; margin-left: 0; }
   .project-upnext .project-label .title { top: 24px; }
   /* 연락처: 줄과 © 2026 사이 간격, © 2026 줄은 화면 맨 아래 */
   .contact-list { margin-bottom: 64px; }
