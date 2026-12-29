@@ -292,3 +292,7 @@ div.project-page { aspect-ratio: var(--ar); }
 @keyframes float-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14%); } }
 @keyframes float-pulse { 0% { opacity: .45; transform: scale(1); } 100% { opacity: 0; transform: scale(4.2); } }
 @media (prefers-reduced-motion: reduce) { .page-floats .float-item, .page-floats .float-pulse::after { animation: none !important; } }
+
+/* 설명 카드 (06–08): Tracing·MOA Figma 페이지의 463×179 회색 카드처럼 칸 절반 폭, 왼쪽/오른쪽 번갈아 */
+.project-shot.project-note { width: 50%; }
+.project-shot.project-note.is-r { margin-left: auto; }
