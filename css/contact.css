@@ -18,11 +18,8 @@
 }
 .contact-row:hover::after, .contact-row:focus-within::after { transform: none; }
 
-/* 바닥 줄은 화면 아래에 */
-.contact .contact-foot { margin-top: auto; }
+/* 바닥 줄: ABOUT과 같은 간격 160 */
+.contact .contact-foot { margin-top: 160px; }
 
 /* 제목 두 줄 모두 Regular (Figma CONTACT 시안) — ABOUT 이름 첫 줄만 Medium인 규칙을 여기서는 끔 */
 .contact .about-name .m:first-child { font-weight: 400; }
-
-/* LET’S MEET / AT A NEW ANGLE 아래로 한 칸 띄움 (붙어 보이지 않게) */
-.contact .about-name + .about-caps { margin-top: 24px; }
