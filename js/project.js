@@ -60,7 +60,8 @@
     document.body.classList.add('has-more');
     more.hidden = false;
     const content = $('project-content');
-    w.detail.forEach(group => {
+    // 묶음을 하나로 이어 붙임 → 모든 프로젝트가 01–04(Figma _최종 한 장)처럼 같은 폭·같은 간격(40)으로 끊김 없이 이어짐
+    [w.detail.flat(1)].forEach(group => {
       const g = el('div', 'project-group');
       group.forEach(([src, alt, h, opt]) => {   // h: 높이가 532가 아닌 이미지만 (예: 574) · opt.fx: 기능 설명 모션 레이어
         let img;
