@@ -6,7 +6,7 @@
 .contact .about-sec + .about-sec { margin-top: 160px; }
 
 /* 연락처 줄: 이름 · 값(누르면 연결) */
-.contact-rows .contact-row { grid-template-columns: 250px 1fr; position: relative; letter-spacing: .04em; }
+.contact-rows .contact-row { grid-template-columns: 200px 1fr; position: relative; letter-spacing: .04em; }
 .contact-row dt { font-weight: 500; }
 .contact-value a { color: inherit; text-decoration: none; }
 .contact-value a:hover, .contact-value a:focus-visible { text-decoration: underline; text-underline-offset: 3px; outline: none; }
@@ -23,3 +23,6 @@
 
 /* 제목 두 줄 모두 Regular (Figma CONTACT 시안) — ABOUT 이름 첫 줄만 Medium인 규칙을 여기서는 끔 */
 .contact .about-name .m:first-child { font-weight: 400; }
+
+/* LET’S MEET / AT A NEW ANGLE 아래로 한 칸 띄움 (붙어 보이지 않게) */
+.contact .about-name + .about-caps { margin-top: 24px; }
